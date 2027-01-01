@@ -8,3 +8,7 @@
 {"ts": "2027-01-01T03:31:33", "level": "INFO", "logger": "api:api_inference.log", "message": "GET /api/v1/health 200", "latency_ms": 1.15, "status": 200}
 {"ts": "2027-01-01T03:34:03", "level": "INFO", "logger": "api:api_inference.log", "message": "API on http://127.0.0.1:5000/apidocs/"}
 {"ts": "2027-01-01T03:34:03", "level": "INFO", "logger": "api:api_inference.log", "message": "GET /api/v1/health 200", "latency_ms": 1.11, "status": 200}
+{"ts": "2027-01-01T10:34:39", "level": "INFO", "logger": "api:api_inference.log", "message": "API on http://127.0.0.1:5000/apidocs/"}
+{"ts": "2027-01-01T10:34:39", "level": "INFO", "logger": "api:api_inference.log", "message": "GET /api/v1/health 200", "latency_ms": 2.07, "status": 200}
+{"ts": "2027-01-01T10:37:43", "level": "INFO", "logger": "api:api_inference.log", "message": "API on http://127.0.0.1:5000/apidocs/"}
+{"ts": "2027-01-01T10:37:44", "level": "INFO", "logger": "api:api_inference.log", "message": "GET /api/v1/health 200", "latency_ms": 4.18, "status": 200}

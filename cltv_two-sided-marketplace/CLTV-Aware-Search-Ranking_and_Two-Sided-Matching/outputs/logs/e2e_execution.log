@@ -1,37 +1,47 @@
 == training
-2027-01-01 03:33:08,742 INFO device: {'device': 'cuda:0', 'torch_version': '2.11.0+cu128', 'gpu_name': 'NVIDIA GeForce RTX 3090', 'vram': {'total_mb': 24576, 'used_mb_all_processes': 1240, 'allocated_mb_this_process': 0.0}}
-2027-01-01 03:33:08,743 INFO generating synthetic marketplace
-2027-01-01 03:33:10,465 INFO training two-tower retrieval on cuda:0
-2027-01-01 03:33:12,224 INFO learning position propensities (PAL)
-2027-01-01 03:33:16,205 INFO training XGBoost pBook on cuda
-2027-01-01 03:33:19,917 INFO training guest uplift models on cuda:0
-2027-01-01 03:33:29,817 INFO fitting EconML CausalForestDML (CPU) for comparison
-2027-01-01 03:33:31,552 INFO training host hazard model on cuda:0
-2027-01-01 03:33:34,791 INFO solving for lambda weights on validation sessions
-2027-01-01 03:33:35,369 INFO solver against pBook baseline: feasible=False
-2027-01-01 03:33:35,371 INFO solver: feasible=True lambda_1=0.500 lambda_2=0.675
-2027-01-01 03:33:35,371 INFO offline policy evaluation on test sessions
+2027-01-01 10:36:13,825 INFO device: {'device': 'cuda:0', 'torch_version': '2.11.0+cu128', 'gpu_name': 'NVIDIA GeForce RTX 3090', 'vram': {'total_mb': 24576, 'used_mb_all_processes': 1240, 'allocated_mb_this_process': 0.0}}
+2027-01-01 10:36:13,826 INFO generating synthetic marketplace
+2027-01-01 10:36:15,734 INFO training two-tower retrieval on cuda:0
+2027-01-01 10:36:18,957 INFO learning position propensities (PAL)
+2027-01-01 10:36:24,278 INFO training XGBoost pBook on cuda
+2027-01-01 10:36:33,192 INFO training guest uplift models on cuda:0
+2027-01-01 10:36:43,808 INFO fitting EconML CausalForestDML (CPU) for comparison
+2027-01-01 10:36:46,609 INFO training host hazard model on cuda:0
+2027-01-01 10:36:51,371 INFO solving for lambda weights on validation sessions
+2027-01-01 10:36:52,118 INFO solver against pBook baseline: feasible=False
+2027-01-01 10:36:52,119 INFO solver: feasible=True lambda_1=0.500 lambda_2=0.675
+2027-01-01 10:36:52,119 INFO offline policy evaluation on test sessions
 D:\Ramakrishna_D\Python\GitProjects\CLTV\cltv_two-sided-marketplace\CLTV-Aware-Search-Ranking_and_Two-Sided-Matching\src\evaluation\policy_report.py:43: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\utils\tensor_numpy.cpp:219.)
   tensor = lambda a: torch.as_tensor(np.asarray(a).reshape(-1, slate), device=batch.p.device,  # noqa: E731
-2027-01-01 03:33:35,521 INFO latency benchmarks
-2027-01-01 03:33:38,554 INFO rendering plots
+2027-01-01 10:36:52,374 INFO latency benchmarks
+2027-01-01 10:37:02,176 INFO rendering plots
 D:\Ramakrishna_D\Python\GitProjects\CLTV\cltv_two-sided-marketplace\CLTV-Aware-Search-Ranking_and_Two-Sided-Matching\src\evaluation\visualizations.py:160: FutureWarning: The NumPy global RNG was seeded by calling `np.random.seed`. In a future version this function will no longer use the global RNG. Pass `rng` explicitly to opt-in to the new behaviour and silence this warning.
   shap.summary_plot(values, sample[PBOOK_FEATURES], plot_type=plot_type, show=False, max_display=15,
 D:\Ramakrishna_D\Python\GitProjects\CLTV\cltv_two-sided-marketplace\CLTV-Aware-Search-Ranking_and_Two-Sided-Matching\src\evaluation\visualizations.py:160: FutureWarning: The NumPy global RNG was seeded by calling `np.random.seed`. In a future version this function will no longer use the global RNG. Pass `rng` explicitly to opt-in to the new behaviour and silence this warning.
   shap.summary_plot(values, sample[PBOOK_FEATURES], plot_type=plot_type, show=False, max_display=15,
-2027-01-01 03:33:41,407 INFO done in 33 s
+2027-01-01 10:37:05,938 INFO done in 52 s
 == tests
-.............................                                            [100%]
+.................................                                        [100%]
 ============================== warnings summary ===============================
 tests/test_api.py::test_evaluate_ope_and_artifacts
   D:\Ramakrishna_D\Python\GitProjects\CLTV\cltv_two-sided-marketplace\CLTV-Aware-Search-Ranking_and_Two-Sided-Matching\src\evaluation\policy_report.py:43: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\utils\tensor_numpy.cpp:219.)
     tensor = lambda a: torch.as_tensor(np.asarray(a).reshape(-1, slate), device=batch.p.device,  # noqa: E731
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-29 passed, 1 warning in 10.66s
+33 passed, 1 warning in 17.29s
 == starting servers
 == screenshots
 saved flask_swagger.png
+saved flow_01_query.png
+saved flow_02_retrieval.png
+saved flow_03_pbook.png
+saved flow_04_margin.png
+saved flow_05_guest_uplift.png
+saved flow_06_host_value.png
+saved flow_07_rerank.png
+saved flow_08_page_outcome.png
+saved flow_09_tuning.png
+saved flow_10_overall_metrics.png
 saved ui_tab1_search.png
 saved ui_tab2_guest_uplift.png
 saved ui_tab3_host_survival.png

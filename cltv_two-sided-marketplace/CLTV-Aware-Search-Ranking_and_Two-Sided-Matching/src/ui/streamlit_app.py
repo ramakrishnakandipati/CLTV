@@ -1,4 +1,4 @@
-"""Six-tab Streamlit workbench. Run: ``streamlit run src/ui/streamlit_app.py``."""
+"""Seven-tab Streamlit workbench. Run: ``streamlit run src/ui/streamlit_app.py``."""
 from __future__ import annotations
 
 import json
@@ -16,8 +16,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from src.data.features import friction_index, uplift_covariates  # noqa: E402
 from src.evaluation.offline_ope import switchback_power  # noqa: E402
 from src.models.lagrangian_reranker import lambda2_for_market  # noqa: E402
+from src.serving.flow import example_guest  # noqa: E402
 from src.serving.ranking_service import RankingService  # noqa: E402
 from src.utils.config import load_config, output_dir  # noqa: E402
+from src.ui.flow_tab import tab_flow  # noqa: E402
 from src.utils.math_docs import FORMULAS, MERMAID  # noqa: E402
 
 BLUE, ORANGE, AQUA, GREY = "#257de0", "#f47230", "#00b894", "#8a8a8a"
@@ -38,11 +40,6 @@ def get_service() -> RankingService:
 def read_metrics(name: str) -> dict[str, Any] | None:
     path = output_dir("metrics") / name
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
-
-
-def example_guest(service: RankingService, segment: int) -> int:
-    guests = service.tables["guests"]
-    return int(guests.loc[guests["segment"] == segment, "guest_id"].iloc[3])
 
 
 def chart(figure: go.Figure, height: int = 380) -> None:
@@ -292,9 +289,11 @@ def main() -> None:
     st.title("LTV-Aware Two-Sided Marketplace Ranking")
     st.caption("All data is synthetic.")
     service = get_service()
-    tabs = st.tabs(["1. Live Search", "2. Guest Uplift", "3. Host Survival", "4. Pareto Tuning",
+    tabs = st.tabs(["0. End-to-End Flow", "1. Live Search", "2. Guest Uplift", "3. Host Survival", "4. Pareto Tuning",
                     "5. OPE & Switchback", "6. Docs & Math"])
-    for tab, render in zip(tabs, (tab_search, tab_guest, tab_host, tab_frontier, tab_ope, tab_docs)):
+    with tabs[0]:
+        tab_flow(service, read_metrics)
+    for tab, render in zip(tabs[1:], (tab_search, tab_guest, tab_host, tab_frontier, tab_ope, tab_docs)):
         with tab:
             render(service)
 

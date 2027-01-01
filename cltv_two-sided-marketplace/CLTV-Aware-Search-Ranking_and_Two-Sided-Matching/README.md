@@ -51,11 +51,93 @@ NVIDIA RTX 3090, CUDA, torch 2.11, xgboost 3.5, Python 3.12, Windows 11.
 
 | Stage | p50 | p95 |
 |---|---|---|
-| Retrieval, torch CUDA exact search | 0.52 ms | 0.63 ms |
-| Retrieval, faiss-cpu | 0.56 ms | 0.68 ms |
-| Full rank (retrieve 50, score, sort) | 31 ms | 35 ms |
+| Retrieval search, torch CUDA exact | 0.4–0.5 ms | 0.6–0.8 ms |
+| Retrieval search, faiss-cpu | 0.3–0.6 ms | 0.7 ms |
+| Full rank (retrieve 50, score, sort) | 26–82 ms | 28–131 ms |
 
-The first request after startup is slower (about 100–150 ms).
+Ranges are across separate runs on the same machine. Full-rank time depends heavily on what else the machine is doing; `outputs/metrics/latency_benchmarks.json` holds the latest run. The first request after startup is slower (about 100–150 ms). The "retrieval step" shown in the UI includes building query features, so it is far larger than the bare search above.
+
+## End-to-end flow
+
+Tab **0. End-to-End Flow** of the Streamlit app traces two searches side by side through every stage. The examples are selectable (four presets); the defaults are:
+
+- **A:** a repeat-prone guest searching 3 nights in New York (supply constrained, 85% occupancy).
+- **B:** a one-off guest searching 2 nights in Phoenix (demand constrained, 45% occupancy).
+
+| Stage | Metric | Example A: NYC | Example B: Phoenix |
+|---|---|---|---|
+| 1. Query | λ2 for the market (base 0.675, λ1 0.500) | 1.230 | 0.370 |
+| 2. Retrieval | candidates / market inventory | 50 / 1,482 | 50 / 1,054 |
+| 3. pBook | highest / median / lowest | 0.450 / 0.279 / 0.162 | 0.502 / 0.287 / 0.174 |
+| 4. Margin | mean if booked / mean dispute probability | $79.29 / 3.1% | $24.61 / 3.8% |
+| 5. Guest uplift | best / worst; high-friction candidates | $24.47 / -$78.25; 12 | $2.95 / -$11.70; 16 |
+| 6. Host value | cold-start boosted / fail quality floor / paced | 5 / 11 / 3 | 4 / 15 / 3 |
+| 7. Re-rank | new in top 10; pBook rank of the new #1 | 8; 5 | 7; 28 |
+
+**Stage 8, result page outcome** (12 slots, model estimates, pBook order → LTV-aware order):
+
+| Metric | Example A: NYC | Example B: Phoenix |
+|---|---|---|
+| Conversion (at least one booking) | 86.3% → 79.4% | 89.8% → 79.9% |
+| Margin | $120.35 → $111.15 | $40.49 → $40.33 |
+| Guest value | -$31.00 → $8.36 | -$0.05 → $2.22 |
+| Host value | $79.01 → $222.02 | $5.61 → $61.77 |
+| 12-month value | $168.36 → $341.53 | $46.04 → $104.33 |
+| Expected cold-start bookings | 0.119 → 0.375 | 0.000 → 0.444 |
+| Friction exposure, top 3 | 67% → 67% | 33% → 0% |
+
+These are two single queries, not averages: they roughly double page value, while the average over all test sessions is +10.6%.
+
+**Stage 9, weight tuning** (validation sessions, two cases):
+
+| Case | Result | λ1 / λ2 base | Conversion vs floor | 60-day activation | 12-month value |
+|---|---|---|---|---|---|
+| A: floor against the logging policy | feasible | 0.500 / 0.675 | 0.385 vs 0.334 | 76.1% | $103.10 |
+| B: floor against the pBook baseline | **infeasible** (closest point) | 0.000 / 0.000 | 0.405 vs 0.416 | 71.7% | $94.43 |
+
+**Stage 10, overall metrics** (7,594 held-out sessions, ground truth, LTV-aware vs Baseline_pBook): 12-month value $95.61 (+10.6%), conversion 37.2% (-8.8%), margin $41.61 (-4.8%), 60-day activation 73.7% (+4.4 points), friction exposure 27.3% (-20.0%). The full policy table is under [Results](#results).
+
+### Flow screenshots
+
+#### Stage 1. Query and context
+
+![Stage 1: Query and context](outputs/screenshots/flow_01_query.png)
+
+#### Stage 2. Retrieval
+
+![Stage 2: Retrieval](outputs/screenshots/flow_02_retrieval.png)
+
+#### Stage 3. Booking probability
+
+![Stage 3: Booking probability](outputs/screenshots/flow_03_pbook.png)
+
+#### Stage 4. Expected margin
+
+![Stage 4: Expected margin](outputs/screenshots/flow_04_margin.png)
+
+#### Stage 5. Guest uplift
+
+![Stage 5: Guest uplift](outputs/screenshots/flow_05_guest_uplift.png)
+
+#### Stage 6. Host value
+
+![Stage 6: Host value](outputs/screenshots/flow_06_host_value.png)
+
+#### Stage 7. Composite re-rank
+
+![Stage 7: Composite re-rank](outputs/screenshots/flow_07_rerank.png)
+
+#### Stage 8. Result page outcome
+
+![Stage 8: Result page outcome](outputs/screenshots/flow_08_page_outcome.png)
+
+#### Stage 9. Weight tuning
+
+![Stage 9: Weight tuning](outputs/screenshots/flow_09_tuning.png)
+
+#### Stage 10. Overall metrics
+
+![Stage 10: Overall metrics](outputs/screenshots/flow_10_overall_metrics.png)
 
 ## Quick start
 
@@ -261,6 +343,8 @@ Other choices: the CVR floor is measured against π0; `V_active` is scaled by `s
 
 ## Screenshots
 
+The end-to-end tab is shown stage by stage [above](#flow-screenshots).
+
 | | |
 |---|---|
 | **Swagger UI** ![Swagger](outputs/screenshots/flask_swagger.png) | **1. Live search** ![Search](outputs/screenshots/ui_tab1_search.png) |
@@ -286,7 +370,7 @@ Other choices: the CVR floor is measured against π0; `V_active` is scaled by `s
 configs/config.yaml    all hyperparameters and economics
 src/data/              simulator and shared features
 src/models/            retrieval, pBook, guest uplift, host survival, re-ranker
-src/serving/           shared ranking service
+src/serving/           shared ranking service and end-to-end flow trace
 src/evaluation/        OPE, policy report, plots
 src/api/, src/ui/      Flask API, Streamlit workbench
 scripts/               training, screenshots, end-to-end

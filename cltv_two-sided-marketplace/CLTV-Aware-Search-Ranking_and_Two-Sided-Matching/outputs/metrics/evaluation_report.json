@@ -394,7 +394,7 @@
           "mean_truth": -20.906106539458516
         },
         "econml_causal_forest": {
-          "rmse_dollars": 1.1127948523774291,
+          "rmse_dollars": 1.1127948523774294,
           "corr": 0.9983994853843162,
           "mean_estimate": -21.160703008984243,
           "mean_truth": -20.906106539458516
