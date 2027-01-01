@@ -338,6 +338,87 @@ def overall_tables(sides: dict[str, Any]) -> list[dict[str, Any]]:
             {"title": "All worked examples", "rows": examples}]
 
 
+# README only: one diagram and numbered steps per stage. <<...>> is filled in per side.
+SIDE_WORDS = {
+    "guest": {"who": "guest", "when": "after the first stay", "raw": "stay, support, review, search and email fields",
+              "derived": "friction index<br/>search velocity<br/>marketing fatigue",
+              "guard": "\"T2 or T3 and market<br/>over 90% booked?\"", "blocked": "drop the credit arm"},
+    "host": {"who": "host", "when": "on day 14 of the listing", "raw": "price, booking, calendar, photo and market fields",
+             "derived": "price gap to comps<br/>calendar openness<br/>scarcity, latency",
+             "guard": "\"host arm blocked<br/>by occupancy? never\"", "blocked": "not used for hosts"},
+}
+STAGE_GUIDE = {
+    "signal": (["a[\"<<who>> record <<when>>\"] --> b[\"<<raw>>\"] --> c{\"every field present<br/>and in range?\"}",
+                "c -- yes --> d[\"raw record\"]", "c -- no --> e[\"API returns 400\"]"],
+               ["Collect only what is known <<when>>, so nothing from the future leaks into the prediction.",
+                "Check each field against the ranges in `RAW_SCHEMA`.",
+                "Keep the logged arm and the 12-month outcome aside: they train and score the models, and are never inputs."]),
+    "features": (["a[\"raw record\"] --> b[\"build_features\"]", "b --> c[\"<<derived>>\"]",
+                  "b --> d[\"raw numeric fields\"]", "c --> e[\"model input vector\"]", "d --> e"],
+                 ["Apply one function, `build_features`, in training, evaluation and serving.",
+                  "Add the derived signals that summarise several raw fields.",
+                  "Read the effect drivers below: they show which inputs move the estimated effect, by mean |SHAP|."]),
+    "propensity": (["a[\"features\"] --> b[\"XGBoost classifier<br/>four arms\"] --> c[\"P(arm given features)\"]",
+                    "c --> d[\"weights 1 / e for<br/>evaluation curves\"]", "c --> f[\"doubly robust and<br/>IPW policy value\"]"],
+                   ["Past campaigns did not pick users at random, so estimate each arm's chance for this <<who>>.",
+                    "Use the estimate to reweight the logs during evaluation. The served decision does not need it.",
+                    "Check overlap: the smallest probability must stay well above zero for effects to be estimable."]),
+    "baseline": (["a[\"features\"] --> b[\"baseline regressor<br/>control rows only\"] --> c[\"margin with no offer\"]",
+                  "a --> d[\"one redemption classifier<br/>per arm\"] --> e[\"P(redeem)\"]",
+                  "a --> f[\"churn classifier\"] --> g[\"benchmark policy only\"]"],
+                 ["Predict the margin this <<who>> brings with no intervention.",
+                  "Predict, per arm, the chance the offer is used. Cost is paid only then.",
+                  "Score churn risk as well, to compare against conventional targeting."]),
+    "cate": (["a[\"features\"] --> m[\"outcome model m(X)\"]", "a --> e[\"arm model e(X)\"]",
+              "m --> r[\"residuals\"]", "e --> r", "r --> f[\"causal forest\"] --> t[\"effect and 95% interval<br/>for T1, T2, T3\"]",
+              "a --> x[\"X-Learner\"] -.-> cmp[\"comparison only\"]", "a --> n[\"DragonNet\"] -.-> cmp"],
+             ["Remove what features alone predict about the outcome and about who was treated.",
+              "Fit the forest on what is left, which gives an effect per arm with an interval.",
+              "Run the two challengers on the same rows. They are reported, not served.",
+              "Compare all three with the true effect, which exists only because the data is synthetic."]),
+    "economics": (["a[\"effect, lower bound,<br/>P(redeem), cost\"] --> b{\"lower bound > 0?\"}",
+                   "b -- no --> x[\"arm rejected\"]", "b -- yes --> c[\"net = effect - cost x P(redeem)\"]",
+                   "c --> d{\"net > hurdle?\"}", "d -- no --> x", "d -- yes --> ok[\"arm qualifies\"]"],
+                  ["Compute the expected cost of each arm: face cost times redemption probability.",
+                   "Reject arms whose effect could plausibly be zero or negative.",
+                   "Reject arms whose net gain does not clear the hurdle."]),
+    "archetype": (["a{\"any arm qualifies?\"} -- yes --> p[\"Persuadable\"]",
+                   "a -- no --> b{\"an effect below<br/>minus the threshold?\"}", "b -- yes --> s[\"Sleeping Dog\"]",
+                   "b -- no --> c{\"baseline margin at or<br/>above the median?\"}", "c -- yes --> t[\"Always-Taker\"]",
+                   "c -- no --> l[\"Lost Cause\"]"],
+                  ["Label the <<who>> from the gate result, the effects and the baseline margin.",
+                   "Use the label to explain the decision. The margin gate, not the label, picks the arm.",
+                   "Read precision and recall against the latent group to see how far to trust each label."]),
+    "budget": (["a[\"qualifying arms\"] --> g{<<guard>>}", "g -- yes --> x[\"<<blocked>>\"]",
+                "g -- no --> k[\"score = effect - (1 + lambda) x cost\"]", "x --> k",
+                "k --> s{\"total spend within B?\"}", "s -- no --> l[\"raise lambda by bisection\"] --> k",
+                "s -- yes --> o[\"best arm, or control\"]"],
+               ["Apply the supply guardrail before any money is allocated.",
+                "Start with lambda = 0. If spend exceeds the budget, raise lambda until it fits.",
+                "Fill any leftover budget with the best remaining upgrades.",
+                "Record a reason: assigned, occupancy_guardrail, budget, negative_effect, uncertain_effect or below_hurdle."]),
+    "decision": (["a[\"chosen arm\"] --> b[\"API response<br/>offer, reason, archetype\"]",
+                  "a --> c[\"true net margin<br/>synthetic ground truth\"]",
+                  "a --> d[\"doubly robust and IPW<br/>from logs\"]", "c --> e[\"compare with no offer,<br/>blanket and churn targeting\"]",
+                  "d --> e"],
+                 ["Return the offer, or nothing, with the reason and expected net margin.",
+                  "Score the whole test split against ground truth.",
+                  "Repeat the score with log-only estimators, which is all that real data would allow."]),
+}
+
+
+def _guide(side: str, key: str) -> list[str]:
+    lines, steps = STAGE_GUIDE[key]
+
+    def fill(text: str) -> str:
+        for name, value in SIDE_WORDS[side].items():
+            text = text.replace(f"<<{name}>>", value)
+        return text
+
+    return ["```mermaid", "flowchart LR", *(f"  {fill(line)}" for line in lines), "```", "",
+            "**Steps**", "", *(f"{n}. {fill(step)}" for n, step in enumerate(steps, 1)), ""]
+
+
 # ------------------------------------------------------------------ README
 def _escape(text: str) -> str:
     """Keep table cells literal: GitHub reads a pair of dollar signs as math."""
@@ -369,6 +450,7 @@ def readme_section(report: dict[str, Any]) -> str:
             out += [f"#### {side.title()} {number}. {stage['title']}", "", stage["explain"], ""]
             if stage["latex"]:
                 out += ["$$", stage["latex"], "$$", ""]
+            out += _guide(side, stage["key"])
             out += ["**Worked examples**", "", _markdown(stage["table"]), "",
                     "**Stage metrics (held-out test split)**", "", _markdown(stage["metrics"]), "",
                     f"![{side} stage {number}](outputs/screenshots/flow_{side}_{number:02d}_{stage['key']}.png)", ""]

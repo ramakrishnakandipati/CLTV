@@ -7,7 +7,8 @@ All data is synthetic, with known ground-truth treatment effects. Nothing here h
 
 ## Contents
 
-[Results](#results) · [End-to-end flow](#end-to-end-flow) · [Architecture](#architecture) · [Mathematics](#mathematics) · [Quickstart](#quickstart) ·
+[Results](#results) · [Architecture](#architecture) · [Models](#models) · [Model comparison](#model-comparison) ·
+[Funnel metrics](#funnel-metrics) · [End-to-end flow](#end-to-end-flow) · [Mathematics](#mathematics) · [Quickstart](#quickstart) ·
 [API](#api) · [Dashboard](#dashboard) · [Parameters](#parameter-dictionary) ·
 [Limits and deviations](#limits-and-deviations-from-the-specification)
 
@@ -18,33 +19,311 @@ the generator's ground truth.
 
 | Side | Policy | Incremental net margin | Promo spend | Users treated | Treated for no net gain |
 |---|---|---|---|---|---|
-| Guest | Blanket ($25 credit to all) | $43,553 | $79,869 | 100% | 56% |
-| Guest | Churn-propensity targeting | $62,027 | $29,729 | 38% | 24% |
-| Guest | **Causal margin-aware** | **$90,264** | $32,941 | 43% | 7% |
-| Host | Blanket (coaching call to all) | $79,203 | $89,499 | 100% | 54% |
-| Host | Churn-propensity targeting | $97,035 | $46,287 | 40% | 12% |
-| Host | **Causal margin-aware** | **$163,472** | $28,471 | 40% | 7% |
+| Guest | Blanket (\$25 credit to all) | \$43,553 | \$79,869 | 100% | 56% |
+| Guest | Churn-propensity targeting | \$62,027 | \$29,729 | 38% | 24% |
+| Guest | **Causal margin-aware** | **\$90,264** | \$32,941 | 43% | 7% |
+| Host | Blanket (coaching call to all) | \$79,203 | \$89,499 | 100% | 54% |
+| Host | Churn-propensity targeting | \$97,035 | \$46,287 | 40% | 12% |
+| Host | **Causal margin-aware** | **\$163,472** | \$28,471 | 40% | 7% |
 
-Read these with three things in mind:
+Read these with four things in mind:
 
-- **Host numbers depend on the assumed costs.** The smart-pricing nudge costs $0 here, so $117k of the host gain
-  needs no promo budget at all, and the host budget is not binding.
+- **Host numbers depend on the assumed costs.** The smart-pricing nudge costs \$0 here, so about \$117k of the host
+  gain needs no promo budget, and the host budget is not binding.
 - **Sleeping Dogs are reduced, not eliminated.** The causal policy still treats 12% of latent guest Sleeping Dogs
-  (churn targeting: 10%) and 14% of host ones (churn targeting: 19%). Blanket treats all of them.
+  (churn targeting: 10%) and 14% of host ones (churn targeting: 19%). Harm is arm-specific, so even a policy that
+  knows the true effects treats about 9% with an arm that helps them.
 - **Confidence intervals are too narrow.** The forest's nominal 95% intervals cover the true effect 78 to 87% of
   the time, so the lower-bound gate is weaker than it sounds.
-
-CATE root-mean-square error in USD, lower is better:
-
-| Side / arm | Causal Forest DML | X-Learner | DragonNet | Predict zero |
-|---|---|---|---|---|
-| Guest T1 / T2 / T3 | 5.8 / 7.8 / 9.3 | 7.5 / 8.1 / 9.3 | 7.1 / 7.6 / 12.3 | 16.8 / 27.2 / 39.3 |
-| Host T1 / T2 / T3 | 27.2 / 19.3 / 24.1 | 30.7 / 28.0 / 31.9 | 42.3 / 31.4 / 31.8 | 65.7 / 60.7 / 60.2 |
-
-The forest is the serving model: it is the most accurate on most arms and the only one with intervals.
+- **The served model is not the top earner.** Challengers match or slightly beat its net margin, but waste more
+  offers ([comparison](#model-comparison)).
 
 ![Policy comparison](outputs/plots/policy_net_margin_comparison.png)
 ![Budget frontier](outputs/plots/budget_pareto_frontier.png)
+
+A slide version of this document is in
+[presentation/](presentation/Causal_Uplift_Retention_End_to_End.pptx).
+
+## Architecture
+
+### System in one view
+
+```mermaid
+flowchart TB
+  subgraph offline["Offline: build"]
+    G["1. Synthetic generator"] --> D[("outputs/data<br/>train, val, test")]
+    D --> F["2. build_features"]
+    F --> T["3. Train models"]
+    T --> M[("outputs/models")]
+    M --> E["4. Evaluate on test split"]
+    E --> O[("outputs/metrics, plots")]
+    O --> FR["5. Flow report"]
+  end
+  subgraph online["Online: serve"]
+    C["Client or Streamlit"] --> A["Flask API :5000"]
+    A --> V["validate"] --> F2["build_features"] --> S["score"] --> P["policy optimizer"] --> C
+  end
+  M --> S
+  O --> C
+```
+
+1. **Generate.** Two populations with biased historical campaigns and known true effects.
+2. **Transform.** One function builds features for training and serving, so the two cannot drift apart.
+3. **Train.** A causal forest, two challengers and the supporting models, per side.
+4. **Evaluate.** Effect error, ranking quality, policy value and latency on rows no model trained on.
+5. **Report.** Four worked examples per side are traced through all nine stages.
+
+Online, a request is validated, transformed, scored and passed to the policy. Nothing is retrained at request time.
+
+### Components
+
+| Layer | Module | Input | Output |
+|---|---|---|---|
+| Configuration | `config/config.yaml` | | arms, costs, hurdles, budgets, model settings |
+| Data | `src/data/generate_synthetic_data.py` | seed | parquet and CSV splits |
+| Features | `src/features/feature_engineering.py` | raw records | model matrix |
+| Causal and supporting models | `src/models/dml_uplift.py` | training split | `*_causal_forest.joblib`, `*_xlearner.joblib` |
+| Neural challenger | `src/models/dragonnet_gpu.py` | training and validation splits | `*_dragonnet.pt` |
+| Policy | `src/models/policy_optimizer.py` | effects, bounds, redemption, occupancy | arm, archetype, reason |
+| Evaluation | `src/evaluation/` | test split and models | metrics, plots, flow report |
+| API | `src/api/app.py` | JSON requests | scores and recommendations |
+| UI | `src/ui/` | API and `outputs/` | seven dashboard tabs |
+
+### Training flow
+
+```mermaid
+flowchart LR
+  tr["training split"] --> fx["build_features"]
+  fx --> n["XGBoost nuisances<br/>CUDA, 3-fold"] --> cf["causal forest<br/>CPU"]
+  fx --> xl["X-Learner<br/>XGBoost CUDA"]
+  fx --> aux["redemption, baseline,<br/>churn, propensity"]
+  fx --> dn["DragonNet<br/>PyTorch CUDA"]
+  val["validation split"] --> dn
+  cf --> art[("outputs/models")]
+  xl --> art
+  aux --> art
+  dn --> art
+```
+
+1. Fit the outcome and treatment models with cross-fitting, then the forest on their residuals.
+2. Fit the X-Learner and the supporting models on the same matrix.
+3. Train DragonNet with early stopping on the validation split.
+4. Save every model. XGBoost trains on the GPU and is switched to CPU before saving.
+
+### Serving flow
+
+```mermaid
+sequenceDiagram
+  participant C as Client
+  participant A as Flask API
+  participant M as SideModels
+  participant P as Policy
+  C->>A: POST /api/v1/score/{side}
+  A->>A: validate fields, ranges, batch size
+  A->>M: raw records
+  M->>M: build_features
+  M-->>A: effects, 95% bounds, redemption, baseline
+  A->>P: decide with hurdle, occupancy cap, budget
+  P-->>A: arm, archetype, reason
+  A-->>C: per-arm table and recommendation
+```
+
+1. Reject bad input with a 400 error (413 for oversized batches) before any model runs.
+2. Score the three arms in one pass through the forest.
+3. Let the policy choose; the API adds no business rules of its own.
+
+### Arms and signals
+
+| Side | Arms | Signals |
+|---|---|---|
+| Guest | control, trust recovery (\$4 internal), \$25 credit, \$50 credit | check-in delay, tickets, review delta, trip type, post-stay searches, marketing fatigue |
+| Host | control, smart-pricing nudge (\$0), coaching call (\$35), co-host match (\$60) | price vs. comps, bookings at day 14, calendar openness, photo score, scarcity, response latency |
+
+### Decision flow
+
+```mermaid
+flowchart TD
+  X["user features"] --> E{"any arm with lower bound > 0<br/>and net above hurdle?"}
+  E -- yes --> O{"guest credit and<br/>market over cap?"}
+  O -- yes --> BL["drop that arm"]
+  O -- no --> B["rank by effect - (1 + lambda) x cost"]
+  BL --> B
+  B --> A["best arm within budget, else control"]
+  E -- no --> N{"an effect below<br/>minus the threshold?"}
+  N -- yes --> SD["Sleeping Dog: no offer"]
+  N -- no --> Y{"baseline at or above median?"}
+  Y -- yes --> AT["Always-Taker: no offer"]
+  Y -- no --> LC["Lost Cause: no offer"]
+```
+
+Operational guardrails and the confounding example are in
+[docs/ARCHITECTURE_AND_FLOWS.md](docs/ARCHITECTURE_AND_FLOWS.md).
+
+## Models
+
+| Model | Role | Device |
+|---|---|---|
+| Causal Forest DML | served effect estimate, with intervals | forest on CPU, nuisances trained on GPU |
+| X-Learner | challenger | GPU |
+| DragonNet | neural challenger | GPU |
+| Redemption classifiers (one per arm) | expected cost of an offer | GPU |
+| Baseline regressor | margin with no offer | GPU |
+| Churn classifier | benchmark targeting score | GPU |
+| Propensity classifier | off-policy evaluation | GPU |
+
+The policy optimizer is not learned: it is a budget solver over the model outputs.
+
+### Causal Forest DML
+
+```mermaid
+flowchart LR
+  X["features"] --> m["predict outcome"] --> r["residuals"]
+  X --> e["predict arm"] --> r
+  r --> f["200 trees split where<br/>effects differ"] --> o["effect and interval per arm"]
+```
+
+It first strips out what the features already predict, both for the outcome and for who was treated. What remains
+is the part of the outcome that moves with the treatment, and the forest looks for groups where that movement
+differs. Because the final step is orthogonal to the two helper models, their small errors have little impact.
+It is the only model here with intervals, which the safety gate needs.
+
+### X-Learner
+
+```mermaid
+flowchart LR
+  a["outcome model per arm"] --> b["impute each user's<br/>missing outcome"] --> c["regress imputed effects"] --> d["blend by propensity"]
+```
+
+It estimates what each user would have done under the other action, turns that into a per-user effect and learns
+it directly. It is simple and quick, and close to the forest on guests, but gives no intervals and is weaker on hosts.
+
+### DragonNet
+
+```mermaid
+flowchart LR
+  x["features"] --> t["shared trunk<br/>3 x 128"] --> h["four outcome heads"]
+  t --> g["propensity head"]
+  h --> tr["targeted regularization"]
+  g --> tr --> o["effect per arm"]
+```
+
+One network predicts the outcome under every arm and the chance of each arm. The shared trunk keeps features that
+matter for treatment selection, and the extra loss term nudges estimates toward unbiasedness. It ranks guests
+well and trains quickly, but over-estimates several effects (see the average effect column below).
+
+## Model comparison
+
+### Effect accuracy
+
+RMSE and correlation are against the true effect. "Average effect" is estimate / truth.
+
+| Side | Arm | Model | RMSE | Correlation | Average effect | Interval coverage |
+|---|---|---|---|---|---|---|
+| Guest | T1 | Causal Forest DML | \$5.8 | 0.907 | \$9.3 / \$9.6 | 81.0% |
+| Guest | T1 | X-Learner | \$7.5 | 0.869 | \$9.8 / \$9.6 | none |
+| Guest | T1 | DragonNet | \$7.1 | 0.902 | \$11.7 / \$9.6 | none |
+| Guest | T2 | Causal Forest DML | \$7.8 | 0.936 | \$17.5 / \$16.5 | 80.3% |
+| Guest | T2 | X-Learner | \$8.1 | 0.931 | \$17.8 / \$16.5 | none |
+| Guest | T2 | DragonNet | \$7.6 | 0.953 | \$19.3 / \$16.5 | none |
+| Guest | T3 | Causal Forest DML | \$9.3 | 0.956 | \$24.2 / \$23.5 | 82.2% |
+| Guest | T3 | X-Learner | \$9.3 | 0.957 | \$24.3 / \$23.5 | none |
+| Guest | T3 | DragonNet | \$12.3 | 0.963 | \$29.1 / \$23.5 | none |
+| Host | T1 | Causal Forest DML | \$27.2 | 0.915 | \$16.9 / \$23.6 | 78.2% |
+| Host | T1 | X-Learner | \$30.7 | 0.874 | \$18.5 / \$23.6 | none |
+| Host | T1 | DragonNet | \$42.3 | 0.765 | \$37.8 / \$23.6 | none |
+| Host | T2 | Causal Forest DML | \$19.3 | 0.927 | \$33.9 / \$37.5 | 87.0% |
+| Host | T2 | X-Learner | \$28.0 | 0.857 | \$36.6 / \$37.5 | none |
+| Host | T2 | DragonNet | \$31.4 | 0.833 | \$40.4 / \$37.5 | none |
+| Host | T3 | Causal Forest DML | \$24.1 | 0.857 | \$34.5 / \$41.4 | 86.2% |
+| Host | T3 | X-Learner | \$31.9 | 0.803 | \$36.0 / \$41.4 | none |
+| Host | T3 | DragonNet | \$31.8 | 0.823 | \$48.9 / \$41.4 | none |
+
+The forest has the lowest error on four of the six side-arm pairs. DragonNet is slightly lower on guest T2 and the
+X-Learner on guest T3 (a near tie). The largest gaps are on hosts, where there is less data and more noise.
+For scale, predicting no effect gives an RMSE of \$17 to \$39 for guests and \$60 to \$66 for hosts.
+
+### Ranking quality
+
+Targeting decisions depend on ordering users well. Curves are propensity-weighted because the logs are biased.
+
+| Side | Arm | Model | Qini coefficient | AUUC | Top-decile true uplift | Top-decile lift |
+|---|---|---|---|---|---|---|
+| Guest | T1 | Causal Forest DML | \$2.22 | 9.80 | \$34.9 | 3.64x |
+| Guest | T1 | X-Learner | \$1.66 | 9.25 | \$34.7 | 3.61x |
+| Guest | T1 | DragonNet | \$2.46 | 10.04 | \$36.3 | 3.78x |
+| Guest | T1 | Oracle | \$2.09 | 9.66 | \$38.6 | 4.02x |
+| Guest | T2 | Causal Forest DML | \$5.18 | 13.34 | \$56.8 | 3.45x |
+| Guest | T2 | X-Learner | \$5.04 | 13.32 | \$56.9 | 3.46x |
+| Guest | T2 | DragonNet | \$4.87 | 13.20 | \$57.7 | 3.51x |
+| Guest | T2 | Oracle | \$5.49 | 13.87 | \$58.7 | 3.57x |
+| Guest | T3 | Causal Forest DML | \$8.47 | 21.47 | \$79.1 | 3.37x |
+| Guest | T3 | X-Learner | \$8.31 | 21.26 | \$79.1 | 3.37x |
+| Guest | T3 | DragonNet | \$9.14 | 21.87 | \$79.7 | 3.40x |
+| Guest | T3 | Oracle | \$8.83 | 21.74 | \$80.9 | 3.45x |
+| Host | T1 | Causal Forest DML | \$14.55 | 29.03 | \$154.5 | 6.55x |
+| Host | T1 | X-Learner | \$11.89 | 26.67 | \$149.3 | 6.33x |
+| Host | T1 | DragonNet | \$10.79 | 25.57 | \$131.1 | 5.56x |
+| Host | T1 | Oracle | \$16.97 | 31.49 | \$160.0 | 6.78x |
+| Host | T2 | Causal Forest DML | \$15.15 | 35.29 | \$132.1 | 3.52x |
+| Host | T2 | X-Learner | \$13.54 | 34.25 | \$130.9 | 3.49x |
+| Host | T2 | DragonNet | \$17.87 | 37.50 | \$125.0 | 3.33x |
+| Host | T2 | Oracle | \$17.76 | 37.93 | \$138.5 | 3.70x |
+| Host | T3 | Causal Forest DML | \$15.79 | 34.62 | \$118.4 | 2.86x |
+| Host | T3 | X-Learner | \$19.39 | 37.82 | \$128.1 | 3.09x |
+| Host | T3 | DragonNet | \$15.10 | 34.35 | \$128.5 | 3.10x |
+| Host | T3 | Oracle | \$14.08 | 33.63 | \$141.8 | 3.42x |
+
+No model wins everywhere. DragonNet leads the Qini coefficient on guest T1 and T3 and on host T2, the X-Learner on
+host T3, and the forest on guest T2 and host T1. A Qini value can exceed the oracle's because it is estimated from
+noisy logs, so small differences should not be read as real.
+
+![Guest Qini curves](outputs/plots/guest_qini_and_uplift_curves.png)
+![Host Qini curves](outputs/plots/host_qini_and_uplift_curves.png)
+
+### Same policy, different model
+
+This is the most useful comparison: each model's estimates go through the same gate, budget and guardrail.
+Only the served variant uses the interval lower bound; "point estimate" rows treat the estimate itself as the bound.
+
+| Side | Policy input | Net margin | Spend | Treated | Treated for no gain | Sleeping Dogs treated |
+|---|---|---|---|---|---|---|
+| Guest | Causal Forest DML + interval gate (served) | \$90,264 | \$32,941 | 43% | 7% | 12% |
+| Guest | Causal Forest DML, point estimate | \$90,749 | \$33,004 | 48% | 10% | 15% |
+| Guest | X-Learner, point estimate | \$89,648 | \$33,082 | 56% | 20% | 23% |
+| Guest | DragonNet, point estimate | \$91,019 | \$33,067 | 58% | 19% | 17% |
+| Guest | Oracle: true effects | \$98,361 | \$29,997 | 42% | 0% | 9% |
+| Host | Causal Forest DML + interval gate (served) | \$163,472 | \$28,471 | 40% | 7% | 14% |
+| Host | Causal Forest DML, point estimate | \$166,951 | \$31,125 | 48% | 10% | 19% |
+| Host | X-Learner, point estimate | \$168,747 | \$45,774 | 68% | 24% | 39% |
+| Host | DragonNet, point estimate | \$171,176 | \$38,408 | 81% | 13% | 42% |
+| Host | Oracle: true effects | \$188,771 | \$31,772 | 53% | 0% | 9% |
+
+- **Net margin is close.** For guests all models are within about \$1,400. For hosts DragonNet earns about \$7,700
+  more than the served variant.
+- **Waste differs a lot.** X-Learner and DragonNet treat more users, and 13 to 24% of those offers return nothing,
+  against 7% for the served variant. They also reach more Sleeping Dogs, especially among hosts.
+- **The interval gate is a risk choice.** It gives up a little margin (about \$500 for guests, \$3,500 for hosts)
+  compared with the same forest without it.
+- **Room remains.** Perfect knowledge of the effects would earn \$98k for guests and \$189k for hosts.
+
+### Which to serve
+
+| Need | Choice | Why |
+|---|---|---|
+| Offers that must be defensible one by one | Causal Forest DML | intervals, least waste |
+| Highest total margin with cheap interventions | DragonNet, after validation | slightly more margin, more waste |
+| Quick independent cross-check | X-Learner | different method, similar guest results |
+
+## Funnel metrics
+
+How many test users survive each step of the served policy.
+
+| Side | Test users | Pass margin gate | After supply guardrail | Treated | Budget | Expected spend | Lambda |
+|---|---|---|---|---|---|---|---|
+| Guest | 7,500 | 3,498 | 3,441 | 3,215 | \$30,000 | \$29,994 | 0.851 |
+| Host | 4,500 | 1,810 | 1,810 | 1,810 | \$45,000 | \$26,898 | 0.000 |
+
+The margin gate does most of the selection. The guest budget binds (lambda above 0); the host budget does not.
 
 <!-- flow:start -->
 ## End-to-end flow
@@ -65,6 +344,19 @@ flowchart LR
 #### Guest 1. Signals
 
 What is known after the first stay.
+
+```mermaid
+flowchart LR
+  a["guest record after the first stay"] --> b["stay, support, review, search and email fields"] --> c{"every field present<br/>and in range?"}
+  c -- yes --> d["raw record"]
+  c -- no --> e["API returns 400"]
+```
+
+**Steps**
+
+1. Collect only what is known after the first stay, so nothing from the future leaks into the prediction.
+2. Check each field against the ranges in `RAW_SCHEMA`.
+3. Keep the logged arm and the 12-month outcome aside: they train and score the models, and are never inputs.
 
 **Worked examples**
 
@@ -98,6 +390,21 @@ What is known after the first stay.
 
 The same transform is used for training and serving. Derived signals are shown.
 
+```mermaid
+flowchart LR
+  a["raw record"] --> b["build_features"]
+  b --> c["friction index<br/>search velocity<br/>marketing fatigue"]
+  b --> d["raw numeric fields"]
+  c --> e["model input vector"]
+  d --> e
+```
+
+**Steps**
+
+1. Apply one function, `build_features`, in training, evaluation and serving.
+2. Add the derived signals that summarise several raw fields.
+3. Read the effect drivers below: they show which inputs move the estimated effect, by mean |SHAP|.
+
 **Worked examples**
 
 | quantity | A: Persuadable | B: Sleeping Dog | C: Always-Taker | D: Lost Cause |
@@ -126,6 +433,19 @@ $$
 \hat e_k(x) = P(T = k \mid X = x)
 $$
 
+```mermaid
+flowchart LR
+  a["features"] --> b["XGBoost classifier<br/>four arms"] --> c["P(arm given features)"]
+  c --> d["weights 1 / e for<br/>evaluation curves"]
+  c --> f["doubly robust and<br/>IPW policy value"]
+```
+
+**Steps**
+
+1. Past campaigns did not pick users at random, so estimate each arm's chance for this guest.
+2. Use the estimate to reweight the logs during evaluation. The served decision does not need it.
+3. Check overlap: the smallest probability must stay well above zero for effects to be estimable.
+
 **Worked examples**
 
 | quantity | A: Persuadable | B: Sleeping Dog | C: Always-Taker | D: Lost Cause |
@@ -150,6 +470,19 @@ $$
 #### Guest 4. Baseline margin and redemption
 
 Expected margin with no intervention, and the chance each offer is actually redeemed.
+
+```mermaid
+flowchart LR
+  a["features"] --> b["baseline regressor<br/>control rows only"] --> c["margin with no offer"]
+  a --> d["one redemption classifier<br/>per arm"] --> e["P(redeem)"]
+  a --> f["churn classifier"] --> g["benchmark policy only"]
+```
+
+**Steps**
+
+1. Predict the margin this guest brings with no intervention.
+2. Predict, per arm, the chance the offer is used. Cost is paid only then.
+3. Score churn risk as well, to compare against conventional targeting.
 
 **Worked examples**
 
@@ -182,6 +515,24 @@ Incremental 12-month margin of each arm versus control. The causal forest serves
 $$
 Y - \hat m(X) = \sum_k \tau_k(X)\,\big(\mathbb{1}[T=k] - \hat e_k(X)\big) + \varepsilon
 $$
+
+```mermaid
+flowchart LR
+  a["features"] --> m["outcome model m(X)"]
+  a --> e["arm model e(X)"]
+  m --> r["residuals"]
+  e --> r
+  r --> f["causal forest"] --> t["effect and 95% interval<br/>for T1, T2, T3"]
+  a --> x["X-Learner"] -.-> cmp["comparison only"]
+  a --> n["DragonNet"] -.-> cmp
+```
+
+**Steps**
+
+1. Remove what features alone predict about the outcome and about who was treated.
+2. Fit the forest on what is left, which gives an effect per arm with an interval.
+3. Run the two challengers on the same rows. They are reported, not served.
+4. Compare all three with the true effect, which exists only because the data is synthetic.
 
 **Worked examples**
 
@@ -227,6 +578,22 @@ $$
 \hat\tau_k^{LB}(x) > 0 \quad\text{and}\quad \hat\tau_k(x) - c_k\,\hat r_k(x) > \delta
 $$
 
+```mermaid
+flowchart LR
+  a["effect, lower bound,<br/>P(redeem), cost"] --> b{"lower bound > 0?"}
+  b -- no --> x["arm rejected"]
+  b -- yes --> c["net = effect - cost x P(redeem)"]
+  c --> d{"net > hurdle?"}
+  d -- no --> x
+  d -- yes --> ok["arm qualifies"]
+```
+
+**Steps**
+
+1. Compute the expected cost of each arm: face cost times redemption probability.
+2. Reject arms whose effect could plausibly be zero or negative.
+3. Reject arms whose net gain does not clear the hurdle.
+
 **Worked examples**
 
 | quantity | A: Persuadable | B: Sleeping Dog | C: Always-Taker | D: Lost Cause |
@@ -258,6 +625,22 @@ $$
 
 A label for why a user is, or is not, worth targeting.
 
+```mermaid
+flowchart LR
+  a{"any arm qualifies?"} -- yes --> p["Persuadable"]
+  a -- no --> b{"an effect below<br/>minus the threshold?"}
+  b -- yes --> s["Sleeping Dog"]
+  b -- no --> c{"baseline margin at or<br/>above the median?"}
+  c -- yes --> t["Always-Taker"]
+  c -- no --> l["Lost Cause"]
+```
+
+**Steps**
+
+1. Label the guest from the gate result, the effects and the baseline margin.
+2. Use the label to explain the decision. The margin gate, not the label, picks the arm.
+3. Read precision and recall against the latent group to see how far to trust each label.
+
 **Worked examples**
 
 | quantity | A: Persuadable | B: Sleeping Dog | C: Always-Taker | D: Lost Cause |
@@ -285,6 +668,24 @@ $$
 k^*(x) = \arg\max_k\,\big[\hat\tau_k(x) - (1+\lambda)\,c_k\,\hat r_k(x)\big],\qquad \sum_i c\,\hat r \le B
 $$
 
+```mermaid
+flowchart LR
+  a["qualifying arms"] --> g{"T2 or T3 and market<br/>over 90% booked?"}
+  g -- yes --> x["drop the credit arm"]
+  g -- no --> k["score = effect - (1 + lambda) x cost"]
+  x --> k
+  k --> s{"total spend within B?"}
+  s -- no --> l["raise lambda by bisection"] --> k
+  s -- yes --> o["best arm, or control"]
+```
+
+**Steps**
+
+1. Apply the supply guardrail before any money is allocated.
+2. Start with lambda = 0. If spend exceeds the budget, raise lambda until it fits.
+3. Fill any leftover budget with the best remaining upgrades.
+4. Record a reason: assigned, occupancy_guardrail, budget, negative_effect, uncertain_effect or below_hurdle.
+
 **Worked examples**
 
 | quantity | A: Persuadable | B: Sleeping Dog | C: Always-Taker | D: Lost Cause |
@@ -311,6 +712,21 @@ $$
 #### Guest 9. Decision and outcome
 
 The offer sent, and what it is truly worth according to the generator's ground truth.
+
+```mermaid
+flowchart LR
+  a["chosen arm"] --> b["API response<br/>offer, reason, archetype"]
+  a --> c["true net margin<br/>synthetic ground truth"]
+  a --> d["doubly robust and IPW<br/>from logs"]
+  c --> e["compare with no offer,<br/>blanket and churn targeting"]
+  d --> e
+```
+
+**Steps**
+
+1. Return the offer, or nothing, with the reason and expected net margin.
+2. Score the whole test split against ground truth.
+3. Repeat the score with log-only estimators, which is all that real data would allow.
 
 **Worked examples**
 
@@ -349,6 +765,19 @@ flowchart LR
 
 The listing's state on day 14.
 
+```mermaid
+flowchart LR
+  a["host record on day 14 of the listing"] --> b["price, booking, calendar, photo and market fields"] --> c{"every field present<br/>and in range?"}
+  c -- yes --> d["raw record"]
+  c -- no --> e["API returns 400"]
+```
+
+**Steps**
+
+1. Collect only what is known on day 14 of the listing, so nothing from the future leaks into the prediction.
+2. Check each field against the ranges in `RAW_SCHEMA`.
+3. Keep the logged arm and the 12-month outcome aside: they train and score the models, and are never inputs.
+
 **Worked examples**
 
 | quantity | A: Persuadable | B: Sleeping Dog | C: Always-Taker | D: Lost Cause |
@@ -382,6 +811,21 @@ The listing's state on day 14.
 
 The same transform is used for training and serving. Derived signals are shown.
 
+```mermaid
+flowchart LR
+  a["raw record"] --> b["build_features"]
+  b --> c["price gap to comps<br/>calendar openness<br/>scarcity, latency"]
+  b --> d["raw numeric fields"]
+  c --> e["model input vector"]
+  d --> e
+```
+
+**Steps**
+
+1. Apply one function, `build_features`, in training, evaluation and serving.
+2. Add the derived signals that summarise several raw fields.
+3. Read the effect drivers below: they show which inputs move the estimated effect, by mean |SHAP|.
+
 **Worked examples**
 
 | quantity | A: Persuadable | B: Sleeping Dog | C: Always-Taker | D: Lost Cause |
@@ -412,6 +856,19 @@ $$
 \hat e_k(x) = P(T = k \mid X = x)
 $$
 
+```mermaid
+flowchart LR
+  a["features"] --> b["XGBoost classifier<br/>four arms"] --> c["P(arm given features)"]
+  c --> d["weights 1 / e for<br/>evaluation curves"]
+  c --> f["doubly robust and<br/>IPW policy value"]
+```
+
+**Steps**
+
+1. Past campaigns did not pick users at random, so estimate each arm's chance for this host.
+2. Use the estimate to reweight the logs during evaluation. The served decision does not need it.
+3. Check overlap: the smallest probability must stay well above zero for effects to be estimable.
+
 **Worked examples**
 
 | quantity | A: Persuadable | B: Sleeping Dog | C: Always-Taker | D: Lost Cause |
@@ -436,6 +893,19 @@ $$
 #### Host 4. Baseline margin and redemption
 
 Expected margin with no intervention, and the chance each offer is actually redeemed.
+
+```mermaid
+flowchart LR
+  a["features"] --> b["baseline regressor<br/>control rows only"] --> c["margin with no offer"]
+  a --> d["one redemption classifier<br/>per arm"] --> e["P(redeem)"]
+  a --> f["churn classifier"] --> g["benchmark policy only"]
+```
+
+**Steps**
+
+1. Predict the margin this host brings with no intervention.
+2. Predict, per arm, the chance the offer is used. Cost is paid only then.
+3. Score churn risk as well, to compare against conventional targeting.
 
 **Worked examples**
 
@@ -468,6 +938,24 @@ Incremental 12-month margin of each arm versus control. The causal forest serves
 $$
 Y - \hat m(X) = \sum_k \tau_k(X)\,\big(\mathbb{1}[T=k] - \hat e_k(X)\big) + \varepsilon
 $$
+
+```mermaid
+flowchart LR
+  a["features"] --> m["outcome model m(X)"]
+  a --> e["arm model e(X)"]
+  m --> r["residuals"]
+  e --> r
+  r --> f["causal forest"] --> t["effect and 95% interval<br/>for T1, T2, T3"]
+  a --> x["X-Learner"] -.-> cmp["comparison only"]
+  a --> n["DragonNet"] -.-> cmp
+```
+
+**Steps**
+
+1. Remove what features alone predict about the outcome and about who was treated.
+2. Fit the forest on what is left, which gives an effect per arm with an interval.
+3. Run the two challengers on the same rows. They are reported, not served.
+4. Compare all three with the true effect, which exists only because the data is synthetic.
 
 **Worked examples**
 
@@ -513,6 +1001,22 @@ $$
 \hat\tau_k^{LB}(x) > 0 \quad\text{and}\quad \hat\tau_k(x) - c_k\,\hat r_k(x) > \delta
 $$
 
+```mermaid
+flowchart LR
+  a["effect, lower bound,<br/>P(redeem), cost"] --> b{"lower bound > 0?"}
+  b -- no --> x["arm rejected"]
+  b -- yes --> c["net = effect - cost x P(redeem)"]
+  c --> d{"net > hurdle?"}
+  d -- no --> x
+  d -- yes --> ok["arm qualifies"]
+```
+
+**Steps**
+
+1. Compute the expected cost of each arm: face cost times redemption probability.
+2. Reject arms whose effect could plausibly be zero or negative.
+3. Reject arms whose net gain does not clear the hurdle.
+
 **Worked examples**
 
 | quantity | A: Persuadable | B: Sleeping Dog | C: Always-Taker | D: Lost Cause |
@@ -544,6 +1048,22 @@ $$
 
 A label for why a user is, or is not, worth targeting.
 
+```mermaid
+flowchart LR
+  a{"any arm qualifies?"} -- yes --> p["Persuadable"]
+  a -- no --> b{"an effect below<br/>minus the threshold?"}
+  b -- yes --> s["Sleeping Dog"]
+  b -- no --> c{"baseline margin at or<br/>above the median?"}
+  c -- yes --> t["Always-Taker"]
+  c -- no --> l["Lost Cause"]
+```
+
+**Steps**
+
+1. Label the host from the gate result, the effects and the baseline margin.
+2. Use the label to explain the decision. The margin gate, not the label, picks the arm.
+3. Read precision and recall against the latent group to see how far to trust each label.
+
 **Worked examples**
 
 | quantity | A: Persuadable | B: Sleeping Dog | C: Always-Taker | D: Lost Cause |
@@ -571,6 +1091,24 @@ $$
 k^*(x) = \arg\max_k\,\big[\hat\tau_k(x) - (1+\lambda)\,c_k\,\hat r_k(x)\big],\qquad \sum_i c\,\hat r \le B
 $$
 
+```mermaid
+flowchart LR
+  a["qualifying arms"] --> g{"host arm blocked<br/>by occupancy? never"}
+  g -- yes --> x["not used for hosts"]
+  g -- no --> k["score = effect - (1 + lambda) x cost"]
+  x --> k
+  k --> s{"total spend within B?"}
+  s -- no --> l["raise lambda by bisection"] --> k
+  s -- yes --> o["best arm, or control"]
+```
+
+**Steps**
+
+1. Apply the supply guardrail before any money is allocated.
+2. Start with lambda = 0. If spend exceeds the budget, raise lambda until it fits.
+3. Fill any leftover budget with the best remaining upgrades.
+4. Record a reason: assigned, occupancy_guardrail, budget, negative_effect, uncertain_effect or below_hurdle.
+
 **Worked examples**
 
 | quantity | A: Persuadable | B: Sleeping Dog | C: Always-Taker | D: Lost Cause |
@@ -597,6 +1135,21 @@ $$
 #### Host 9. Decision and outcome
 
 The offer sent, and what it is truly worth according to the generator's ground truth.
+
+```mermaid
+flowchart LR
+  a["chosen arm"] --> b["API response<br/>offer, reason, archetype"]
+  a --> c["true net margin<br/>synthetic ground truth"]
+  a --> d["doubly robust and IPW<br/>from logs"]
+  c --> e["compare with no offer,<br/>blanket and churn targeting"]
+  d --> e
+```
+
+**Steps**
+
+1. Return the offer, or nothing, with the reason and expected net margin.
+2. Score the whole test split against ground truth.
+3. Repeat the score with log-only estimators, which is all that real data would allow.
 
 **Worked examples**
 
@@ -683,28 +1236,6 @@ The offer sent, and what it is truly worth according to the generator's ground t
 
 ![overall metrics](outputs/screenshots/flow_overall.png)
 <!-- flow:end -->
-
-## Architecture
-
-```mermaid
-flowchart LR
-  D[synthetic data] --> F[shared features]
-  F --> CF[CausalForestDML<br/>XGBoost CUDA]
-  F --> CH[X-Learner / DragonNet CUDA]
-  F --> AUX[redemption, baseline,<br/>churn, propensity]
-  CF --> P[Lagrangian policy<br/>+ guardrails]
-  AUX --> P
-  P --> API[Flask API] --> UI[Streamlit]
-  P --> E[off-policy evaluation]
-  CH --> E
-```
-
-| Side | Arms | Signals |
-|---|---|---|
-| Guest | control, trust recovery ($4 internal), $25 credit, $50 credit | check-in delay, tickets, review delta, trip type, post-stay searches, marketing fatigue |
-| Host | control, smart-pricing nudge ($0), coaching call ($35), co-host match ($60) | price vs. comps, bookings at day 14, calendar openness, photo score, scarcity, response latency |
-
-More diagrams and guardrails: [docs/ARCHITECTURE_AND_FLOWS.md](docs/ARCHITECTURE_AND_FLOWS.md).
 
 ## Mathematics
 
@@ -847,6 +1378,7 @@ Everything is set in [config/config.yaml](config/config.yaml).
 
 ```
 config/   config.yaml                docs/     math and architecture
+presentation/  slide deck and its build script
 src/      utils data features models evaluation api ui
 tests/    pytest suites and Playwright capture
 outputs/  data models feature_viz plots screenshots metrics logs
