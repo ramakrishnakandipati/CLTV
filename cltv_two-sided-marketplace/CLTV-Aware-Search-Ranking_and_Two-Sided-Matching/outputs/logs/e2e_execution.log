@@ -1,0 +1,41 @@
+== training
+2027-01-01 03:33:08,742 INFO device: {'device': 'cuda:0', 'torch_version': '2.11.0+cu128', 'gpu_name': 'NVIDIA GeForce RTX 3090', 'vram': {'total_mb': 24576, 'used_mb_all_processes': 1240, 'allocated_mb_this_process': 0.0}}
+2027-01-01 03:33:08,743 INFO generating synthetic marketplace
+2027-01-01 03:33:10,465 INFO training two-tower retrieval on cuda:0
+2027-01-01 03:33:12,224 INFO learning position propensities (PAL)
+2027-01-01 03:33:16,205 INFO training XGBoost pBook on cuda
+2027-01-01 03:33:19,917 INFO training guest uplift models on cuda:0
+2027-01-01 03:33:29,817 INFO fitting EconML CausalForestDML (CPU) for comparison
+2027-01-01 03:33:31,552 INFO training host hazard model on cuda:0
+2027-01-01 03:33:34,791 INFO solving for lambda weights on validation sessions
+2027-01-01 03:33:35,369 INFO solver against pBook baseline: feasible=False
+2027-01-01 03:33:35,371 INFO solver: feasible=True lambda_1=0.500 lambda_2=0.675
+2027-01-01 03:33:35,371 INFO offline policy evaluation on test sessions
+D:\Ramakrishna_D\Python\GitProjects\CLTV\cltv_two-sided-marketplace\CLTV-Aware-Search-Ranking_and_Two-Sided-Matching\src\evaluation\policy_report.py:43: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\utils\tensor_numpy.cpp:219.)
+  tensor = lambda a: torch.as_tensor(np.asarray(a).reshape(-1, slate), device=batch.p.device,  # noqa: E731
+2027-01-01 03:33:35,521 INFO latency benchmarks
+2027-01-01 03:33:38,554 INFO rendering plots
+D:\Ramakrishna_D\Python\GitProjects\CLTV\cltv_two-sided-marketplace\CLTV-Aware-Search-Ranking_and_Two-Sided-Matching\src\evaluation\visualizations.py:160: FutureWarning: The NumPy global RNG was seeded by calling `np.random.seed`. In a future version this function will no longer use the global RNG. Pass `rng` explicitly to opt-in to the new behaviour and silence this warning.
+  shap.summary_plot(values, sample[PBOOK_FEATURES], plot_type=plot_type, show=False, max_display=15,
+D:\Ramakrishna_D\Python\GitProjects\CLTV\cltv_two-sided-marketplace\CLTV-Aware-Search-Ranking_and_Two-Sided-Matching\src\evaluation\visualizations.py:160: FutureWarning: The NumPy global RNG was seeded by calling `np.random.seed`. In a future version this function will no longer use the global RNG. Pass `rng` explicitly to opt-in to the new behaviour and silence this warning.
+  shap.summary_plot(values, sample[PBOOK_FEATURES], plot_type=plot_type, show=False, max_display=15,
+2027-01-01 03:33:41,407 INFO done in 33 s
+== tests
+.............................                                            [100%]
+============================== warnings summary ===============================
+tests/test_api.py::test_evaluate_ope_and_artifacts
+  D:\Ramakrishna_D\Python\GitProjects\CLTV\cltv_two-sided-marketplace\CLTV-Aware-Search-Ranking_and_Two-Sided-Matching\src\evaluation\policy_report.py:43: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\utils\tensor_numpy.cpp:219.)
+    tensor = lambda a: torch.as_tensor(np.asarray(a).reshape(-1, slate), device=batch.p.device,  # noqa: E731
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+29 passed, 1 warning in 10.66s
+== starting servers
+== screenshots
+saved flask_swagger.png
+saved ui_tab1_search.png
+saved ui_tab2_guest_uplift.png
+saved ui_tab3_host_survival.png
+saved ui_tab4_pareto.png
+saved ui_tab5_ope.png
+saved ui_tab6_docs.png
+== done. API: http://127.0.0.1:5000/apidocs/  UI: http://127.0.0.1:8501/

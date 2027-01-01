@@ -1,0 +1,47 @@
+seed: 42
+device: {prefer: auto, mixed_precision: true}
+data:
+  n_sessions: 50000
+  n_listings: 5000
+  n_hosts: 2000
+  n_guests: 10000
+  slate_size: 12
+  n_host_episodes: 30000
+  exploration_rate: 0.05
+  logging_temperature: 0.5
+  position_bias_power: 0.65
+markets:
+  NYC_SupplyConstrained:     {occupancy: 0.85, adr: 220, share: 0.30}
+  Austin_Balanced:           {occupancy: 0.66, adr: 150, share: 0.25}
+  Miami_Seasonal:            {occupancy: 0.68, adr: 190, share: 0.25, seasonal_amplitude: 0.18}
+  Phoenix_DemandConstrained: {occupancy: 0.45, adr: 120, share: 0.20}
+economics:
+  guest_fee_rate: 0.14
+  host_commission_rate: 0.03
+  support_cost: 180.0
+  host_monthly_discount: 0.01
+  host_value_months: 24
+  # Share of an active host's margin that is incremental to the marketplace
+  # (the rest would be absorbed by other supply).
+  supply_incrementality: 0.15
+retrieval: {embedding_dim: 32, epochs: 8, batch_size: 1024, lr: 0.003, top_n: 50}
+pbook: {pal_epochs: 12, rounds: 300, max_depth: 5, eta: 0.05}
+guest_uplift: {folds: 5, epochs: 60, batch_size: 1024, lr: 0.003, causal_forest_trees: 200}
+host_survival: {epochs: 40, batch_size: 2048, lr: 0.01, months: 12, max_k: 50}
+reranker:
+  lambda_1: 1.0
+  lambda_2_base: 0.5
+  gamma: 3.0
+  occupancy_target: 0.65
+  quality: {min_photo: 0.45, min_completeness: 0.55, max_price_ratio: 1.35}
+  impression_cap: 400
+solver:
+  delta_cvr: 0.005
+  tau_supply_lift: 0.01       # default tau_supply = logging-policy activation + this
+  lambda_1_max: 4.0
+  lambda_2_max: 3.0
+  grid_points: 11
+  refine_rounds: 2
+  max_sessions: 10000
+ope: {clip: 20.0, target_temperature: 0.1}
+serving: {api_port: 5000, ui_port: 8501}

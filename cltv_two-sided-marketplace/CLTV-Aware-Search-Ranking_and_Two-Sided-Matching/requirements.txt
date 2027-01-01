@@ -1,0 +1,23 @@
+# Install torch first from the CUDA index, e.g.
+#   pip install torch --index-url https://download.pytorch.org/whl/cu128
+torch>=2.4
+xgboost>=2.1
+econml>=0.16
+faiss-cpu>=1.8      # faiss-gpu is picked up automatically when installed (no Windows wheel)
+scikit-learn>=1.5
+numpy
+pandas
+pyarrow
+scipy
+pyyaml
+flask>=3.0
+flasgger>=0.9.7
+waitress
+streamlit>=1.40
+plotly>=5.20
+matplotlib
+seaborn
+shap
+requests
+pytest
+playwright
