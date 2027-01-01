@@ -43,6 +43,7 @@ fi
 
 echo "== training"
 "$PY" scripts/train_pipeline.py
+"$PY" scripts/compare_models.py
 
 echo "== tests"
 "$PY" -m pytest -q

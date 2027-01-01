@@ -1,0 +1,243 @@
+{
+  "pbook": {
+    "platt": {
+      "auc": 0.7805459051002928,
+      "logloss": 0.12769725262879134,
+      "ece": 0.001969406230885112
+    },
+    "uncalibrated": {
+      "auc": 0.7805840725646379,
+      "logloss": 0.12767422549803437,
+      "ece": 0.0018392316291792193
+    },
+    "position_only": {
+      "auc": 0.7052009760088386,
+      "logloss": 0.13737407054253953,
+      "ece": 0.0015595221571066177
+    },
+    "oracle": {
+      "auc": 0.7836578378726126,
+      "logloss": 0.12717892582687973,
+      "ece": 0.0020712921637126656
+    }
+  },
+  "position_propensity_mae": {
+    "pal": 0.014508375178802817,
+    "naive_click_ratio": 0.0629293495334608
+  },
+  "retrieval_popularity_recall": 0.1123152709359606,
+  "dispute": {
+    "auc": 0.6757473772608997,
+    "mean_predicted": 0.04000261053442955,
+    "observed": 0.035139573070607555
+  },
+  "repeat": {
+    "auc": 0.7323673569050639,
+    "mean_predicted": 0.3163546025753021,
+    "observed": 0.3192118226600985
+  },
+  "naive_uplift": {
+    "mean_estimate": -24.256503776673426,
+    "mean_truth": -20.837575855031865,
+    "rmse": 19.043908269677797
+  },
+  "survival_constant_mae": 0.13054338818498856,
+  "scenarios": {
+    "NYC: repeat-prone guest, tight supply": {
+      "query": {
+        "guest_id": 6,
+        "market_id": "NYC_SupplyConstrained",
+        "los": 3,
+        "occupancy_rate": 0.85,
+        "lambda_1": 0.5,
+        "lambda_2_base": 0.675,
+        "lambda_2_market": 1.2299301902635935,
+        "guardrails": true,
+        "segment": "repeat-prone"
+      },
+      "inventory": 1482,
+      "before": {
+        "cvr": 0.8626218128560998,
+        "margin": 120.35417578235086,
+        "guest_value": -31.001215075666316,
+        "host_value": 79.00797102508713,
+        "cold_start_bookings": 0.11868896677592389,
+        "friction_exposure": 0.6666666666666666,
+        "total_value": 168.36093173177167
+      },
+      "after": {
+        "cvr": 0.794201582084108,
+        "margin": 111.14777855276006,
+        "guest_value": 8.36214899914344,
+        "host_value": 222.01573248544665,
+        "cold_start_bookings": 0.3748805820941925,
+        "friction_exposure": 0.6666666666666666,
+        "total_value": 341.5256600373501
+      },
+      "pbook_max_median_min": [
+        0.4496169686317444,
+        0.27909059822559357,
+        0.16150684654712677
+      ],
+      "mean_margin": 79.2902225636382,
+      "mean_dispute": 0.03091216353534343,
+      "guest_uplift_best_worst": [
+        24.46648597717285,
+        -78.24964141845703
+      ],
+      "high_friction": 12,
+      "cold_start_boosted": 5,
+      "fail_quality": 11,
+      "paced": 3,
+      "new_in_top10": 8,
+      "top1_pbook_rank": 5
+    },
+    "Phoenix: first-time guest, soft demand": {
+      "query": {
+        "guest_id": 7,
+        "market_id": "Phoenix_DemandConstrained",
+        "los": 2,
+        "occupancy_rate": 0.45,
+        "lambda_1": 0.5,
+        "lambda_2_base": 0.675,
+        "lambda_2_market": 0.37044785436346783,
+        "guardrails": true,
+        "segment": "one-off"
+      },
+      "inventory": 1054,
+      "before": {
+        "cvr": 0.8975613248823804,
+        "margin": 40.48689152257008,
+        "guest_value": -0.05456343253525092,
+        "host_value": 5.610289167008329,
+        "cold_start_bookings": 0.0,
+        "friction_exposure": 0.3333333333333333,
+        "total_value": 46.04261725704316
+      },
+      "after": {
+        "cvr": 0.7994804881985904,
+        "margin": 40.33118955790701,
+        "guest_value": 2.223135697293676,
+        "host_value": 61.771808842863216,
+        "cold_start_bookings": 0.4441357841694451,
+        "friction_exposure": 0.0,
+        "total_value": 104.3261340980639
+      },
+      "pbook_max_median_min": [
+        0.5020447969436646,
+        0.2867578715085983,
+        0.17446376383304596
+      ],
+      "mean_margin": 24.607354586058104,
+      "mean_dispute": 0.037842807855232745,
+      "guest_uplift_best_worst": [
+        2.9487545490264893,
+        -11.698273658752441
+      ],
+      "high_friction": 16,
+      "cold_start_boosted": 4,
+      "fail_quality": 15,
+      "paced": 3,
+      "new_in_top10": 7,
+      "top1_pbook_rank": 28
+    },
+    "Austin: occasional guest, balanced": {
+      "query": {
+        "guest_id": 23,
+        "market_id": "Austin_Balanced",
+        "los": 4,
+        "occupancy_rate": 0.66,
+        "lambda_1": 0.5,
+        "lambda_2_base": 0.675,
+        "lambda_2_market": 0.6955568104186239,
+        "guardrails": true,
+        "segment": "occasional"
+      },
+      "inventory": 1276,
+      "before": {
+        "cvr": 0.8400891946999739,
+        "margin": 124.72143157192238,
+        "guest_value": 6.317363489398519,
+        "host_value": 13.639707453356205,
+        "cold_start_bookings": 0.10343116461220081,
+        "friction_exposure": 0.0,
+        "total_value": 144.67850251467712
+      },
+      "after": {
+        "cvr": 0.7605926754091814,
+        "margin": 112.00225848252184,
+        "guest_value": 6.650074005783112,
+        "host_value": 62.6058065810171,
+        "cold_start_bookings": 0.0,
+        "friction_exposure": 0.0,
+        "total_value": 181.25813906932206
+      },
+      "pbook_max_median_min": [
+        0.4074217975139618,
+        0.2615375369787216,
+        0.17586828768253326
+      ],
+      "mean_margin": 73.14862313001987,
+      "mean_dispute": 0.03300604927766743,
+      "guest_uplift_best_worst": [
+        9.896477699279785,
+        -34.962345123291016
+      ],
+      "high_friction": 14,
+      "cold_start_boosted": 4,
+      "fail_quality": 12,
+      "paced": 0,
+      "new_in_top10": 6,
+      "top1_pbook_rank": 42
+    },
+    "Miami: first-time guest, seasonal": {
+      "query": {
+        "guest_id": 7,
+        "market_id": "Miami_Seasonal",
+        "los": 5,
+        "occupancy_rate": 0.68,
+        "lambda_1": 0.5,
+        "lambda_2_base": 0.675,
+        "lambda_2_market": 0.7385676415010171,
+        "guardrails": true,
+        "segment": "one-off"
+      },
+      "inventory": 1188,
+      "before": {
+        "cvr": 0.9099526315530189,
+        "margin": 202.29457705428615,
+        "guest_value": -0.4160835218030349,
+        "host_value": 124.22087425097101,
+        "cold_start_bookings": 0.5296440124511719,
+        "friction_exposure": 0.0,
+        "total_value": 326.0993677834541
+      },
+      "after": {
+        "cvr": 0.8737458470219348,
+        "margin": 174.54982499986528,
+        "guest_value": 0.010651096461188711,
+        "host_value": 240.9715940284023,
+        "cold_start_bookings": 0.9259921109887905,
+        "friction_exposure": 0.0,
+        "total_value": 415.53207012472876
+      },
+      "pbook_max_median_min": [
+        0.5296440124511719,
+        0.2994594871997833,
+        0.19233949482440948
+      ],
+      "mean_margin": 114.73967581235718,
+      "mean_dispute": 0.03220341215357125,
+      "guest_uplift_best_worst": [
+        2.8634204864501953,
+        -5.163790702819824
+      ],
+      "high_friction": 12,
+      "cold_start_boosted": 7,
+      "fail_quality": 10,
+      "paced": 1,
+      "new_in_top10": 5,
+      "top1_pbook_rank": 1
+    }
+  }
+}
