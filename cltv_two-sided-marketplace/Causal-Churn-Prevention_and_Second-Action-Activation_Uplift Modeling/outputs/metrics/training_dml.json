@@ -1,0 +1,14 @@
+{
+  "guest": {
+    "causal_forest_seconds": 12.844204400025774,
+    "xlearner_seconds": 4.579022100020666,
+    "causal_forest_mb": 13.269861221313477,
+    "xlearner_mb": 0.9034996032714844
+  },
+  "host": {
+    "causal_forest_seconds": 8.230365800030995,
+    "xlearner_seconds": 4.507174499973189,
+    "causal_forest_mb": 9.570664405822754,
+    "xlearner_mb": 0.8907155990600586
+  }
+}

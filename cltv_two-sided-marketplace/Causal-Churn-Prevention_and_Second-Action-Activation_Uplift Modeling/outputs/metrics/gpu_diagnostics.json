@@ -1,0 +1,13 @@
+{
+  "device": "cuda",
+  "cuda_available": true,
+  "torch_version": "2.11.0+cu128",
+  "xgboost_version": "3.5.0",
+  "gpu_name": "NVIDIA GeForce RTX 3090",
+  "vram": {
+    "total_mb": 24576,
+    "used_mb_all_processes": 1240,
+    "allocated_mb_this_process": 0.0
+  },
+  "xgboost_train_device": "cuda"
+}

@@ -1,0 +1,54 @@
+seed: 42
+
+device:
+  prefer: auto            # auto | cuda | cpu   (env UPLIFT_DEVICE overrides)
+
+data:
+  n_guests: 50000
+  n_hosts: 30000
+  n_markets: 40
+  train_frac: 0.70
+  val_frac: 0.15          # remainder is the test (holdout) split
+  min_propensity: 0.05    # every arm keeps at least this probability (overlap)
+
+# Outcome Y = 12-month contribution margin BEFORE the intervention cost.
+# cost = face value or internal unit cost, incurred only when the offer is redeemed.
+# These costs are assumptions where the specification gives none.
+guest:
+  arms: ["Control", "Trust recovery (non-monetary)", "$25 targeted credit", "$50 recovery credit"]
+  costs: [0.0, 4.0, 25.0, 50.0]
+  voucher_arms: [2, 3]    # destination-bound credits, suppressed in saturated markets
+  blanket_arm: 2          # what "discount everyone" means
+  hurdle_delta: 3.0       # minimum net incremental margin per treated guest (USD)
+  sleeping_dog_threshold: 5.0    # an estimated effect below -threshold marks harm
+  budget_per_user: 4.0    # evaluation budget = this * number of guests scored
+
+host:
+  arms: ["Control", "Smart pricing + calendar nudge", "Superhost coaching call", "Local co-host matching"]
+  costs: [0.0, 0.0, 35.0, 60.0]
+  voucher_arms: []
+  blanket_arm: 2
+  hurdle_delta: 8.0
+  sleeping_dog_threshold: 20.0
+  budget_per_user: 10.0
+
+policy:
+  occupancy_cap: 0.90
+  alpha: 0.05             # confidence interval level (95%)
+
+training:
+  cv_folds: 3
+  nuisance_xgb: {n_estimators: 300, learning_rate: 0.05, max_depth: 4, min_child_weight: 20,
+                 subsample: 0.8, colsample_bytree: 0.8, reg_lambda: 2.0}
+  forest: {n_estimators: 200, min_samples_leaf: 40, max_depth: 14, max_samples: 0.45}
+  xlearner_xgb: {n_estimators: 300, learning_rate: 0.04, max_depth: 3, min_child_weight: 40,
+                 subsample: 0.8, reg_lambda: 5.0}
+  dragonnet: {hidden: 128, head_hidden: 64, dropout: 0.05, lr: 0.002, weight_decay: 0.001,
+              batch_size: 1024, epochs: 120, patience: 15, alpha: 1.0, beta: 0.1}
+
+serving:
+  api_host: 127.0.0.1
+  api_port: 5000
+  ui_port: 8501
+  max_score_batch: 5000
+  max_optimize_batch: 20000

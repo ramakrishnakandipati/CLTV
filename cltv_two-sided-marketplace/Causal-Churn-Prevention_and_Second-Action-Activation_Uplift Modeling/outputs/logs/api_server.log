@@ -1,0 +1,12 @@
+2027-01-01 13:28:34,218 INFO api:api.log | API on http://127.0.0.1:5000 (Swagger at /apidocs)
+2027-01-01 13:28:36,692 INFO api:api.log | scored 1 guest record(s) in 145.8ms
+2027-01-01 13:28:36,869 INFO api:api.log | scored 1 host record(s) in 100.2ms
+2027-01-01 13:28:49,538 INFO api:api.log | scored 1 guest record(s) in 106.0ms
+2027-01-01 13:28:49,663 INFO api:api.log | scored 1 guest record(s) in 132.7ms
+2027-01-01 13:28:49,771 INFO api:api.log | scored 1 guest record(s) in 124.8ms
+2027-01-01 13:28:49,938 INFO api:api.log | scored 1 guest record(s) in 88.2ms
+2027-01-01 13:28:57,119 INFO api:api.log | scored 1 host record(s) in 105.7ms
+2027-01-01 13:28:57,218 INFO api:api.log | scored 1 host record(s) in 167.6ms
+2027-01-01 13:28:57,325 INFO api:api.log | scored 1 host record(s) in 122.1ms
+2027-01-01 13:28:57,529 INFO api:api.log | scored 1 host record(s) in 80.7ms
+2027-01-01 13:29:19,702 INFO api:api.log | scored 1 guest record(s) in 79.2ms

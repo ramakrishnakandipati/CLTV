@@ -1,0 +1,16 @@
+{"ts": "2027-01-01T13:28:22", "level": "INFO", "logger": "api:api.log", "message": "scored 1 guest record(s) in 122.6ms", "side": "guest", "n": 1, "latency_ms": 122.63900000834838}
+{"ts": "2027-01-01T13:28:22", "level": "INFO", "logger": "api:api.log", "message": "scored 4 guest record(s) in 103.1ms", "side": "guest", "n": 4, "latency_ms": 103.1129999901168}
+{"ts": "2027-01-01T13:28:22", "level": "INFO", "logger": "api:api.log", "message": "scored 1 host record(s) in 114.0ms", "side": "host", "n": 1, "latency_ms": 113.95229998743162}
+{"ts": "2027-01-01T13:28:22", "level": "INFO", "logger": "api:api.log", "message": "scored 4 host record(s) in 106.5ms", "side": "host", "n": 4, "latency_ms": 106.54569999314845}
+{"ts": "2027-01-01T13:28:34", "level": "INFO", "logger": "api:api.log", "message": "API on http://127.0.0.1:5000 (Swagger at /apidocs)"}
+{"ts": "2027-01-01T13:28:36", "level": "INFO", "logger": "api:api.log", "message": "scored 1 guest record(s) in 145.8ms", "side": "guest", "n": 1, "latency_ms": 145.77489998191595}
+{"ts": "2027-01-01T13:28:36", "level": "INFO", "logger": "api:api.log", "message": "scored 1 host record(s) in 100.2ms", "side": "host", "n": 1, "latency_ms": 100.16600001836196}
+{"ts": "2027-01-01T13:28:49", "level": "INFO", "logger": "api:api.log", "message": "scored 1 guest record(s) in 106.0ms", "side": "guest", "n": 1, "latency_ms": 105.97960004815832}
+{"ts": "2027-01-01T13:28:49", "level": "INFO", "logger": "api:api.log", "message": "scored 1 guest record(s) in 132.7ms", "side": "guest", "n": 1, "latency_ms": 132.66589998966083}
+{"ts": "2027-01-01T13:28:49", "level": "INFO", "logger": "api:api.log", "message": "scored 1 guest record(s) in 124.8ms", "side": "guest", "n": 1, "latency_ms": 124.78860002011061}
+{"ts": "2027-01-01T13:28:49", "level": "INFO", "logger": "api:api.log", "message": "scored 1 guest record(s) in 88.2ms", "side": "guest", "n": 1, "latency_ms": 88.21140002692118}
+{"ts": "2027-01-01T13:28:57", "level": "INFO", "logger": "api:api.log", "message": "scored 1 host record(s) in 105.7ms", "side": "host", "n": 1, "latency_ms": 105.67530000116676}
+{"ts": "2027-01-01T13:28:57", "level": "INFO", "logger": "api:api.log", "message": "scored 1 host record(s) in 167.6ms", "side": "host", "n": 1, "latency_ms": 167.60200000135228}
+{"ts": "2027-01-01T13:28:57", "level": "INFO", "logger": "api:api.log", "message": "scored 1 host record(s) in 122.1ms", "side": "host", "n": 1, "latency_ms": 122.1456999774091}
+{"ts": "2027-01-01T13:28:57", "level": "INFO", "logger": "api:api.log", "message": "scored 1 host record(s) in 80.7ms", "side": "host", "n": 1, "latency_ms": 80.71080001536757}
+{"ts": "2027-01-01T13:29:19", "level": "INFO", "logger": "api:api.log", "message": "scored 1 guest record(s) in 79.2ms", "side": "guest", "n": 1, "latency_ms": 79.20769997872412}

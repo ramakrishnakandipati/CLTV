@@ -1,0 +1,22 @@
+# Install torch first from the CUDA index:
+#   pip install torch --index-url https://download.pytorch.org/whl/cu128
+torch>=2.4
+xgboost>=3.5,<3.6
+econml==0.17.1
+scikit-learn>=1.6,<1.10
+numpy
+pandas
+pyarrow
+scipy
+pyyaml
+joblib
+shap>=0.46
+matplotlib
+flask>=3.0
+flasgger>=0.9.7
+waitress
+plotly>=5.20
+streamlit>=1.40
+requests
+pytest
+playwright

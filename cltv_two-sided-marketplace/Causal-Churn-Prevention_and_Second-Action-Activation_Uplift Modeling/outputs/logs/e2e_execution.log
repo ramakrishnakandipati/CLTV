@@ -1,0 +1,73 @@
+== environment
+2027-01-01 13:26:37,007 INFO gpu_check:pipeline.log | HARDWARE MODE: CUDA (NVIDIA GeForce RTX 3090, XGBoost on cuda)
+== data
+2027-01-01 13:26:39,265 INFO data:pipeline.log | guest data: 50000 rows, archetypes {'always_taker': 0.392, 'persuadable': 0.383, 'sleeping_dog': 0.113, 'lost_cause': 0.112}, arm shares [0.354, 0.259, 0.229, 0.158]
+2027-01-01 13:26:39,586 INFO data:pipeline.log | host data: 30000 rows, archetypes {'always_taker': 0.473, 'persuadable': 0.405, 'sleeping_dog': 0.079, 'lost_cause': 0.043}, arm shares [0.314, 0.317, 0.221, 0.149]
+== features
+== training: DML
+2027-01-01 13:27:04,390 INFO train:pipeline.log | guest causal forest fitted in 12.8s (nuisances on cuda)
+2027-01-01 13:27:08,969 INFO train:pipeline.log | guest X-Learner fitted in 4.6s
+2027-01-01 13:27:12,806 INFO train:pipeline.log | saved guest_causal_forest.joblib (13.3 MB)
+2027-01-01 13:27:12,807 INFO train:pipeline.log | saved guest_xlearner.joblib (0.9 MB)
+2027-01-01 13:27:21,072 INFO train:pipeline.log | host causal forest fitted in 8.2s (nuisances on cuda)
+2027-01-01 13:27:25,580 INFO train:pipeline.log | host X-Learner fitted in 4.5s
+2027-01-01 13:27:29,359 INFO train:pipeline.log | saved host_causal_forest.joblib (9.6 MB)
+2027-01-01 13:27:29,360 INFO train:pipeline.log | saved host_xlearner.joblib (0.9 MB)
+== training: DragonNet
+2027-01-01 13:27:35,528 INFO train:pipeline.log | guest dragonnet epoch 1 train 2.0292 val 1.9673 gpu_peak 29MB
+2027-01-01 13:27:36,332 INFO train:pipeline.log | guest dragonnet epoch 5 train 1.9237 val 1.9425 gpu_peak 29MB
+2027-01-01 13:27:37,206 INFO train:pipeline.log | guest dragonnet epoch 10 train 1.8933 val 1.9031 gpu_peak 29MB
+2027-01-01 13:27:38,178 INFO train:pipeline.log | guest dragonnet epoch 15 train 1.8778 val 1.8973 gpu_peak 29MB
+2027-01-01 13:27:39,034 INFO train:pipeline.log | guest dragonnet epoch 20 train 1.8726 val 1.8994 gpu_peak 29MB
+2027-01-01 13:27:39,780 INFO train:pipeline.log | guest dragonnet epoch 25 train 1.8652 val 1.8893 gpu_peak 29MB
+2027-01-01 13:27:40,528 INFO train:pipeline.log | guest dragonnet epoch 30 train 1.8618 val 1.8879 gpu_peak 29MB
+2027-01-01 13:27:41,289 INFO train:pipeline.log | guest dragonnet epoch 35 train 1.8607 val 1.8898 gpu_peak 29MB
+2027-01-01 13:27:42,156 INFO train:pipeline.log | guest dragonnet epoch 40 train 1.8592 val 1.8915 gpu_peak 29MB
+2027-01-01 13:27:42,674 INFO train:pipeline.log | guest dragonnet epoch 43 train 1.8564 val 1.8943 gpu_peak 29MB
+2027-01-01 13:27:42,679 INFO train:pipeline.log | guest dragonnet trained on cuda in 7.7s, best val 1.8863
+2027-01-01 13:27:42,835 INFO train:pipeline.log | host dragonnet epoch 1 train 1.9790 val 1.8764 gpu_peak 27MB
+2027-01-01 13:27:43,343 INFO train:pipeline.log | host dragonnet epoch 5 train 1.8516 val 1.8339 gpu_peak 27MB
+2027-01-01 13:27:43,815 INFO train:pipeline.log | host dragonnet epoch 10 train 1.8446 val 1.8354 gpu_peak 27MB
+2027-01-01 13:27:44,291 INFO train:pipeline.log | host dragonnet epoch 15 train 1.8341 val 1.8218 gpu_peak 27MB
+2027-01-01 13:27:44,754 INFO train:pipeline.log | host dragonnet epoch 20 train 1.8319 val 1.8251 gpu_peak 27MB
+2027-01-01 13:27:45,208 INFO train:pipeline.log | host dragonnet epoch 25 train 1.8216 val 1.8237 gpu_peak 27MB
+2027-01-01 13:27:45,671 INFO train:pipeline.log | host dragonnet epoch 30 train 1.8207 val 1.8231 gpu_peak 27MB
+2027-01-01 13:27:46,162 INFO train:pipeline.log | host dragonnet epoch 35 train 1.8167 val 1.8196 gpu_peak 27MB
+2027-01-01 13:27:46,639 INFO train:pipeline.log | host dragonnet epoch 40 train 1.8114 val 1.8268 gpu_peak 27MB
+2027-01-01 13:27:47,139 INFO train:pipeline.log | host dragonnet epoch 45 train 1.8072 val 1.8299 gpu_peak 27MB
+2027-01-01 13:27:47,629 INFO train:pipeline.log | host dragonnet epoch 50 train 1.8062 val 1.8252 gpu_peak 27MB
+2027-01-01 13:27:47,630 INFO train:pipeline.log | host dragonnet trained on cuda in 4.9s, best val 1.8196
+== evaluation
+2027-01-01 13:28:00,792 INFO evaluate:pipeline.log | guest control  true=116.53 DR=116.59 IPW=118.87 spend=0 treated=0.0% false=0.0%
+2027-01-01 13:28:00,792 INFO evaluate:pipeline.log | guest blanket  true=122.34 DR=121.31 IPW=119.17 spend=79869 treated=100.0% false=55.7%
+2027-01-01 13:28:00,792 INFO evaluate:pipeline.log | guest churn    true=124.80 DR=124.88 IPW=125.62 spend=29729 treated=38.4% false=23.7%
+2027-01-01 13:28:00,792 INFO evaluate:pipeline.log | guest causal   true=128.56 DR=127.90 IPW=127.36 spend=32941 treated=42.9% false=7.4%
+2027-01-01 13:28:00,792 INFO evaluate:pipeline.log | host control  true=447.10 DR=439.66 IPW=442.89 spend=0 treated=0.0% false=0.0%
+2027-01-01 13:28:00,792 INFO evaluate:pipeline.log | host blanket  true=464.70 DR=468.80 IPW=494.12 spend=89499 treated=100.0% false=53.6%
+2027-01-01 13:28:00,792 INFO evaluate:pipeline.log | host churn    true=468.67 DR=465.40 IPW=471.94 spend=46287 treated=40.5% false=12.4%
+2027-01-01 13:28:00,792 INFO evaluate:pipeline.log | host causal   true=483.43 DR=478.94 IPW=485.93 spend=28471 treated=40.2% false=6.5%
+== plots
+2027-01-01 13:28:17,162 INFO plots:pipeline.log | result plots written to D:\Ramakrishna_D\Python\GitProjects\CLTV\cltv_two-sided-marketplace\Causal-Churn-Prevention_and_Second-Action-Activation_Uplift Modeling\outputs\plots
+== tests
+....................................                                     [100%]
+36 passed in 6.62s
+== screenshots
+saved ui_tab1_overview.png
+saved ui_tab2_guest.png
+saved ui_tab3_host.png
+saved ui_tab4_optimizer.png
+saved ui_tab5_evaluation.png
+saved ui_tab6_math.png
+saved flask_swagger.png, flask_swagger_score.png
+== verifying artifacts
+== summary
+ side  policy  true_value  doubly_robust  true_spend_total  treated_share  false_targeting_rate
+guest control     116.529        116.585             0.000          0.000                 0.000
+guest blanket     122.336        121.311         79869.149          1.000                 0.557
+guest   churn     124.799        124.883         29728.885          0.384                 0.237
+guest  causal     128.564        127.903         32941.466          0.429                 0.074
+ host control     447.104        439.657             0.000          0.000                 0.000
+ host blanket     464.705        468.802         89498.536          1.000                 0.536
+ host   churn     468.668        465.395         46287.432          0.405                 0.124
+ host  causal     483.431        478.939         28471.188          0.402                 0.065
+== done: all artifacts present
