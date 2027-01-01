@@ -49,6 +49,7 @@ echo "== training: DML"; "$PY" -m src.models.dml_uplift
 echo "== training: DragonNet"; "$PY" -m src.models.dragonnet_gpu
 echo "== evaluation";    "$PY" -m src.evaluation.uplift_metrics
 echo "== plots";         "$PY" -m src.evaluation.plot_generator
+echo "== flow report";   "$PY" -m src.evaluation.flow_report
 echo "== tests";         "$PY" -m pytest -q 2>&1 | tee outputs/logs/pytest.log
 # Starts the API and the dashboard in the background, captures them and shuts both down.
 echo "== screenshots";   "$PY" tests/capture_screenshots.py
@@ -61,12 +62,18 @@ for f in \
   feature_viz/{guest_friction_vs_cate_heatmap,host_price_delta_churn_curve,propensity_score_overlap,archetype_segment_distribution}.png \
   plots/{guest,host}_qini_and_uplift_curves.png \
   plots/{policy_net_margin_comparison,budget_pareto_frontier,cate_feature_importance_shap}.png \
+  metrics/flow_report.json screenshots/flow_overall.png screenshots/ui_tab0_flow.png \
   screenshots/ui_tab{1_overview,2_guest,3_host,4_optimizer,5_evaluation,6_math}.png \
   screenshots/{flask_swagger,flask_swagger_score}.png \
   metrics/evaluation_metrics.json metrics/{cate_accuracy,ranking_metrics,policy_comparison,pareto_frontier}.csv \
   logs/{pipeline,api,pytest}.log
 do
   if [ ! -s "outputs/$f" ]; then echo "MISSING or empty: outputs/$f"; missing=1; fi
+done
+# One screenshot per flow stage, named after the stages in src/evaluation/flow_report.py.
+for f in $("$PY" -c "from src.evaluation.flow_report import STAGES
+print(' '.join(f'flow_{s}_{n:02d}_{k}.png' for s in ('guest','host') for n, (k, _) in enumerate(STAGES, 1)))" | tr -d '\r'); do
+  if [ ! -s "outputs/screenshots/$f" ]; then echo "MISSING or empty: outputs/screenshots/$f"; missing=1; fi
 done
 [ "$missing" -eq 0 ] || exit 1
 

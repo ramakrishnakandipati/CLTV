@@ -1,43 +1,44 @@
-{"ts": "2027-01-01T13:26:37", "level": "INFO", "logger": "gpu_check:pipeline.log", "message": "HARDWARE MODE: CUDA (NVIDIA GeForce RTX 3090, XGBoost on cuda)", "device": "cuda", "cuda_available": true, "torch_version": "2.11.0+cu128", "xgboost_version": "3.5.0", "gpu_name": "NVIDIA GeForce RTX 3090", "vram": {"total_mb": 24576, "used_mb_all_processes": 1240, "allocated_mb_this_process": 0.0}, "xgboost_train_device": "cuda"}
-{"ts": "2027-01-01T13:26:39", "level": "INFO", "logger": "data:pipeline.log", "message": "guest data: 50000 rows, archetypes {'always_taker': 0.392, 'persuadable': 0.383, 'sleeping_dog': 0.113, 'lost_cause': 0.112}, arm shares [0.354, 0.259, 0.229, 0.158]", "archetypes": {"always_taker": 0.392, "persuadable": 0.383, "sleeping_dog": 0.113, "lost_cause": 0.112}, "arm_shares": [0.354, 0.259, 0.229, 0.158]}
-{"ts": "2027-01-01T13:26:39", "level": "INFO", "logger": "data:pipeline.log", "message": "host data: 30000 rows, archetypes {'always_taker': 0.473, 'persuadable': 0.405, 'sleeping_dog': 0.079, 'lost_cause': 0.043}, arm shares [0.314, 0.317, 0.221, 0.149]", "archetypes": {"always_taker": 0.473, "persuadable": 0.405, "sleeping_dog": 0.079, "lost_cause": 0.043}, "arm_shares": [0.314, 0.317, 0.221, 0.149]}
-{"ts": "2027-01-01T13:27:04", "level": "INFO", "logger": "train:pipeline.log", "message": "guest causal forest fitted in 12.8s (nuisances on cuda)", "device": "cuda", "cuda_available": true, "torch_version": "2.11.0+cu128", "xgboost_version": "3.5.0", "gpu_name": "NVIDIA GeForce RTX 3090", "vram": {"total_mb": 24576, "used_mb_all_processes": 1274, "allocated_mb_this_process": 0.0}}
-{"ts": "2027-01-01T13:27:08", "level": "INFO", "logger": "train:pipeline.log", "message": "guest X-Learner fitted in 4.6s"}
-{"ts": "2027-01-01T13:27:12", "level": "INFO", "logger": "train:pipeline.log", "message": "saved guest_causal_forest.joblib (13.3 MB)"}
-{"ts": "2027-01-01T13:27:12", "level": "INFO", "logger": "train:pipeline.log", "message": "saved guest_xlearner.joblib (0.9 MB)"}
-{"ts": "2027-01-01T13:27:21", "level": "INFO", "logger": "train:pipeline.log", "message": "host causal forest fitted in 8.2s (nuisances on cuda)", "device": "cuda", "cuda_available": true, "torch_version": "2.11.0+cu128", "xgboost_version": "3.5.0", "gpu_name": "NVIDIA GeForce RTX 3090", "vram": {"total_mb": 24576, "used_mb_all_processes": 1276, "allocated_mb_this_process": 0.0}}
-{"ts": "2027-01-01T13:27:25", "level": "INFO", "logger": "train:pipeline.log", "message": "host X-Learner fitted in 4.5s"}
-{"ts": "2027-01-01T13:27:29", "level": "INFO", "logger": "train:pipeline.log", "message": "saved host_causal_forest.joblib (9.6 MB)"}
-{"ts": "2027-01-01T13:27:29", "level": "INFO", "logger": "train:pipeline.log", "message": "saved host_xlearner.joblib (0.9 MB)"}
-{"ts": "2027-01-01T13:27:35", "level": "INFO", "logger": "train:pipeline.log", "message": "guest dragonnet epoch 1 train 2.0292 val 1.9673 gpu_peak 29MB"}
-{"ts": "2027-01-01T13:27:36", "level": "INFO", "logger": "train:pipeline.log", "message": "guest dragonnet epoch 5 train 1.9237 val 1.9425 gpu_peak 29MB"}
-{"ts": "2027-01-01T13:27:37", "level": "INFO", "logger": "train:pipeline.log", "message": "guest dragonnet epoch 10 train 1.8933 val 1.9031 gpu_peak 29MB"}
-{"ts": "2027-01-01T13:27:38", "level": "INFO", "logger": "train:pipeline.log", "message": "guest dragonnet epoch 15 train 1.8778 val 1.8973 gpu_peak 29MB"}
-{"ts": "2027-01-01T13:27:39", "level": "INFO", "logger": "train:pipeline.log", "message": "guest dragonnet epoch 20 train 1.8726 val 1.8994 gpu_peak 29MB"}
-{"ts": "2027-01-01T13:27:39", "level": "INFO", "logger": "train:pipeline.log", "message": "guest dragonnet epoch 25 train 1.8652 val 1.8893 gpu_peak 29MB"}
-{"ts": "2027-01-01T13:27:40", "level": "INFO", "logger": "train:pipeline.log", "message": "guest dragonnet epoch 30 train 1.8618 val 1.8879 gpu_peak 29MB"}
-{"ts": "2027-01-01T13:27:41", "level": "INFO", "logger": "train:pipeline.log", "message": "guest dragonnet epoch 35 train 1.8607 val 1.8898 gpu_peak 29MB"}
-{"ts": "2027-01-01T13:27:42", "level": "INFO", "logger": "train:pipeline.log", "message": "guest dragonnet epoch 40 train 1.8592 val 1.8915 gpu_peak 29MB"}
-{"ts": "2027-01-01T13:27:42", "level": "INFO", "logger": "train:pipeline.log", "message": "guest dragonnet epoch 43 train 1.8564 val 1.8943 gpu_peak 29MB"}
-{"ts": "2027-01-01T13:27:42", "level": "INFO", "logger": "train:pipeline.log", "message": "guest dragonnet trained on cuda in 7.7s, best val 1.8863", "device": "cuda", "cuda_available": true, "torch_version": "2.11.0+cu128", "xgboost_version": "3.5.0", "gpu_name": "NVIDIA GeForce RTX 3090", "vram": {"total_mb": 24576, "used_mb_all_processes": 1354, "allocated_mb_this_process": 22.0}}
-{"ts": "2027-01-01T13:27:42", "level": "INFO", "logger": "train:pipeline.log", "message": "host dragonnet epoch 1 train 1.9790 val 1.8764 gpu_peak 27MB"}
-{"ts": "2027-01-01T13:27:43", "level": "INFO", "logger": "train:pipeline.log", "message": "host dragonnet epoch 5 train 1.8516 val 1.8339 gpu_peak 27MB"}
-{"ts": "2027-01-01T13:27:43", "level": "INFO", "logger": "train:pipeline.log", "message": "host dragonnet epoch 10 train 1.8446 val 1.8354 gpu_peak 27MB"}
-{"ts": "2027-01-01T13:27:44", "level": "INFO", "logger": "train:pipeline.log", "message": "host dragonnet epoch 15 train 1.8341 val 1.8218 gpu_peak 27MB"}
-{"ts": "2027-01-01T13:27:44", "level": "INFO", "logger": "train:pipeline.log", "message": "host dragonnet epoch 20 train 1.8319 val 1.8251 gpu_peak 27MB"}
-{"ts": "2027-01-01T13:27:45", "level": "INFO", "logger": "train:pipeline.log", "message": "host dragonnet epoch 25 train 1.8216 val 1.8237 gpu_peak 27MB"}
-{"ts": "2027-01-01T13:27:45", "level": "INFO", "logger": "train:pipeline.log", "message": "host dragonnet epoch 30 train 1.8207 val 1.8231 gpu_peak 27MB"}
-{"ts": "2027-01-01T13:27:46", "level": "INFO", "logger": "train:pipeline.log", "message": "host dragonnet epoch 35 train 1.8167 val 1.8196 gpu_peak 27MB"}
-{"ts": "2027-01-01T13:27:46", "level": "INFO", "logger": "train:pipeline.log", "message": "host dragonnet epoch 40 train 1.8114 val 1.8268 gpu_peak 27MB"}
-{"ts": "2027-01-01T13:27:47", "level": "INFO", "logger": "train:pipeline.log", "message": "host dragonnet epoch 45 train 1.8072 val 1.8299 gpu_peak 27MB"}
-{"ts": "2027-01-01T13:27:47", "level": "INFO", "logger": "train:pipeline.log", "message": "host dragonnet epoch 50 train 1.8062 val 1.8252 gpu_peak 27MB"}
-{"ts": "2027-01-01T13:27:47", "level": "INFO", "logger": "train:pipeline.log", "message": "host dragonnet trained on cuda in 4.9s, best val 1.8196", "device": "cuda", "cuda_available": true, "torch_version": "2.11.0+cu128", "xgboost_version": "3.5.0", "gpu_name": "NVIDIA GeForce RTX 3090", "vram": {"total_mb": 24576, "used_mb_all_processes": 1354, "allocated_mb_this_process": 20.9}}
-{"ts": "2027-01-01T13:28:00", "level": "INFO", "logger": "evaluate:pipeline.log", "message": "guest control  true=116.53 DR=116.59 IPW=118.87 spend=0 treated=0.0% false=0.0%"}
-{"ts": "2027-01-01T13:28:00", "level": "INFO", "logger": "evaluate:pipeline.log", "message": "guest blanket  true=122.34 DR=121.31 IPW=119.17 spend=79869 treated=100.0% false=55.7%"}
-{"ts": "2027-01-01T13:28:00", "level": "INFO", "logger": "evaluate:pipeline.log", "message": "guest churn    true=124.80 DR=124.88 IPW=125.62 spend=29729 treated=38.4% false=23.7%"}
-{"ts": "2027-01-01T13:28:00", "level": "INFO", "logger": "evaluate:pipeline.log", "message": "guest causal   true=128.56 DR=127.90 IPW=127.36 spend=32941 treated=42.9% false=7.4%"}
-{"ts": "2027-01-01T13:28:00", "level": "INFO", "logger": "evaluate:pipeline.log", "message": "host control  true=447.10 DR=439.66 IPW=442.89 spend=0 treated=0.0% false=0.0%"}
-{"ts": "2027-01-01T13:28:00", "level": "INFO", "logger": "evaluate:pipeline.log", "message": "host blanket  true=464.70 DR=468.80 IPW=494.12 spend=89499 treated=100.0% false=53.6%"}
-{"ts": "2027-01-01T13:28:00", "level": "INFO", "logger": "evaluate:pipeline.log", "message": "host churn    true=468.67 DR=465.40 IPW=471.94 spend=46287 treated=40.5% false=12.4%"}
-{"ts": "2027-01-01T13:28:00", "level": "INFO", "logger": "evaluate:pipeline.log", "message": "host causal   true=483.43 DR=478.94 IPW=485.93 spend=28471 treated=40.2% false=6.5%"}
-{"ts": "2027-01-01T13:28:17", "level": "INFO", "logger": "plots:pipeline.log", "message": "result plots written to D:\\Ramakrishna_D\\Python\\GitProjects\\CLTV\\cltv_two-sided-marketplace\\Causal-Churn-Prevention_and_Second-Action-Activation_Uplift Modeling\\outputs\\plots"}
+{"ts": "2027-01-01T13:34:41", "level": "INFO", "logger": "gpu_check:pipeline.log", "message": "HARDWARE MODE: CUDA (NVIDIA GeForce RTX 3090, XGBoost on cuda)", "device": "cuda", "cuda_available": true, "torch_version": "2.11.0+cu128", "xgboost_version": "3.5.0", "gpu_name": "NVIDIA GeForce RTX 3090", "vram": {"total_mb": 24576, "used_mb_all_processes": 1240, "allocated_mb_this_process": 0.0}, "xgboost_train_device": "cuda"}
+{"ts": "2027-01-01T13:34:45", "level": "INFO", "logger": "data:pipeline.log", "message": "guest data: 50000 rows, archetypes {'always_taker': 0.392, 'persuadable': 0.383, 'sleeping_dog': 0.113, 'lost_cause': 0.112}, arm shares [0.354, 0.259, 0.229, 0.158]", "archetypes": {"always_taker": 0.392, "persuadable": 0.383, "sleeping_dog": 0.113, "lost_cause": 0.112}, "arm_shares": [0.354, 0.259, 0.229, 0.158]}
+{"ts": "2027-01-01T13:34:46", "level": "INFO", "logger": "data:pipeline.log", "message": "host data: 30000 rows, archetypes {'always_taker': 0.473, 'persuadable': 0.405, 'sleeping_dog': 0.079, 'lost_cause': 0.043}, arm shares [0.314, 0.317, 0.221, 0.149]", "archetypes": {"always_taker": 0.473, "persuadable": 0.405, "sleeping_dog": 0.079, "lost_cause": 0.043}, "arm_shares": [0.314, 0.317, 0.221, 0.149]}
+{"ts": "2027-01-01T13:35:30", "level": "INFO", "logger": "train:pipeline.log", "message": "guest causal forest fitted in 21.8s (nuisances on cuda)", "device": "cuda", "cuda_available": true, "torch_version": "2.11.0+cu128", "xgboost_version": "3.5.0", "gpu_name": "NVIDIA GeForce RTX 3090", "vram": {"total_mb": 24576, "used_mb_all_processes": 1274, "allocated_mb_this_process": 0.0}}
+{"ts": "2027-01-01T13:35:36", "level": "INFO", "logger": "train:pipeline.log", "message": "guest X-Learner fitted in 5.8s"}
+{"ts": "2027-01-01T13:35:41", "level": "INFO", "logger": "train:pipeline.log", "message": "saved guest_causal_forest.joblib (13.3 MB)"}
+{"ts": "2027-01-01T13:35:41", "level": "INFO", "logger": "train:pipeline.log", "message": "saved guest_xlearner.joblib (0.9 MB)"}
+{"ts": "2027-01-01T13:35:54", "level": "INFO", "logger": "train:pipeline.log", "message": "host causal forest fitted in 13.0s (nuisances on cuda)", "device": "cuda", "cuda_available": true, "torch_version": "2.11.0+cu128", "xgboost_version": "3.5.0", "gpu_name": "NVIDIA GeForce RTX 3090", "vram": {"total_mb": 24576, "used_mb_all_processes": 1276, "allocated_mb_this_process": 0.0}}
+{"ts": "2027-01-01T13:36:01", "level": "INFO", "logger": "train:pipeline.log", "message": "host X-Learner fitted in 7.0s"}
+{"ts": "2027-01-01T13:36:08", "level": "INFO", "logger": "train:pipeline.log", "message": "saved host_causal_forest.joblib (9.6 MB)"}
+{"ts": "2027-01-01T13:36:08", "level": "INFO", "logger": "train:pipeline.log", "message": "saved host_xlearner.joblib (0.9 MB)"}
+{"ts": "2027-01-01T13:36:24", "level": "INFO", "logger": "train:pipeline.log", "message": "guest dragonnet epoch 1 train 2.0292 val 1.9673 gpu_peak 29MB"}
+{"ts": "2027-01-01T13:36:26", "level": "INFO", "logger": "train:pipeline.log", "message": "guest dragonnet epoch 5 train 1.9237 val 1.9425 gpu_peak 29MB"}
+{"ts": "2027-01-01T13:36:29", "level": "INFO", "logger": "train:pipeline.log", "message": "guest dragonnet epoch 10 train 1.8933 val 1.9031 gpu_peak 29MB"}
+{"ts": "2027-01-01T13:36:32", "level": "INFO", "logger": "train:pipeline.log", "message": "guest dragonnet epoch 15 train 1.8778 val 1.8973 gpu_peak 29MB"}
+{"ts": "2027-01-01T13:36:34", "level": "INFO", "logger": "train:pipeline.log", "message": "guest dragonnet epoch 20 train 1.8726 val 1.8994 gpu_peak 29MB"}
+{"ts": "2027-01-01T13:36:36", "level": "INFO", "logger": "train:pipeline.log", "message": "guest dragonnet epoch 25 train 1.8652 val 1.8893 gpu_peak 29MB"}
+{"ts": "2027-01-01T13:36:39", "level": "INFO", "logger": "train:pipeline.log", "message": "guest dragonnet epoch 30 train 1.8618 val 1.8879 gpu_peak 29MB"}
+{"ts": "2027-01-01T13:36:41", "level": "INFO", "logger": "train:pipeline.log", "message": "guest dragonnet epoch 35 train 1.8607 val 1.8898 gpu_peak 29MB"}
+{"ts": "2027-01-01T13:36:44", "level": "INFO", "logger": "train:pipeline.log", "message": "guest dragonnet epoch 40 train 1.8592 val 1.8915 gpu_peak 29MB"}
+{"ts": "2027-01-01T13:36:45", "level": "INFO", "logger": "train:pipeline.log", "message": "guest dragonnet epoch 43 train 1.8564 val 1.8943 gpu_peak 29MB"}
+{"ts": "2027-01-01T13:36:45", "level": "INFO", "logger": "train:pipeline.log", "message": "guest dragonnet trained on cuda in 22.2s, best val 1.8863", "device": "cuda", "cuda_available": true, "torch_version": "2.11.0+cu128", "xgboost_version": "3.5.0", "gpu_name": "NVIDIA GeForce RTX 3090", "vram": {"total_mb": 24576, "used_mb_all_processes": 1354, "allocated_mb_this_process": 22.0}}
+{"ts": "2027-01-01T13:36:45", "level": "INFO", "logger": "train:pipeline.log", "message": "host dragonnet epoch 1 train 1.9790 val 1.8764 gpu_peak 27MB"}
+{"ts": "2027-01-01T13:36:47", "level": "INFO", "logger": "train:pipeline.log", "message": "host dragonnet epoch 5 train 1.8516 val 1.8339 gpu_peak 27MB"}
+{"ts": "2027-01-01T13:36:48", "level": "INFO", "logger": "train:pipeline.log", "message": "host dragonnet epoch 10 train 1.8446 val 1.8354 gpu_peak 27MB"}
+{"ts": "2027-01-01T13:36:50", "level": "INFO", "logger": "train:pipeline.log", "message": "host dragonnet epoch 15 train 1.8341 val 1.8218 gpu_peak 27MB"}
+{"ts": "2027-01-01T13:36:51", "level": "INFO", "logger": "train:pipeline.log", "message": "host dragonnet epoch 20 train 1.8319 val 1.8251 gpu_peak 27MB"}
+{"ts": "2027-01-01T13:36:53", "level": "INFO", "logger": "train:pipeline.log", "message": "host dragonnet epoch 25 train 1.8216 val 1.8237 gpu_peak 27MB"}
+{"ts": "2027-01-01T13:36:54", "level": "INFO", "logger": "train:pipeline.log", "message": "host dragonnet epoch 30 train 1.8207 val 1.8231 gpu_peak 27MB"}
+{"ts": "2027-01-01T13:36:56", "level": "INFO", "logger": "train:pipeline.log", "message": "host dragonnet epoch 35 train 1.8167 val 1.8196 gpu_peak 27MB"}
+{"ts": "2027-01-01T13:36:57", "level": "INFO", "logger": "train:pipeline.log", "message": "host dragonnet epoch 40 train 1.8114 val 1.8268 gpu_peak 27MB"}
+{"ts": "2027-01-01T13:36:59", "level": "INFO", "logger": "train:pipeline.log", "message": "host dragonnet epoch 45 train 1.8072 val 1.8299 gpu_peak 27MB"}
+{"ts": "2027-01-01T13:37:01", "level": "INFO", "logger": "train:pipeline.log", "message": "host dragonnet epoch 50 train 1.8062 val 1.8252 gpu_peak 27MB"}
+{"ts": "2027-01-01T13:37:01", "level": "INFO", "logger": "train:pipeline.log", "message": "host dragonnet trained on cuda in 15.3s, best val 1.8196", "device": "cuda", "cuda_available": true, "torch_version": "2.11.0+cu128", "xgboost_version": "3.5.0", "gpu_name": "NVIDIA GeForce RTX 3090", "vram": {"total_mb": 24576, "used_mb_all_processes": 1354, "allocated_mb_this_process": 20.9}}
+{"ts": "2027-01-01T13:37:28", "level": "INFO", "logger": "evaluate:pipeline.log", "message": "guest control  true=116.53 DR=116.59 IPW=118.87 spend=0 treated=0.0% false=0.0%"}
+{"ts": "2027-01-01T13:37:28", "level": "INFO", "logger": "evaluate:pipeline.log", "message": "guest blanket  true=122.34 DR=121.31 IPW=119.17 spend=79869 treated=100.0% false=55.7%"}
+{"ts": "2027-01-01T13:37:28", "level": "INFO", "logger": "evaluate:pipeline.log", "message": "guest churn    true=124.80 DR=124.88 IPW=125.62 spend=29729 treated=38.4% false=23.7%"}
+{"ts": "2027-01-01T13:37:28", "level": "INFO", "logger": "evaluate:pipeline.log", "message": "guest causal   true=128.56 DR=127.90 IPW=127.36 spend=32941 treated=42.9% false=7.4%"}
+{"ts": "2027-01-01T13:37:28", "level": "INFO", "logger": "evaluate:pipeline.log", "message": "host control  true=447.10 DR=439.66 IPW=442.89 spend=0 treated=0.0% false=0.0%"}
+{"ts": "2027-01-01T13:37:28", "level": "INFO", "logger": "evaluate:pipeline.log", "message": "host blanket  true=464.70 DR=468.80 IPW=494.12 spend=89499 treated=100.0% false=53.6%"}
+{"ts": "2027-01-01T13:37:28", "level": "INFO", "logger": "evaluate:pipeline.log", "message": "host churn    true=468.67 DR=465.40 IPW=471.94 spend=46287 treated=40.5% false=12.4%"}
+{"ts": "2027-01-01T13:37:28", "level": "INFO", "logger": "evaluate:pipeline.log", "message": "host causal   true=483.43 DR=478.94 IPW=485.93 spend=28471 treated=40.2% false=6.5%"}
+{"ts": "2027-01-01T13:38:01", "level": "INFO", "logger": "plots:pipeline.log", "message": "result plots written to D:\\Ramakrishna_D\\Python\\GitProjects\\CLTV\\cltv_two-sided-marketplace\\Causal-Churn-Prevention_and_Second-Action-Activation_Uplift Modeling\\outputs\\plots"}
+{"ts": "2027-01-01T13:38:17", "level": "INFO", "logger": "flow:pipeline.log", "message": "flow report and README section written: {'guest': ['A: Persuadable', 'B: Sleeping Dog', 'C: Always-Taker', 'D: Lost Cause'], 'host': ['A: Persuadable', 'B: Sleeping Dog', 'C: Always-Taker', 'D: Lost Cause']}"}

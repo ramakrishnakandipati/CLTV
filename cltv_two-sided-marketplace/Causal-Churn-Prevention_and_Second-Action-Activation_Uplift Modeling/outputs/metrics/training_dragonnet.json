@@ -1,7 +1,7 @@
 {
   "guest": {
     "device": "cuda",
-    "seconds": 7.659141200012527,
+    "seconds": 22.221064699988347,
     "best_val_loss": 1.8862979412078857,
     "history": [
       {
@@ -266,7 +266,7 @@
   },
   "host": {
     "device": "cuda",
-    "seconds": 4.9131896999897435,
+    "seconds": 15.313523199991323,
     "best_val_loss": 1.8196074962615967,
     "history": [
       {

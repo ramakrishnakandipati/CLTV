@@ -1,4 +1,4 @@
-"""Six-tab Streamlit workbench. Scoring and optimization go through the Flask API.
+"""Streamlit workbench: the end-to-end flow plus six tabs. Live scoring and optimization go through the Flask API.
 
     streamlit run src/ui/streamlit_app.py
 """
@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 from src.features.feature_engineering import RAW_SCHEMA, TRIP_TYPES  # noqa: E402
+from src.ui import flow_tab  # noqa: E402
 from src.utils.io_helpers import SIDES, load_config, load_json, output_dir  # noqa: E402
 
 CFG = load_config()
@@ -283,9 +284,9 @@ def math_reference() -> None:
 def main() -> None:
     st.set_page_config(page_title="Causal Uplift Retention", layout="wide")
     st.title("Causal Churn Prevention & Second-Action Activation")
-    names = ["1. Executive Overview", "2. Guest Second-Stay", "3. Host Retention", "4. Budget Optimizer",
+    names = ["0. End-to-End Flow", "1. Executive Overview", "2. Guest Second-Stay", "3. Host Retention", "4. Budget Optimizer",
              "5. Evaluation", "6. Math Reference"]
-    for tab, render in zip(st.tabs(names), (overview, guest_simulator, host_simulator, batch_optimizer,
+    for tab, render in zip(st.tabs(names), (flow_tab.render, overview, guest_simulator, host_simulator, batch_optimizer,
                                             diagnostics, math_reference)):
         with tab:
             render()

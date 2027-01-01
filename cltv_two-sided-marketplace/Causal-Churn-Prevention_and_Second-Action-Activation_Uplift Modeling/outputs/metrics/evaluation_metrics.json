@@ -3,15 +3,15 @@
     "n_test": 7500,
     "budget": 30000.0,
     "expected_spend": 29994.24172115326,
-    "shadow_price_lambda": 0.8510990655896298,
+    "shadow_price_lambda": 0.8510990655896302,
     "accuracy": [
       {
         "side": "guest",
         "arm": 1,
         "model": "causal_forest",
         "cate_rmse": 5.836489799580405,
-        "cate_corr": 0.907345274686294,
-        "ate_estimate": 9.25403971132952,
+        "cate_corr": 0.9073452746862941,
+        "ate_estimate": 9.254039711329517,
         "ate_true": 9.601629750750956,
         "ci_coverage": 0.8102666666666667
       },
@@ -103,7 +103,7 @@
         "model": "causal_forest",
         "cate_rmse": 9.337678961090361,
         "cate_corr": 0.9559457852081916,
-        "ate_estimate": 24.248996306058412,
+        "ate_estimate": 24.248996306058416,
         "ate_true": 23.467551566975192,
         "ci_coverage": 0.8222666666666667
       },
@@ -305,7 +305,7 @@
         "policy": "causal",
         "ipw": 127.36446571022049,
         "snips": 127.02688502570656,
-        "doubly_robust": 127.90348026099194,
+        "doubly_robust": 127.90348026099193,
         "doubly_robust_se": 1.204312659124611,
         "true_value": 128.56400377423805,
         "true_incremental_net_total": 90263.89762207797,
@@ -514,8 +514,8 @@
       832
     ],
     "latency_ms_single": {
-      "p50": 109.8490500007756,
-      "p95": 118.99949999933597
+      "p50": 158.76489999936894,
+      "p95": 207.35356502409556
     }
   },
   "host": {
@@ -528,9 +528,9 @@
         "side": "host",
         "arm": 1,
         "model": "causal_forest",
-        "cate_rmse": 27.21476466801457,
+        "cate_rmse": 27.214764668014567,
         "cate_corr": 0.9150073486650404,
-        "ate_estimate": 16.938056211418793,
+        "ate_estimate": 16.93805621141879,
         "ate_true": 23.588722310476232,
         "ci_coverage": 0.7824444444444445
       },
@@ -575,8 +575,8 @@
         "arm": 2,
         "model": "causal_forest",
         "cate_rmse": 19.313832881354813,
-        "cate_corr": 0.926701007722399,
-        "ate_estimate": 33.89484228954839,
+        "cate_corr": 0.9267010077223992,
+        "ate_estimate": 33.8948422895484,
         "ate_true": 37.489217729933465,
         "ci_coverage": 0.8702222222222222
       },
@@ -621,7 +621,7 @@
         "arm": 3,
         "model": "causal_forest",
         "cate_rmse": 24.090570019630192,
-        "cate_corr": 0.8566153264144601,
+        "cate_corr": 0.8566153264144599,
         "ate_estimate": 34.488483710660596,
         "ate_true": 41.421474544989756,
         "ci_coverage": 0.8615555555555555
@@ -809,7 +809,7 @@
         "policy": "churn",
         "ipw": 471.9354766698819,
         "snips": 461.0298638071268,
-        "doubly_robust": 465.3951382386507,
+        "doubly_robust": 465.39513823865065,
         "doubly_robust_se": 5.322263103039658,
         "true_value": 468.6676483653101,
         "true_incremental_net_total": 97035.44991851022,
@@ -824,7 +824,7 @@
         "policy": "causal",
         "ipw": 485.9303287831303,
         "snips": 476.3494699571454,
-        "doubly_robust": 478.9392223086522,
+        "doubly_robust": 478.93922230865206,
         "doubly_robust_se": 5.328742164064944,
         "true_value": 483.4312824341723,
         "true_incremental_net_total": 163471.80322838976,
@@ -1031,8 +1031,8 @@
       343
     ],
     "latency_ms_single": {
-      "p50": 110.07684998912737,
-      "p95": 118.81449001957662
+      "p50": 156.53274999931455,
+      "p95": 232.4600500112865
     }
   }
 }

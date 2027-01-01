@@ -1,14 +1,14 @@
 {
   "guest": {
-    "causal_forest_seconds": 12.844204400025774,
-    "xlearner_seconds": 4.579022100020666,
-    "causal_forest_mb": 13.269861221313477,
+    "causal_forest_seconds": 21.848933500004932,
+    "xlearner_seconds": 5.789176599995699,
+    "causal_forest_mb": 13.269753456115723,
     "xlearner_mb": 0.9034996032714844
   },
   "host": {
-    "causal_forest_seconds": 8.230365800030995,
-    "xlearner_seconds": 4.507174499973189,
-    "causal_forest_mb": 9.570664405822754,
+    "causal_forest_seconds": 12.972532499989029,
+    "xlearner_seconds": 7.036966699990444,
+    "causal_forest_mb": 9.57071590423584,
     "xlearner_mb": 0.8907155990600586
   }
 }

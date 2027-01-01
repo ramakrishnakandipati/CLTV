@@ -1,4 +1,4 @@
-"""Headless Playwright captures of the six dashboard tabs and Swagger UI.
+"""Headless Playwright captures of every end-to-end flow stage, the six other tabs and Swagger UI.
 
 Starts the API and dashboard itself, changes inputs to trigger live scoring, and fails on any
 Streamlit exception or error box. Run: ``python tests/capture_screenshots.py``
@@ -18,9 +18,11 @@ sys.path.insert(0, str(ROOT))
 
 from playwright.sync_api import Page, sync_playwright  # noqa: E402
 
-from src.utils.io_helpers import load_config, output_dir  # noqa: E402
+from src.evaluation.flow_report import STAGES  # noqa: E402
+from src.utils.io_helpers import SIDES, load_config, output_dir  # noqa: E402
 
 WIDTH = 1500
+FLOW_TAB = "0. End-to-End Flow"
 TABS = [("1. Executive Overview", "ui_tab1_overview.png"), ("2. Guest Second-Stay", "ui_tab2_guest.png"),
         ("3. Host Retention", "ui_tab3_host.png"), ("4. Budget Optimizer", "ui_tab4_optimizer.png"),
         ("5. Evaluation", "ui_tab5_evaluation.png"), ("6. Math Reference", "ui_tab6_math.png")]
@@ -70,10 +72,35 @@ def full_height(page: Page, path: Path) -> None:
     page.set_viewport_size({"width": WIDTH, "height": 1000})
 
 
+def capture_flow(page: Page, out: Path) -> None:
+    """One image per stage and side (a whole flow is too tall to read as one picture)."""
+    page.get_by_role("tab", name=FLOW_TAB).click()
+    for side, subtab in (("guest", "Guest flow"), ("host", "Host flow"), (None, "Overall metrics")):
+        page.set_viewport_size({"width": WIDTH, "height": 1000})
+        page.get_by_role("tab", name=subtab).click()
+        page.set_viewport_size({"width": WIDTH, "height": 12000})
+        settle(page, 3500)
+        check_no_errors(page, subtab)
+        if side is None:
+            page.locator(".st-key-flow_overall").screenshot(path=str(out / "flow_overall.png"))
+            print("saved flow_overall.png")
+            continue
+        for number, (stage, _) in enumerate(STAGES, 1):
+            filename = f"flow_{side}_{number:02d}_{stage}.png"
+            page.locator(f".st-key-flow_{side}_{number}").screenshot(path=str(out / filename))
+            print("saved", filename)
+    page.set_viewport_size({"width": WIDTH, "height": 1000})
+    page.get_by_role("tab", name="Guest flow").click()
+    settle(page)
+    page.screenshot(path=str(out / "ui_tab0_flow.png"))
+    print("saved ui_tab0_flow.png")
+
+
 def capture_ui(page: Page, base: str, out: Path) -> None:
     page.goto(base)
-    page.get_by_role("tab", name=TABS[0][0]).wait_for(timeout=120_000)
+    page.get_by_role("tab", name=FLOW_TAB).wait_for(timeout=120_000)
     settle(page, 4000)
+    capture_flow(page, out)
     for tab, filename in TABS:
         page.get_by_role("tab", name=tab).click()
         settle(page)

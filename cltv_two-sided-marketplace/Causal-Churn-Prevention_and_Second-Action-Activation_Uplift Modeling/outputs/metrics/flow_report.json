@@ -1,0 +1,2402 @@
+{
+  "sides": {
+    "guest": {
+      "examples": [
+        "A: Persuadable",
+        "B: Sleeping Dog",
+        "C: Always-Taker",
+        "D: Lost Cause"
+      ],
+      "records": {
+        "A: Persuadable": {
+          "checkin_delay_min": 25.0,
+          "resolution_tickets": 1,
+          "ticket_severity": 3,
+          "review_delta": -1.69,
+          "days_since_stay": 53,
+          "post_stay_searches_14d": 0,
+          "promo_emails_30d": 7,
+          "email_open_rate": 0.447,
+          "used_coupon_stay1": 0,
+          "stay1_gbv": 399.14,
+          "market_occupancy": 0.92,
+          "trip_type": "leisure"
+        },
+        "B: Sleeping Dog": {
+          "checkin_delay_min": 0.0,
+          "resolution_tickets": 1,
+          "ticket_severity": 1,
+          "review_delta": 0.22,
+          "days_since_stay": 10,
+          "post_stay_searches_14d": 2,
+          "promo_emails_30d": 5,
+          "email_open_rate": 0.334,
+          "used_coupon_stay1": 0,
+          "stay1_gbv": 149.71,
+          "market_occupancy": 0.687,
+          "trip_type": "event"
+        },
+        "C: Always-Taker": {
+          "checkin_delay_min": 0.0,
+          "resolution_tickets": 0,
+          "ticket_severity": 0,
+          "review_delta": 0.37,
+          "days_since_stay": 54,
+          "post_stay_searches_14d": 1,
+          "promo_emails_30d": 0,
+          "email_open_rate": 0.408,
+          "used_coupon_stay1": 0,
+          "stay1_gbv": 279.22,
+          "market_occupancy": 0.823,
+          "trip_type": "family"
+        },
+        "D: Lost Cause": {
+          "checkin_delay_min": 0.0,
+          "resolution_tickets": 0,
+          "ticket_severity": 0,
+          "review_delta": -0.32,
+          "days_since_stay": 5,
+          "post_stay_searches_14d": 0,
+          "promo_emails_30d": 2,
+          "email_open_rate": 0.127,
+          "used_coupon_stay1": 1,
+          "stay1_gbv": 429.98,
+          "market_occupancy": 0.689,
+          "trip_type": "event"
+        }
+      },
+      "arms": [
+        "Control",
+        "Trust recovery (non-monetary)",
+        "$25 targeted credit",
+        "$50 recovery credit"
+      ],
+      "tau": {
+        "A: Persuadable": [
+          25.1929141832548,
+          27.576314024335986,
+          59.27666545159124
+        ],
+        "B: Sleeping Dog": [
+          -5.141872264447796,
+          -4.665992671002419,
+          -12.101504761691968
+        ],
+        "C: Always-Taker": [
+          -3.371524959301797,
+          6.544512297962707,
+          7.140766909109309
+        ],
+        "D: Lost Cause": [
+          -0.0693083483797059,
+          3.659972554502512,
+          1.793988708260627
+        ]
+      },
+      "stages": [
+        {
+          "key": "signal",
+          "title": "Signals",
+          "explain": "What is known after the first stay.",
+          "latex": null,
+          "table": [
+            {
+              "quantity": "checkin_delay_min",
+              "A: Persuadable": "25.0",
+              "B: Sleeping Dog": "0.0",
+              "C: Always-Taker": "0.0",
+              "D: Lost Cause": "0.0"
+            },
+            {
+              "quantity": "resolution_tickets",
+              "A: Persuadable": "1",
+              "B: Sleeping Dog": "1",
+              "C: Always-Taker": "0",
+              "D: Lost Cause": "0"
+            },
+            {
+              "quantity": "ticket_severity",
+              "A: Persuadable": "3",
+              "B: Sleeping Dog": "1",
+              "C: Always-Taker": "0",
+              "D: Lost Cause": "0"
+            },
+            {
+              "quantity": "review_delta",
+              "A: Persuadable": "-1.69",
+              "B: Sleeping Dog": "0.22",
+              "C: Always-Taker": "0.37",
+              "D: Lost Cause": "-0.32"
+            },
+            {
+              "quantity": "days_since_stay",
+              "A: Persuadable": "53",
+              "B: Sleeping Dog": "10",
+              "C: Always-Taker": "54",
+              "D: Lost Cause": "5"
+            },
+            {
+              "quantity": "post_stay_searches_14d",
+              "A: Persuadable": "0",
+              "B: Sleeping Dog": "2",
+              "C: Always-Taker": "1",
+              "D: Lost Cause": "0"
+            },
+            {
+              "quantity": "promo_emails_30d",
+              "A: Persuadable": "7",
+              "B: Sleeping Dog": "5",
+              "C: Always-Taker": "0",
+              "D: Lost Cause": "2"
+            },
+            {
+              "quantity": "email_open_rate",
+              "A: Persuadable": "0.447",
+              "B: Sleeping Dog": "0.334",
+              "C: Always-Taker": "0.408",
+              "D: Lost Cause": "0.127"
+            },
+            {
+              "quantity": "used_coupon_stay1",
+              "A: Persuadable": "0",
+              "B: Sleeping Dog": "0",
+              "C: Always-Taker": "0",
+              "D: Lost Cause": "1"
+            },
+            {
+              "quantity": "stay1_gbv",
+              "A: Persuadable": "399.14",
+              "B: Sleeping Dog": "149.71",
+              "C: Always-Taker": "279.22",
+              "D: Lost Cause": "429.98"
+            },
+            {
+              "quantity": "market_occupancy",
+              "A: Persuadable": "0.92",
+              "B: Sleeping Dog": "0.687",
+              "C: Always-Taker": "0.823",
+              "D: Lost Cause": "0.689"
+            },
+            {
+              "quantity": "trip_type",
+              "A: Persuadable": "leisure",
+              "B: Sleeping Dog": "event",
+              "C: Always-Taker": "family",
+              "D: Lost Cause": "event"
+            }
+          ],
+          "metrics": [
+            {
+              "metric": "test-split users",
+              "value": "7,500"
+            },
+            {
+              "metric": "logged arm shares (control / T1 / T2 / T3)",
+              "value": "36.2% / 26.1% / 22.4% / 15.4%"
+            },
+            {
+              "metric": "mean 12-month margin observed",
+              "value": "$128"
+            },
+            {
+              "metric": "churn rate observed",
+              "value": "34.8%"
+            }
+          ],
+          "chart": null
+        },
+        {
+          "key": "features",
+          "title": "Feature engineering",
+          "explain": "The same transform is used for training and serving. Derived signals are shown.",
+          "latex": null,
+          "table": [
+            {
+              "quantity": "guest_friction_severity_index",
+              "A: Persuadable": "0.460",
+              "B: Sleeping Dog": "0.067",
+              "C: Always-Taker": "0.000",
+              "D: Lost Cause": "0.040"
+            },
+            {
+              "quantity": "post_stay_search_velocity",
+              "A: Persuadable": "0.000",
+              "B: Sleeping Dog": "0.200",
+              "C: Always-Taker": "0.071",
+              "D: Lost Cause": "0.000"
+            },
+            {
+              "quantity": "marketing_fatigue",
+              "A: Persuadable": "0.484",
+              "B: Sleeping Dog": "0.416",
+              "C: Always-Taker": "0.000",
+              "D: Lost Cause": "0.218"
+            }
+          ],
+          "metrics": [
+            {
+              "metric": "effect driver 1 (summed mean |SHAP|)",
+              "value": "guest_friction_severity_index ($54.08)"
+            },
+            {
+              "metric": "effect driver 2 (summed mean |SHAP|)",
+              "value": "marketing_fatigue ($8.79)"
+            },
+            {
+              "metric": "effect driver 3 (summed mean |SHAP|)",
+              "value": "used_coupon_stay1 ($7.91)"
+            },
+            {
+              "metric": "effect driver 4 (summed mean |SHAP|)",
+              "value": "stay1_gbv ($1.52)"
+            },
+            {
+              "metric": "effect driver 5 (summed mean |SHAP|)",
+              "value": "promo_emails_30d ($1.23)"
+            }
+          ],
+          "chart": null
+        },
+        {
+          "key": "propensity",
+          "title": "Propensity (selection bias)",
+          "explain": "How likely each arm was under past campaigns. It differs from user to user, so raw treated-versus-control comparisons mislead.",
+          "latex": "\\hat e_k(x) = P(T = k \\mid X = x)",
+          "table": [
+            {
+              "quantity": "P(Control)",
+              "A: Persuadable": "15.9%",
+              "B: Sleeping Dog": "40.2%",
+              "C: Always-Taker": "46.6%",
+              "D: Lost Cause": "35.6%"
+            },
+            {
+              "quantity": "P(T1)",
+              "A: Persuadable": "42.1%",
+              "B: Sleeping Dog": "23.7%",
+              "C: Always-Taker": "22.3%",
+              "D: Lost Cause": "25.6%"
+            },
+            {
+              "quantity": "P(T2)",
+              "A: Persuadable": "15.6%",
+              "B: Sleeping Dog": "20.4%",
+              "C: Always-Taker": "19.9%",
+              "D: Lost Cause": "27.3%"
+            },
+            {
+              "quantity": "P(T3)",
+              "A: Persuadable": "26.4%",
+              "B: Sleeping Dog": "15.6%",
+              "C: Always-Taker": "11.2%",
+              "D: Lost Cause": "11.6%"
+            },
+            {
+              "quantity": "arm actually logged",
+              "A: Persuadable": "T1",
+              "B: Sleeping Dog": "T2",
+              "C: Always-Taker": "Control",
+              "D: Lost Cause": "T1"
+            }
+          ],
+          "metrics": [
+            {
+              "metric": "log loss: model",
+              "value": "1.3149"
+            },
+            {
+              "metric": "log loss: arm frequencies only",
+              "value": "1.3413"
+            },
+            {
+              "metric": "smallest estimated propensity",
+              "value": "3.2%"
+            },
+            {
+              "metric": "largest estimated propensity",
+              "value": "62.8%"
+            }
+          ],
+          "chart": {
+            "x": [
+              "Control",
+              "T1",
+              "T2",
+              "T3"
+            ],
+            "title": "estimated propensity",
+            "series": {
+              "A: Persuadable": [
+                0.1589999943971634,
+                0.42100000381469727,
+                0.15600000321865082,
+                0.2639999985694885
+              ],
+              "B: Sleeping Dog": [
+                0.4020000100135803,
+                0.2370000034570694,
+                0.20399999618530273,
+                0.15600000321865082
+              ],
+              "C: Always-Taker": [
+                0.4659999907016754,
+                0.22300000488758087,
+                0.19900000095367432,
+                0.1120000034570694
+              ],
+              "D: Lost Cause": [
+                0.35600000619888306,
+                0.25600001215934753,
+                0.27300000190734863,
+                0.11599999666213989
+              ]
+            }
+          }
+        },
+        {
+          "key": "baseline",
+          "title": "Baseline margin and redemption",
+          "explain": "Expected margin with no intervention, and the chance each offer is actually redeemed.",
+          "latex": null,
+          "table": [
+            {
+              "quantity": "predicted margin with no offer",
+              "A: Persuadable": "$59",
+              "B: Sleeping Dog": "$68",
+              "C: Always-Taker": "$166",
+              "D: Lost Cause": "$50"
+            },
+            {
+              "quantity": "true margin with no offer",
+              "A: Persuadable": "$54",
+              "B: Sleeping Dog": "$78",
+              "C: Always-Taker": "$164",
+              "D: Lost Cause": "$44"
+            },
+            {
+              "quantity": "P(redeem T1)",
+              "A: Persuadable": "88.0%",
+              "B: Sleeping Dog": "82.8%",
+              "C: Always-Taker": "72.4%",
+              "D: Lost Cause": "52.5%"
+            },
+            {
+              "quantity": "P(redeem T2)",
+              "A: Persuadable": "19.1%",
+              "B: Sleeping Dog": "39.4%",
+              "C: Always-Taker": "23.2%",
+              "D: Lost Cause": "52.6%"
+            },
+            {
+              "quantity": "P(redeem T3)",
+              "A: Persuadable": "40.5%",
+              "B: Sleeping Dog": "28.0%",
+              "C: Always-Taker": "37.8%",
+              "D: Lost Cause": "42.6%"
+            },
+            {
+              "quantity": "churn risk (benchmark model)",
+              "A: Persuadable": "70.2%",
+              "B: Sleeping Dog": "52.2%",
+              "C: Always-Taker": "15.2%",
+              "D: Lost Cause": "84.2%"
+            }
+          ],
+          "metrics": [
+            {
+              "metric": "baseline margin: mean absolute error",
+              "value": "$7.47"
+            },
+            {
+              "metric": "baseline margin: correlation with truth",
+              "value": "0.983"
+            },
+            {
+              "metric": "redemption T1: ROC-AUC",
+              "value": "0.635"
+            },
+            {
+              "metric": "redemption T2: ROC-AUC",
+              "value": "0.668"
+            },
+            {
+              "metric": "redemption T3: ROC-AUC",
+              "value": "0.634"
+            },
+            {
+              "metric": "churn model ROC-AUC (control rows)",
+              "value": "0.784"
+            }
+          ],
+          "chart": {
+            "x": [
+              "T1",
+              "T2",
+              "T3"
+            ],
+            "title": "P(redeem)",
+            "series": {
+              "A: Persuadable": [
+                0.8799999952316284,
+                0.19099999964237213,
+                0.4050000011920929
+              ],
+              "B: Sleeping Dog": [
+                0.828000009059906,
+                0.39399999380111694,
+                0.2800000011920929
+              ],
+              "C: Always-Taker": [
+                0.7239999771118164,
+                0.23199999332427979,
+                0.3779999911785126
+              ],
+              "D: Lost Cause": [
+                0.5249999761581421,
+                0.5260000228881836,
+                0.4259999990463257
+              ]
+            }
+          }
+        },
+        {
+          "key": "cate",
+          "title": "Causal effect per arm",
+          "explain": "Incremental 12-month margin of each arm versus control. The causal forest serves; the X-Learner and DragonNet are challengers.",
+          "latex": "Y - \\hat m(X) = \\sum_k \\tau_k(X)\\,\\big(\\mathbb{1}[T=k] - \\hat e_k(X)\\big) + \\varepsilon",
+          "table": [
+            {
+              "quantity": "T1 forest effect [95% interval]",
+              "A: Persuadable": "$25.19 [$20.70, $29.68]",
+              "B: Sleeping Dog": "-$5.14 [-$16.63, $6.34]",
+              "C: Always-Taker": "-$3.37 [-$9.97, $3.23]",
+              "D: Lost Cause": "-$0.07 [-$8.17, $8.03]"
+            },
+            {
+              "quantity": "T1 X-Learner",
+              "A: Persuadable": "$25.18",
+              "B: Sleeping Dog": "-$7.40",
+              "C: Always-Taker": "-$12.95",
+              "D: Lost Cause": "-$0.60"
+            },
+            {
+              "quantity": "T1 DragonNet",
+              "A: Persuadable": "$14.72",
+              "B: Sleeping Dog": "-$0.82",
+              "C: Always-Taker": "-$0.52",
+              "D: Lost Cause": "$10.26"
+            },
+            {
+              "quantity": "T1 TRUE effect",
+              "A: Persuadable": "$21.12",
+              "B: Sleeping Dog": "-$2.68",
+              "C: Always-Taker": "$1.34",
+              "D: Lost Cause": "$0.58"
+            },
+            {
+              "quantity": "T2 forest effect [95% interval]",
+              "A: Persuadable": "$27.58 [$21.24, $33.91]",
+              "B: Sleeping Dog": "-$4.67 [-$15.28, $5.95]",
+              "C: Always-Taker": "$6.54 [$1.09, $12.00]",
+              "D: Lost Cause": "$3.66 [-$10.41, $17.73]"
+            },
+            {
+              "quantity": "T2 X-Learner",
+              "A: Persuadable": "$25.70",
+              "B: Sleeping Dog": "-$12.65",
+              "C: Always-Taker": "$4.93",
+              "D: Lost Cause": "$3.39"
+            },
+            {
+              "quantity": "T2 DragonNet",
+              "A: Persuadable": "$6.09",
+              "B: Sleeping Dog": "-$5.26",
+              "C: Always-Taker": "$11.63",
+              "D: Lost Cause": "$17.77"
+            },
+            {
+              "quantity": "T2 TRUE effect",
+              "A: Persuadable": "$19.80",
+              "B: Sleeping Dog": "-$5.83",
+              "C: Always-Taker": "$3.48",
+              "D: Lost Cause": "$3.34"
+            },
+            {
+              "quantity": "T3 forest effect [95% interval]",
+              "A: Persuadable": "$59.28 [$47.95, $70.60]",
+              "B: Sleeping Dog": "-$12.10 [-$21.52, -$2.69]",
+              "C: Always-Taker": "$7.14 [-$0.05, $14.34]",
+              "D: Lost Cause": "$1.79 [-$11.95, $15.54]"
+            },
+            {
+              "quantity": "T3 X-Learner",
+              "A: Persuadable": "$59.89",
+              "B: Sleeping Dog": "-$20.24",
+              "C: Always-Taker": "$4.52",
+              "D: Lost Cause": "-$4.28"
+            },
+            {
+              "quantity": "T3 DragonNet",
+              "A: Persuadable": "$54.26",
+              "B: Sleeping Dog": "-$7.86",
+              "C: Always-Taker": "$16.86",
+              "D: Lost Cause": "$4.85"
+            },
+            {
+              "quantity": "T3 TRUE effect",
+              "A: Persuadable": "$53.17",
+              "B: Sleeping Dog": "-$7.76",
+              "C: Always-Taker": "$4.06",
+              "D: Lost Cause": "$3.59"
+            }
+          ],
+          "metrics": [
+            {
+              "metric": "T1 RMSE: forest / X-Learner / DragonNet / predict zero",
+              "value": "5.8 / 7.5 / 7.1 / 16.8"
+            },
+            {
+              "metric": "T1 interval coverage (nominal 95%)",
+              "value": "81.0%"
+            },
+            {
+              "metric": "T1 Qini coefficient per treated user",
+              "value": "$2.22"
+            },
+            {
+              "metric": "T1 top-decile lift",
+              "value": "3.64x"
+            },
+            {
+              "metric": "T2 RMSE: forest / X-Learner / DragonNet / predict zero",
+              "value": "7.8 / 8.1 / 7.6 / 27.2"
+            },
+            {
+              "metric": "T2 interval coverage (nominal 95%)",
+              "value": "80.3%"
+            },
+            {
+              "metric": "T2 Qini coefficient per treated user",
+              "value": "$5.18"
+            },
+            {
+              "metric": "T2 top-decile lift",
+              "value": "3.45x"
+            },
+            {
+              "metric": "T3 RMSE: forest / X-Learner / DragonNet / predict zero",
+              "value": "9.3 / 9.3 / 12.3 / 39.3"
+            },
+            {
+              "metric": "T3 interval coverage (nominal 95%)",
+              "value": "82.2%"
+            },
+            {
+              "metric": "T3 Qini coefficient per treated user",
+              "value": "$8.47"
+            },
+            {
+              "metric": "T3 top-decile lift",
+              "value": "3.37x"
+            }
+          ],
+          "chart": {
+            "x": [
+              "T1",
+              "T2",
+              "T3"
+            ],
+            "title": "estimated effect (USD)",
+            "series": {
+              "A: Persuadable": [
+                25.193,
+                27.576,
+                59.277
+              ],
+              "B: Sleeping Dog": [
+                -5.142,
+                -4.666,
+                -12.102
+              ],
+              "C: Always-Taker": [
+                -3.372,
+                6.545,
+                7.141
+              ],
+              "D: Lost Cause": [
+                -0.069,
+                3.66,
+                1.794
+              ]
+            },
+            "hi": {
+              "A: Persuadable": [
+                4.489,
+                6.335,
+                11.326
+              ],
+              "B: Sleeping Dog": [
+                11.486,
+                10.618,
+                9.416
+              ],
+              "C: Always-Taker": [
+                6.598,
+                5.457,
+                7.195
+              ],
+              "D: Lost Cause": [
+                8.1,
+                14.075,
+                13.743
+              ]
+            },
+            "lo": {
+              "A: Persuadable": [
+                4.489,
+                6.335,
+                11.326
+              ],
+              "B: Sleeping Dog": [
+                11.486,
+                10.618,
+                9.416
+              ],
+              "C: Always-Taker": [
+                6.598,
+                5.457,
+                7.195
+              ],
+              "D: Lost Cause": [
+                8.1,
+                14.075,
+                13.743
+              ]
+            }
+          }
+        },
+        {
+          "key": "economics",
+          "title": "Margin gate per arm",
+          "explain": "An arm qualifies only if its interval lower bound is positive and the effect beats the expected cost by more than the hurdle.",
+          "latex": "\\hat\\tau_k^{LB}(x) > 0 \\quad\\text{and}\\quad \\hat\\tau_k(x) - c_k\\,\\hat r_k(x) > \\delta",
+          "table": [
+            {
+              "quantity": "T1 expected cost",
+              "A: Persuadable": "$3.52",
+              "B: Sleeping Dog": "$3.31",
+              "C: Always-Taker": "$2.90",
+              "D: Lost Cause": "$2.10"
+            },
+            {
+              "quantity": "T1 net margin",
+              "A: Persuadable": "$21.67",
+              "B: Sleeping Dog": "-$8.45",
+              "C: Always-Taker": "-$6.27",
+              "D: Lost Cause": "-$2.17"
+            },
+            {
+              "quantity": "T1 qualifies",
+              "A: Persuadable": "yes",
+              "B: Sleeping Dog": "no",
+              "C: Always-Taker": "no",
+              "D: Lost Cause": "no"
+            },
+            {
+              "quantity": "T2 expected cost",
+              "A: Persuadable": "$4.78",
+              "B: Sleeping Dog": "$9.86",
+              "C: Always-Taker": "$5.79",
+              "D: Lost Cause": "$13.16"
+            },
+            {
+              "quantity": "T2 net margin",
+              "A: Persuadable": "$22.80",
+              "B: Sleeping Dog": "-$14.53",
+              "C: Always-Taker": "$0.75",
+              "D: Lost Cause": "-$9.50"
+            },
+            {
+              "quantity": "T2 qualifies",
+              "A: Persuadable": "yes",
+              "B: Sleeping Dog": "no",
+              "C: Always-Taker": "no",
+              "D: Lost Cause": "no"
+            },
+            {
+              "quantity": "T3 expected cost",
+              "A: Persuadable": "$20.26",
+              "B: Sleeping Dog": "$14.00",
+              "C: Always-Taker": "$18.89",
+              "D: Lost Cause": "$21.29"
+            },
+            {
+              "quantity": "T3 net margin",
+              "A: Persuadable": "$39.01",
+              "B: Sleeping Dog": "-$26.10",
+              "C: Always-Taker": "-$11.75",
+              "D: Lost Cause": "-$19.49"
+            },
+            {
+              "quantity": "T3 qualifies",
+              "A: Persuadable": "yes",
+              "B: Sleeping Dog": "no",
+              "C: Always-Taker": "no",
+              "D: Lost Cause": "no"
+            }
+          ],
+          "metrics": [
+            {
+              "metric": "margin hurdle per treated user",
+              "value": "$3.00"
+            },
+            {
+              "metric": "users qualifying for T1",
+              "value": "40.3%"
+            },
+            {
+              "metric": "users qualifying for T2",
+              "value": "44.9%"
+            },
+            {
+              "metric": "users qualifying for T3",
+              "value": "37.9%"
+            },
+            {
+              "metric": "users with at least one qualifying arm",
+              "value": "46.6%"
+            },
+            {
+              "metric": "qualifying offers that truly pay back",
+              "value": "91.8%"
+            }
+          ],
+          "chart": {
+            "x": [
+              "T1",
+              "T2",
+              "T3"
+            ],
+            "title": "net margin (USD)",
+            "series": {
+              "A: Persuadable": [
+                21.672,
+                22.796,
+                39.013
+              ],
+              "B: Sleeping Dog": [
+                -8.455,
+                -14.528,
+                -26.102
+              ],
+              "C: Always-Taker": [
+                -6.268,
+                0.75,
+                -11.748
+              ],
+              "D: Lost Cause": [
+                -2.169,
+                -9.5,
+                -19.493
+              ]
+            }
+          }
+        },
+        {
+          "key": "archetype",
+          "title": "Archetype",
+          "explain": "A label for why a user is, or is not, worth targeting.",
+          "latex": null,
+          "table": [
+            {
+              "quantity": "predicted archetype",
+              "A: Persuadable": "Persuadable",
+              "B: Sleeping Dog": "Sleeping Dog",
+              "C: Always-Taker": "Always-Taker",
+              "D: Lost Cause": "Lost Cause"
+            },
+            {
+              "quantity": "latent archetype (ground truth)",
+              "A: Persuadable": "Persuadable",
+              "B: Sleeping Dog": "Sleeping Dog",
+              "C: Always-Taker": "Always-Taker",
+              "D: Lost Cause": "Lost Cause"
+            }
+          ],
+          "metrics": [
+            {
+              "metric": "agreement with latent archetype",
+              "value": "72.8%"
+            },
+            {
+              "metric": "Persuadable: precision / recall",
+              "value": "72.7% / 89.7%"
+            },
+            {
+              "metric": "Sleeping Dog: precision / recall",
+              "value": "51.4% / 59.7%"
+            },
+            {
+              "metric": "Always-Taker: precision / recall",
+              "value": "82.5% / 69.2%"
+            },
+            {
+              "metric": "Lost Cause: precision / recall",
+              "value": "67.6% / 42.5%"
+            }
+          ],
+          "chart": null
+        },
+        {
+          "key": "budget",
+          "title": "Budget and supply guardrail",
+          "explain": "Qualifying users compete for one budget through its shadow price. Guest credits are blocked in saturated markets.",
+          "latex": "k^*(x) = \\arg\\max_k\\,\\big[\\hat\\tau_k(x) - (1+\\lambda)\\,c_k\\,\\hat r_k(x)\\big],\\qquad \\sum_i c\\,\\hat r \\le B",
+          "table": [
+            {
+              "quantity": "market occupancy",
+              "A: Persuadable": "92.0%",
+              "B: Sleeping Dog": "68.7%",
+              "C: Always-Taker": "82.3%",
+              "D: Lost Cause": "68.9%"
+            },
+            {
+              "quantity": "arm at this budget",
+              "A: Persuadable": "T1",
+              "B: Sleeping Dog": "Control",
+              "C: Always-Taker": "Control",
+              "D: Lost Cause": "Control"
+            },
+            {
+              "quantity": "reason",
+              "A: Persuadable": "assigned",
+              "B: Sleeping Dog": "negative effect",
+              "C: Always-Taker": "below hurdle",
+              "D: Lost Cause": "below hurdle"
+            },
+            {
+              "quantity": "what if occupancy were 70%",
+              "A: Persuadable": "T3",
+              "B: Sleeping Dog": "Control",
+              "C: Always-Taker": "Control",
+              "D: Lost Cause": "Control"
+            },
+            {
+              "quantity": "what if occupancy were 97%",
+              "A: Persuadable": "T1",
+              "B: Sleeping Dog": "Control",
+              "C: Always-Taker": "Control",
+              "D: Lost Cause": "Control"
+            }
+          ],
+          "metrics": [
+            {
+              "metric": "budget B",
+              "value": "$30,000"
+            },
+            {
+              "metric": "expected spend",
+              "value": "$29,994"
+            },
+            {
+              "metric": "shadow price lambda",
+              "value": "0.851"
+            },
+            {
+              "metric": "users treated",
+              "value": "42.9%"
+            },
+            {
+              "metric": "dropped because of the budget",
+              "value": "226"
+            },
+            {
+              "metric": "dropped by the occupancy guardrail",
+              "value": "57"
+            }
+          ],
+          "chart": null
+        },
+        {
+          "key": "decision",
+          "title": "Decision and outcome",
+          "explain": "The offer sent, and what it is truly worth according to the generator's ground truth.",
+          "latex": null,
+          "table": [
+            {
+              "quantity": "offer sent",
+              "A: Persuadable": "Trust recovery (non-monetary)",
+              "B: Sleeping Dog": "Nothing",
+              "C: Always-Taker": "Nothing",
+              "D: Lost Cause": "Nothing"
+            },
+            {
+              "quantity": "expected net margin",
+              "A: Persuadable": "$21.67",
+              "B: Sleeping Dog": "$0.00",
+              "C: Always-Taker": "$0.00",
+              "D: Lost Cause": "$0.00"
+            },
+            {
+              "quantity": "TRUE net margin of that offer",
+              "A: Persuadable": "$17.72",
+              "B: Sleeping Dog": "$0.00",
+              "C: Always-Taker": "$0.00",
+              "D: Lost Cause": "$0.00"
+            },
+            {
+              "quantity": "truly best arm",
+              "A: Persuadable": "T3",
+              "B: Sleeping Dog": "Control",
+              "C: Always-Taker": "Control",
+              "D: Lost Cause": "Control"
+            },
+            {
+              "quantity": "true net margin if blanket offer sent",
+              "A: Persuadable": "$13.68",
+              "B: Sleeping Dog": "-$13.85",
+              "C: Always-Taker": "-$3.64",
+              "D: Lost Cause": "-$8.23"
+            }
+          ],
+          "metrics": [
+            {
+              "metric": "true incremental net margin",
+              "value": "$90,264"
+            },
+            {
+              "metric": "same, blanket offer to all",
+              "value": "$43,553"
+            },
+            {
+              "metric": "same, churn-propensity targeting",
+              "value": "$62,027"
+            },
+            {
+              "metric": "doubly robust value per user (causal / control)",
+              "value": "$127.90 / $116.59"
+            },
+            {
+              "metric": "treated for no net gain",
+              "value": "7.4%"
+            },
+            {
+              "metric": "latent Sleeping Dogs treated",
+              "value": "11.6%"
+            },
+            {
+              "metric": "single-record latency p50 / p95",
+              "value": "159 / 207 ms"
+            }
+          ],
+          "chart": null
+        }
+      ],
+      "summary": [
+        {
+          "side": "guest",
+          "example": "A: Persuadable",
+          "offer": "Trust recovery (non-monetary)",
+          "expected net": "$21.67",
+          "true net": "$17.72",
+          "arm sent / truly best": "T1 / T3",
+          "latent archetype": "Persuadable"
+        },
+        {
+          "side": "guest",
+          "example": "B: Sleeping Dog",
+          "offer": "Nothing",
+          "expected net": "$0.00",
+          "true net": "$0.00",
+          "arm sent / truly best": "Control / Control",
+          "latent archetype": "Sleeping Dog"
+        },
+        {
+          "side": "guest",
+          "example": "C: Always-Taker",
+          "offer": "Nothing",
+          "expected net": "$0.00",
+          "true net": "$0.00",
+          "arm sent / truly best": "Control / Control",
+          "latent archetype": "Always-Taker"
+        },
+        {
+          "side": "guest",
+          "example": "D: Lost Cause",
+          "offer": "Nothing",
+          "expected net": "$0.00",
+          "true net": "$0.00",
+          "arm sent / truly best": "Control / Control",
+          "latent archetype": "Lost Cause"
+        }
+      ]
+    },
+    "host": {
+      "examples": [
+        "A: Persuadable",
+        "B: Sleeping Dog",
+        "C: Always-Taker",
+        "D: Lost Cause"
+      ],
+      "records": {
+        "A: Persuadable": {
+          "nightly_price": 148.55,
+          "comp_median_price": 139.09,
+          "bookings_d14": 0,
+          "days_without_booking": 14,
+          "open_days_next_30": 17,
+          "photo_score": 58.0,
+          "inquiry_response_hours": 16.88,
+          "demand_supply_ratio": 0.805,
+          "tenure_months": 2.5,
+          "active_listings": 1,
+          "event_only_listing": 0,
+          "instant_book": 0,
+          "market_occupancy": 0.914
+        },
+        "B: Sleeping Dog": {
+          "nightly_price": 118.7,
+          "comp_median_price": 120.86,
+          "bookings_d14": 4,
+          "days_without_booking": 3,
+          "open_days_next_30": 18,
+          "photo_score": 62.4,
+          "inquiry_response_hours": 0.27,
+          "demand_supply_ratio": 2.821,
+          "tenure_months": 50.0,
+          "active_listings": 1,
+          "event_only_listing": 0,
+          "instant_book": 0,
+          "market_occupancy": 0.888
+        },
+        "C: Always-Taker": {
+          "nightly_price": 236.04,
+          "comp_median_price": 241.91,
+          "bookings_d14": 1,
+          "days_without_booking": 2,
+          "open_days_next_30": 25,
+          "photo_score": 39.0,
+          "inquiry_response_hours": 0.53,
+          "demand_supply_ratio": 1.549,
+          "tenure_months": 8.3,
+          "active_listings": 1,
+          "event_only_listing": 0,
+          "instant_book": 1,
+          "market_occupancy": 0.823
+        },
+        "D: Lost Cause": {
+          "nightly_price": 134.17,
+          "comp_median_price": 137.28,
+          "bookings_d14": 0,
+          "days_without_booking": 14,
+          "open_days_next_30": 29,
+          "photo_score": 67.4,
+          "inquiry_response_hours": 0.89,
+          "demand_supply_ratio": 1.012,
+          "tenure_months": 1.8,
+          "active_listings": 2,
+          "event_only_listing": 0,
+          "instant_book": 0,
+          "market_occupancy": 0.711
+        }
+      },
+      "arms": [
+        "Control",
+        "Smart pricing + calendar nudge",
+        "Superhost coaching call",
+        "Local co-host matching"
+      ],
+      "tau": {
+        "A: Persuadable": [
+          33.13081980046144,
+          69.61177603804019,
+          85.96961466866306
+        ],
+        "B: Sleeping Dog": [
+          -29.37359052608922,
+          -18.154361116534318,
+          -9.50777748502787
+        ],
+        "C: Always-Taker": [
+          -5.973978174379178,
+          19.452318595655917,
+          28.243532162323014
+        ],
+        "D: Lost Cause": [
+          -11.78586660736434,
+          22.85211018518211,
+          40.164728564557706
+        ]
+      },
+      "stages": [
+        {
+          "key": "signal",
+          "title": "Signals",
+          "explain": "The listing's state on day 14.",
+          "latex": null,
+          "table": [
+            {
+              "quantity": "nightly_price",
+              "A: Persuadable": "148.55",
+              "B: Sleeping Dog": "118.7",
+              "C: Always-Taker": "236.04",
+              "D: Lost Cause": "134.17"
+            },
+            {
+              "quantity": "comp_median_price",
+              "A: Persuadable": "139.09",
+              "B: Sleeping Dog": "120.86",
+              "C: Always-Taker": "241.91",
+              "D: Lost Cause": "137.28"
+            },
+            {
+              "quantity": "bookings_d14",
+              "A: Persuadable": "0",
+              "B: Sleeping Dog": "4",
+              "C: Always-Taker": "1",
+              "D: Lost Cause": "0"
+            },
+            {
+              "quantity": "days_without_booking",
+              "A: Persuadable": "14",
+              "B: Sleeping Dog": "3",
+              "C: Always-Taker": "2",
+              "D: Lost Cause": "14"
+            },
+            {
+              "quantity": "open_days_next_30",
+              "A: Persuadable": "17",
+              "B: Sleeping Dog": "18",
+              "C: Always-Taker": "25",
+              "D: Lost Cause": "29"
+            },
+            {
+              "quantity": "photo_score",
+              "A: Persuadable": "58.0",
+              "B: Sleeping Dog": "62.4",
+              "C: Always-Taker": "39.0",
+              "D: Lost Cause": "67.4"
+            },
+            {
+              "quantity": "inquiry_response_hours",
+              "A: Persuadable": "16.88",
+              "B: Sleeping Dog": "0.27",
+              "C: Always-Taker": "0.53",
+              "D: Lost Cause": "0.89"
+            },
+            {
+              "quantity": "demand_supply_ratio",
+              "A: Persuadable": "0.805",
+              "B: Sleeping Dog": "2.821",
+              "C: Always-Taker": "1.549",
+              "D: Lost Cause": "1.012"
+            },
+            {
+              "quantity": "tenure_months",
+              "A: Persuadable": "2.5",
+              "B: Sleeping Dog": "50.0",
+              "C: Always-Taker": "8.3",
+              "D: Lost Cause": "1.8"
+            },
+            {
+              "quantity": "active_listings",
+              "A: Persuadable": "1",
+              "B: Sleeping Dog": "1",
+              "C: Always-Taker": "1",
+              "D: Lost Cause": "2"
+            },
+            {
+              "quantity": "event_only_listing",
+              "A: Persuadable": "0",
+              "B: Sleeping Dog": "0",
+              "C: Always-Taker": "0",
+              "D: Lost Cause": "0"
+            },
+            {
+              "quantity": "instant_book",
+              "A: Persuadable": "0",
+              "B: Sleeping Dog": "0",
+              "C: Always-Taker": "1",
+              "D: Lost Cause": "0"
+            },
+            {
+              "quantity": "market_occupancy",
+              "A: Persuadable": "0.914",
+              "B: Sleeping Dog": "0.888",
+              "C: Always-Taker": "0.823",
+              "D: Lost Cause": "0.711"
+            }
+          ],
+          "metrics": [
+            {
+              "metric": "test-split users",
+              "value": "4,500"
+            },
+            {
+              "metric": "logged arm shares (control / T1 / T2 / T3)",
+              "value": "31.7% / 31.4% / 22.5% / 14.5%"
+            },
+            {
+              "metric": "mean 12-month margin observed",
+              "value": "$472"
+            },
+            {
+              "metric": "churn rate observed",
+              "value": "40.6%"
+            }
+          ],
+          "chart": null
+        },
+        {
+          "key": "features",
+          "title": "Feature engineering",
+          "explain": "The same transform is used for training and serving. Derived signals are shown.",
+          "latex": null,
+          "table": [
+            {
+              "quantity": "host_comp_price_delta_pct",
+              "A: Persuadable": "0.068",
+              "B: Sleeping Dog": "-0.018",
+              "C: Always-Taker": "-0.024",
+              "D: Lost Cause": "-0.023"
+            },
+            {
+              "quantity": "calendar_openness_30d",
+              "A: Persuadable": "0.567",
+              "B: Sleeping Dog": "0.600",
+              "C: Always-Taker": "0.833",
+              "D: Lost Cause": "0.967"
+            },
+            {
+              "quantity": "market_scarcity_index",
+              "A: Persuadable": "0.446",
+              "B: Sleeping Dog": "0.738",
+              "C: Always-Taker": "0.608",
+              "D: Lost Cause": "0.503"
+            },
+            {
+              "quantity": "response_latency_log",
+              "A: Persuadable": "2.884",
+              "B: Sleeping Dog": "0.239",
+              "C: Always-Taker": "0.425",
+              "D: Lost Cause": "0.637"
+            },
+            {
+              "quantity": "zero_bookings_d14",
+              "A: Persuadable": "1.000",
+              "B: Sleeping Dog": "0.000",
+              "C: Always-Taker": "0.000",
+              "D: Lost Cause": "1.000"
+            }
+          ],
+          "metrics": [
+            {
+              "metric": "effect driver 1 (summed mean |SHAP|)",
+              "value": "days_without_booking ($41.16)"
+            },
+            {
+              "metric": "effect driver 2 (summed mean |SHAP|)",
+              "value": "host_comp_price_delta_pct ($30.59)"
+            },
+            {
+              "metric": "effect driver 3 (summed mean |SHAP|)",
+              "value": "bookings_d14 ($19.67)"
+            },
+            {
+              "metric": "effect driver 4 (summed mean |SHAP|)",
+              "value": "zero_bookings_d14 ($14.51)"
+            },
+            {
+              "metric": "effect driver 5 (summed mean |SHAP|)",
+              "value": "photo_score ($14.45)"
+            }
+          ],
+          "chart": null
+        },
+        {
+          "key": "propensity",
+          "title": "Propensity (selection bias)",
+          "explain": "How likely each arm was under past campaigns. It differs from user to user, so raw treated-versus-control comparisons mislead.",
+          "latex": "\\hat e_k(x) = P(T = k \\mid X = x)",
+          "table": [
+            {
+              "quantity": "P(Control)",
+              "A: Persuadable": "15.1%",
+              "B: Sleeping Dog": "37.4%",
+              "C: Always-Taker": "49.1%",
+              "D: Lost Cause": "18.7%"
+            },
+            {
+              "quantity": "P(T1)",
+              "A: Persuadable": "46.1%",
+              "B: Sleeping Dog": "21.3%",
+              "C: Always-Taker": "17.3%",
+              "D: Lost Cause": "40.3%"
+            },
+            {
+              "quantity": "P(T2)",
+              "A: Persuadable": "22.5%",
+              "B: Sleeping Dog": "31.4%",
+              "C: Always-Taker": "23.6%",
+              "D: Lost Cause": "23.5%"
+            },
+            {
+              "quantity": "P(T3)",
+              "A: Persuadable": "16.3%",
+              "B: Sleeping Dog": "9.9%",
+              "C: Always-Taker": "10.0%",
+              "D: Lost Cause": "17.6%"
+            },
+            {
+              "quantity": "arm actually logged",
+              "A: Persuadable": "T1",
+              "B: Sleeping Dog": "Control",
+              "C: Always-Taker": "T1",
+              "D: Lost Cause": "Control"
+            }
+          ],
+          "metrics": [
+            {
+              "metric": "log loss: model",
+              "value": "1.2971"
+            },
+            {
+              "metric": "log loss: arm frequencies only",
+              "value": "1.3430"
+            },
+            {
+              "metric": "smallest estimated propensity",
+              "value": "3.2%"
+            },
+            {
+              "metric": "largest estimated propensity",
+              "value": "71.8%"
+            }
+          ],
+          "chart": {
+            "x": [
+              "Control",
+              "T1",
+              "T2",
+              "T3"
+            ],
+            "title": "estimated propensity",
+            "series": {
+              "A: Persuadable": [
+                0.1509999930858612,
+                0.460999995470047,
+                0.22499999403953552,
+                0.16300000250339508
+              ],
+              "B: Sleeping Dog": [
+                0.37400001287460327,
+                0.21299999952316284,
+                0.3140000104904175,
+                0.0989999994635582
+              ],
+              "C: Always-Taker": [
+                0.4909999966621399,
+                0.17299999296665192,
+                0.23600000143051147,
+                0.10000000149011612
+              ],
+              "D: Lost Cause": [
+                0.18700000643730164,
+                0.40299999713897705,
+                0.23499999940395355,
+                0.17599999904632568
+              ]
+            }
+          }
+        },
+        {
+          "key": "baseline",
+          "title": "Baseline margin and redemption",
+          "explain": "Expected margin with no intervention, and the chance each offer is actually redeemed.",
+          "latex": null,
+          "table": [
+            {
+              "quantity": "predicted margin with no offer",
+              "A: Persuadable": "$198",
+              "B: Sleeping Dog": "$788",
+              "C: Always-Taker": "$648",
+              "D: Lost Cause": "$385"
+            },
+            {
+              "quantity": "true margin with no offer",
+              "A: Persuadable": "$218",
+              "B: Sleeping Dog": "$729",
+              "C: Always-Taker": "$609",
+              "D: Lost Cause": "$337"
+            },
+            {
+              "quantity": "P(redeem T1)",
+              "A: Persuadable": "77.9%",
+              "B: Sleeping Dog": "73.3%",
+              "C: Always-Taker": "74.1%",
+              "D: Lost Cause": "76.5%"
+            },
+            {
+              "quantity": "P(redeem T2)",
+              "A: Persuadable": "77.2%",
+              "B: Sleeping Dog": "35.8%",
+              "C: Always-Taker": "52.7%",
+              "D: Lost Cause": "78.3%"
+            },
+            {
+              "quantity": "P(redeem T3)",
+              "A: Persuadable": "77.9%",
+              "B: Sleeping Dog": "27.7%",
+              "C: Always-Taker": "32.6%",
+              "D: Lost Cause": "57.3%"
+            },
+            {
+              "quantity": "churn risk (benchmark model)",
+              "A: Persuadable": "86.5%",
+              "B: Sleeping Dog": "6.6%",
+              "C: Always-Taker": "27.6%",
+              "D: Lost Cause": "59.8%"
+            }
+          ],
+          "metrics": [
+            {
+              "metric": "baseline margin: mean absolute error",
+              "value": "$29.72"
+            },
+            {
+              "metric": "baseline margin: correlation with truth",
+              "value": "0.981"
+            },
+            {
+              "metric": "redemption T1: ROC-AUC",
+              "value": "0.582"
+            },
+            {
+              "metric": "redemption T2: ROC-AUC",
+              "value": "0.694"
+            },
+            {
+              "metric": "redemption T3: ROC-AUC",
+              "value": "0.580"
+            },
+            {
+              "metric": "churn model ROC-AUC (control rows)",
+              "value": "0.778"
+            }
+          ],
+          "chart": {
+            "x": [
+              "T1",
+              "T2",
+              "T3"
+            ],
+            "title": "P(redeem)",
+            "series": {
+              "A: Persuadable": [
+                0.7789999842643738,
+                0.7720000147819519,
+                0.7789999842643738
+              ],
+              "B: Sleeping Dog": [
+                0.7329999804496765,
+                0.3580000102519989,
+                0.2770000100135803
+              ],
+              "C: Always-Taker": [
+                0.7409999966621399,
+                0.5270000100135803,
+                0.32600000500679016
+              ],
+              "D: Lost Cause": [
+                0.7649999856948853,
+                0.7829999923706055,
+                0.5730000138282776
+              ]
+            }
+          }
+        },
+        {
+          "key": "cate",
+          "title": "Causal effect per arm",
+          "explain": "Incremental 12-month margin of each arm versus control. The causal forest serves; the X-Learner and DragonNet are challengers.",
+          "latex": "Y - \\hat m(X) = \\sum_k \\tau_k(X)\\,\\big(\\mathbb{1}[T=k] - \\hat e_k(X)\\big) + \\varepsilon",
+          "table": [
+            {
+              "quantity": "T1 forest effect [95% interval]",
+              "A: Persuadable": "$33.13 [$5.37, $60.89]",
+              "B: Sleeping Dog": "-$29.37 [-$54.70, -$4.05]",
+              "C: Always-Taker": "-$5.97 [-$48.38, $36.44]",
+              "D: Lost Cause": "-$11.79 [-$50.42, $26.85]"
+            },
+            {
+              "quantity": "T1 X-Learner",
+              "A: Persuadable": "$76.52",
+              "B: Sleeping Dog": "-$12.89",
+              "C: Always-Taker": "-$44.28",
+              "D: Lost Cause": "-$10.01"
+            },
+            {
+              "quantity": "T1 DragonNet",
+              "A: Persuadable": "$72.48",
+              "B: Sleeping Dog": "$18.61",
+              "C: Always-Taker": "$11.19",
+              "D: Lost Cause": "$12.98"
+            },
+            {
+              "quantity": "T1 TRUE effect",
+              "A: Persuadable": "$51.22",
+              "B: Sleeping Dog": "-$2.39",
+              "C: Always-Taker": "$6.77",
+              "D: Lost Cause": "$22.31"
+            },
+            {
+              "quantity": "T2 forest effect [95% interval]",
+              "A: Persuadable": "$69.61 [$41.31, $97.91]",
+              "B: Sleeping Dog": "-$18.15 [-$41.16, $4.85]",
+              "C: Always-Taker": "$19.45 [-$35.93, $74.84]",
+              "D: Lost Cause": "$22.85 [-$23.84, $69.55]"
+            },
+            {
+              "quantity": "T2 X-Learner",
+              "A: Persuadable": "$123.95",
+              "B: Sleeping Dog": "-$26.22",
+              "C: Always-Taker": "$35.92",
+              "D: Lost Cause": "$23.76"
+            },
+            {
+              "quantity": "T2 DragonNet",
+              "A: Persuadable": "$92.06",
+              "B: Sleeping Dog": "-$29.14",
+              "C: Always-Taker": "$16.22",
+              "D: Lost Cause": "$63.83"
+            },
+            {
+              "quantity": "T2 TRUE effect",
+              "A: Persuadable": "$104.77",
+              "B: Sleeping Dog": "$3.69",
+              "C: Always-Taker": "$27.35",
+              "D: Lost Cause": "$57.69"
+            },
+            {
+              "quantity": "T3 forest effect [95% interval]",
+              "A: Persuadable": "$85.97 [$45.68, $126.26]",
+              "B: Sleeping Dog": "-$9.51 [-$32.15, $13.13]",
+              "C: Always-Taker": "$28.24 [-$18.95, $75.43]",
+              "D: Lost Cause": "$40.16 [-$16.53, $96.86]"
+            },
+            {
+              "quantity": "T3 X-Learner",
+              "A: Persuadable": "$180.62",
+              "B: Sleeping Dog": "-$10.24",
+              "C: Always-Taker": "$56.91",
+              "D: Lost Cause": "$30.51"
+            },
+            {
+              "quantity": "T3 DragonNet",
+              "A: Persuadable": "$167.24",
+              "B: Sleeping Dog": "-$21.62",
+              "C: Always-Taker": "-$3.23",
+              "D: Lost Cause": "$25.28"
+            },
+            {
+              "quantity": "T3 TRUE effect",
+              "A: Persuadable": "$156.90",
+              "B: Sleeping Dog": "$7.40",
+              "C: Always-Taker": "$14.53",
+              "D: Lost Cause": "$42.70"
+            }
+          ],
+          "metrics": [
+            {
+              "metric": "T1 RMSE: forest / X-Learner / DragonNet / predict zero",
+              "value": "27.2 / 30.7 / 42.3 / 65.7"
+            },
+            {
+              "metric": "T1 interval coverage (nominal 95%)",
+              "value": "78.2%"
+            },
+            {
+              "metric": "T1 Qini coefficient per treated user",
+              "value": "$14.55"
+            },
+            {
+              "metric": "T1 top-decile lift",
+              "value": "6.55x"
+            },
+            {
+              "metric": "T2 RMSE: forest / X-Learner / DragonNet / predict zero",
+              "value": "19.3 / 28.0 / 31.4 / 60.7"
+            },
+            {
+              "metric": "T2 interval coverage (nominal 95%)",
+              "value": "87.0%"
+            },
+            {
+              "metric": "T2 Qini coefficient per treated user",
+              "value": "$15.15"
+            },
+            {
+              "metric": "T2 top-decile lift",
+              "value": "3.52x"
+            },
+            {
+              "metric": "T3 RMSE: forest / X-Learner / DragonNet / predict zero",
+              "value": "24.1 / 31.9 / 31.8 / 60.2"
+            },
+            {
+              "metric": "T3 interval coverage (nominal 95%)",
+              "value": "86.2%"
+            },
+            {
+              "metric": "T3 Qini coefficient per treated user",
+              "value": "$15.79"
+            },
+            {
+              "metric": "T3 top-decile lift",
+              "value": "2.86x"
+            }
+          ],
+          "chart": {
+            "x": [
+              "T1",
+              "T2",
+              "T3"
+            ],
+            "title": "estimated effect (USD)",
+            "series": {
+              "A: Persuadable": [
+                33.131,
+                69.612,
+                85.97
+              ],
+              "B: Sleeping Dog": [
+                -29.374,
+                -18.154,
+                -9.508
+              ],
+              "C: Always-Taker": [
+                -5.974,
+                19.452,
+                28.244
+              ],
+              "D: Lost Cause": [
+                -11.786,
+                22.852,
+                40.165
+              ]
+            },
+            "hi": {
+              "A: Persuadable": [
+                27.761,
+                28.301,
+                40.292
+              ],
+              "B: Sleeping Dog": [
+                25.322,
+                23.004,
+                22.638
+              ],
+              "C: Always-Taker": [
+                42.409,
+                55.384,
+                47.191
+              ],
+              "D: Lost Cause": [
+                38.636,
+                46.695,
+                56.7
+              ]
+            },
+            "lo": {
+              "A: Persuadable": [
+                27.761,
+                28.301,
+                40.292
+              ],
+              "B: Sleeping Dog": [
+                25.322,
+                23.004,
+                22.638
+              ],
+              "C: Always-Taker": [
+                42.409,
+                55.384,
+                47.191
+              ],
+              "D: Lost Cause": [
+                38.636,
+                46.695,
+                56.7
+              ]
+            }
+          }
+        },
+        {
+          "key": "economics",
+          "title": "Margin gate per arm",
+          "explain": "An arm qualifies only if its interval lower bound is positive and the effect beats the expected cost by more than the hurdle.",
+          "latex": "\\hat\\tau_k^{LB}(x) > 0 \\quad\\text{and}\\quad \\hat\\tau_k(x) - c_k\\,\\hat r_k(x) > \\delta",
+          "table": [
+            {
+              "quantity": "T1 expected cost",
+              "A: Persuadable": "$0.00",
+              "B: Sleeping Dog": "$0.00",
+              "C: Always-Taker": "$0.00",
+              "D: Lost Cause": "$0.00"
+            },
+            {
+              "quantity": "T1 net margin",
+              "A: Persuadable": "$33.13",
+              "B: Sleeping Dog": "-$29.37",
+              "C: Always-Taker": "-$5.97",
+              "D: Lost Cause": "-$11.79"
+            },
+            {
+              "quantity": "T1 qualifies",
+              "A: Persuadable": "yes",
+              "B: Sleeping Dog": "no",
+              "C: Always-Taker": "no",
+              "D: Lost Cause": "no"
+            },
+            {
+              "quantity": "T2 expected cost",
+              "A: Persuadable": "$27.01",
+              "B: Sleeping Dog": "$12.53",
+              "C: Always-Taker": "$18.44",
+              "D: Lost Cause": "$27.41"
+            },
+            {
+              "quantity": "T2 net margin",
+              "A: Persuadable": "$42.61",
+              "B: Sleeping Dog": "-$30.68",
+              "C: Always-Taker": "$1.01",
+              "D: Lost Cause": "-$4.56"
+            },
+            {
+              "quantity": "T2 qualifies",
+              "A: Persuadable": "yes",
+              "B: Sleeping Dog": "no",
+              "C: Always-Taker": "no",
+              "D: Lost Cause": "no"
+            },
+            {
+              "quantity": "T3 expected cost",
+              "A: Persuadable": "$46.74",
+              "B: Sleeping Dog": "$16.62",
+              "C: Always-Taker": "$19.59",
+              "D: Lost Cause": "$34.37"
+            },
+            {
+              "quantity": "T3 net margin",
+              "A: Persuadable": "$39.23",
+              "B: Sleeping Dog": "-$26.12",
+              "C: Always-Taker": "$8.66",
+              "D: Lost Cause": "$5.79"
+            },
+            {
+              "quantity": "T3 qualifies",
+              "A: Persuadable": "yes",
+              "B: Sleeping Dog": "no",
+              "C: Always-Taker": "no",
+              "D: Lost Cause": "no"
+            }
+          ],
+          "metrics": [
+            {
+              "metric": "margin hurdle per treated user",
+              "value": "$8.00"
+            },
+            {
+              "metric": "users qualifying for T1",
+              "value": "25.0%"
+            },
+            {
+              "metric": "users qualifying for T2",
+              "value": "36.3%"
+            },
+            {
+              "metric": "users qualifying for T3",
+              "value": "36.7%"
+            },
+            {
+              "metric": "users with at least one qualifying arm",
+              "value": "40.2%"
+            },
+            {
+              "metric": "qualifying offers that truly pay back",
+              "value": "95.8%"
+            }
+          ],
+          "chart": {
+            "x": [
+              "T1",
+              "T2",
+              "T3"
+            ],
+            "title": "net margin (USD)",
+            "series": {
+              "A: Persuadable": [
+                33.131,
+                42.606,
+                39.231
+              ],
+              "B: Sleeping Dog": [
+                -29.374,
+                -30.685,
+                -26.125
+              ],
+              "C: Always-Taker": [
+                -5.974,
+                1.011,
+                8.658
+              ],
+              "D: Lost Cause": [
+                -11.786,
+                -4.56,
+                5.791
+              ]
+            }
+          }
+        },
+        {
+          "key": "archetype",
+          "title": "Archetype",
+          "explain": "A label for why a user is, or is not, worth targeting.",
+          "latex": null,
+          "table": [
+            {
+              "quantity": "predicted archetype",
+              "A: Persuadable": "Persuadable",
+              "B: Sleeping Dog": "Sleeping Dog",
+              "C: Always-Taker": "Always-Taker",
+              "D: Lost Cause": "Lost Cause"
+            },
+            {
+              "quantity": "latent archetype (ground truth)",
+              "A: Persuadable": "Persuadable",
+              "B: Sleeping Dog": "Always-Taker",
+              "C: Always-Taker": "Persuadable",
+              "D: Lost Cause": "Persuadable"
+            }
+          ],
+          "metrics": [
+            {
+              "metric": "agreement with latent archetype",
+              "value": "72.2%"
+            },
+            {
+              "metric": "Persuadable: precision / recall",
+              "value": "84.3% / 84.5%"
+            },
+            {
+              "metric": "Sleeping Dog: precision / recall",
+              "value": "31.1% / 58.7%"
+            },
+            {
+              "metric": "Always-Taker: precision / recall",
+              "value": "87.1% / 67.2%"
+            },
+            {
+              "metric": "Lost Cause: precision / recall",
+              "value": "20.4% / 37.9%"
+            }
+          ],
+          "chart": null
+        },
+        {
+          "key": "budget",
+          "title": "Budget and supply guardrail",
+          "explain": "Qualifying users compete for one budget through its shadow price. Guest credits are blocked in saturated markets.",
+          "latex": "k^*(x) = \\arg\\max_k\\,\\big[\\hat\\tau_k(x) - (1+\\lambda)\\,c_k\\,\\hat r_k(x)\\big],\\qquad \\sum_i c\\,\\hat r \\le B",
+          "table": [
+            {
+              "quantity": "market occupancy",
+              "A: Persuadable": "91.4%",
+              "B: Sleeping Dog": "88.8%",
+              "C: Always-Taker": "82.3%",
+              "D: Lost Cause": "71.1%"
+            },
+            {
+              "quantity": "arm at this budget",
+              "A: Persuadable": "T2",
+              "B: Sleeping Dog": "Control",
+              "C: Always-Taker": "Control",
+              "D: Lost Cause": "Control"
+            },
+            {
+              "quantity": "reason",
+              "A: Persuadable": "assigned",
+              "B: Sleeping Dog": "negative effect",
+              "C: Always-Taker": "uncertain effect",
+              "D: Lost Cause": "below hurdle"
+            },
+            {
+              "quantity": "what if occupancy were 70%",
+              "A: Persuadable": "T2",
+              "B: Sleeping Dog": "Control",
+              "C: Always-Taker": "Control",
+              "D: Lost Cause": "Control"
+            },
+            {
+              "quantity": "what if occupancy were 97%",
+              "A: Persuadable": "T2",
+              "B: Sleeping Dog": "Control",
+              "C: Always-Taker": "Control",
+              "D: Lost Cause": "Control"
+            }
+          ],
+          "metrics": [
+            {
+              "metric": "budget B",
+              "value": "$45,000"
+            },
+            {
+              "metric": "expected spend",
+              "value": "$26,898"
+            },
+            {
+              "metric": "shadow price lambda",
+              "value": "0.000"
+            },
+            {
+              "metric": "users treated",
+              "value": "40.2%"
+            },
+            {
+              "metric": "dropped because of the budget",
+              "value": "0"
+            },
+            {
+              "metric": "dropped by the occupancy guardrail",
+              "value": "0"
+            }
+          ],
+          "chart": null
+        },
+        {
+          "key": "decision",
+          "title": "Decision and outcome",
+          "explain": "The offer sent, and what it is truly worth according to the generator's ground truth.",
+          "latex": null,
+          "table": [
+            {
+              "quantity": "offer sent",
+              "A: Persuadable": "Superhost coaching call",
+              "B: Sleeping Dog": "Nothing",
+              "C: Always-Taker": "Nothing",
+              "D: Lost Cause": "Nothing"
+            },
+            {
+              "quantity": "expected net margin",
+              "A: Persuadable": "$42.61",
+              "B: Sleeping Dog": "$0.00",
+              "C: Always-Taker": "$0.00",
+              "D: Lost Cause": "$0.00"
+            },
+            {
+              "quantity": "TRUE net margin of that offer",
+              "A: Persuadable": "$76.91",
+              "B: Sleeping Dog": "$0.00",
+              "C: Always-Taker": "$0.00",
+              "D: Lost Cause": "$0.00"
+            },
+            {
+              "quantity": "truly best arm",
+              "A: Persuadable": "T3",
+              "B: Sleeping Dog": "Control",
+              "C: Always-Taker": "T2",
+              "D: Lost Cause": "T2"
+            },
+            {
+              "quantity": "true net margin if blanket offer sent",
+              "A: Persuadable": "$76.91",
+              "B: Sleeping Dog": "-$5.12",
+              "C: Always-Taker": "$8.54",
+              "D: Lost Cause": "$29.81"
+            }
+          ],
+          "metrics": [
+            {
+              "metric": "true incremental net margin",
+              "value": "$163,472"
+            },
+            {
+              "metric": "same, blanket offer to all",
+              "value": "$79,203"
+            },
+            {
+              "metric": "same, churn-propensity targeting",
+              "value": "$97,035"
+            },
+            {
+              "metric": "doubly robust value per user (causal / control)",
+              "value": "$478.94 / $439.66"
+            },
+            {
+              "metric": "treated for no net gain",
+              "value": "6.5%"
+            },
+            {
+              "metric": "latent Sleeping Dogs treated",
+              "value": "14.3%"
+            },
+            {
+              "metric": "single-record latency p50 / p95",
+              "value": "157 / 232 ms"
+            }
+          ],
+          "chart": null
+        }
+      ],
+      "summary": [
+        {
+          "side": "host",
+          "example": "A: Persuadable",
+          "offer": "Superhost coaching call",
+          "expected net": "$42.61",
+          "true net": "$76.91",
+          "arm sent / truly best": "T2 / T3",
+          "latent archetype": "Persuadable"
+        },
+        {
+          "side": "host",
+          "example": "B: Sleeping Dog",
+          "offer": "Nothing",
+          "expected net": "$0.00",
+          "true net": "$0.00",
+          "arm sent / truly best": "Control / Control",
+          "latent archetype": "Always-Taker"
+        },
+        {
+          "side": "host",
+          "example": "C: Always-Taker",
+          "offer": "Nothing",
+          "expected net": "$0.00",
+          "true net": "$0.00",
+          "arm sent / truly best": "Control / T2",
+          "latent archetype": "Persuadable"
+        },
+        {
+          "side": "host",
+          "example": "D: Lost Cause",
+          "offer": "Nothing",
+          "expected net": "$0.00",
+          "true net": "$0.00",
+          "arm sent / truly best": "Control / T2",
+          "latent archetype": "Persuadable"
+        }
+      ]
+    }
+  },
+  "overall": [
+    {
+      "title": "Business outcome by policy (test split, ground truth)",
+      "rows": [
+        {
+          "side": "guest",
+          "policy": "No intervention",
+          "incremental net margin": "$0",
+          "promo spend": "$0",
+          "net per $": "n/a",
+          "users treated": "0.0%",
+          "treated for no gain": "0.0%",
+          "Sleeping Dogs treated": "0.0%"
+        },
+        {
+          "side": "guest",
+          "policy": "Blanket (target all)",
+          "incremental net margin": "$43,553",
+          "promo spend": "$79,869",
+          "net per $": "0.55",
+          "users treated": "100.0%",
+          "treated for no gain": "55.7%",
+          "Sleeping Dogs treated": "100.0%"
+        },
+        {
+          "side": "guest",
+          "policy": "Churn-propensity targeting",
+          "incremental net margin": "$62,027",
+          "promo spend": "$29,729",
+          "net per $": "2.09",
+          "users treated": "38.4%",
+          "treated for no gain": "23.7%",
+          "Sleeping Dogs treated": "10.3%"
+        },
+        {
+          "side": "guest",
+          "policy": "Causal margin-aware",
+          "incremental net margin": "$90,264",
+          "promo spend": "$32,941",
+          "net per $": "2.74",
+          "users treated": "42.9%",
+          "treated for no gain": "7.4%",
+          "Sleeping Dogs treated": "11.6%"
+        },
+        {
+          "side": "host",
+          "policy": "No intervention",
+          "incremental net margin": "$0",
+          "promo spend": "$0",
+          "net per $": "n/a",
+          "users treated": "0.0%",
+          "treated for no gain": "0.0%",
+          "Sleeping Dogs treated": "0.0%"
+        },
+        {
+          "side": "host",
+          "policy": "Blanket (target all)",
+          "incremental net margin": "$79,203",
+          "promo spend": "$89,499",
+          "net per $": "0.88",
+          "users treated": "100.0%",
+          "treated for no gain": "53.6%",
+          "Sleeping Dogs treated": "100.0%"
+        },
+        {
+          "side": "host",
+          "policy": "Churn-propensity targeting",
+          "incremental net margin": "$97,035",
+          "promo spend": "$46,287",
+          "net per $": "2.10",
+          "users treated": "40.5%",
+          "treated for no gain": "12.4%",
+          "Sleeping Dogs treated": "19.4%"
+        },
+        {
+          "side": "host",
+          "policy": "Causal margin-aware",
+          "incremental net margin": "$163,472",
+          "promo spend": "$28,471",
+          "net per $": "5.74",
+          "users treated": "40.2%",
+          "treated for no gain": "6.5%",
+          "Sleeping Dogs treated": "14.3%"
+        }
+      ]
+    },
+    {
+      "title": "Policy value per user: truth against off-policy estimates",
+      "rows": [
+        {
+          "side": "guest",
+          "policy": "No intervention",
+          "true": "$116.53",
+          "doubly robust": "$116.59",
+          "IPW": "$118.87",
+          "self-normalised IPW": "$113.52"
+        },
+        {
+          "side": "guest",
+          "policy": "Blanket (target all)",
+          "true": "$122.34",
+          "doubly robust": "$121.31",
+          "IPW": "$119.17",
+          "self-normalised IPW": "$121.30"
+        },
+        {
+          "side": "guest",
+          "policy": "Churn-propensity targeting",
+          "true": "$124.80",
+          "doubly robust": "$124.88",
+          "IPW": "$125.62",
+          "self-normalised IPW": "$124.82"
+        },
+        {
+          "side": "guest",
+          "policy": "Causal margin-aware",
+          "true": "$128.56",
+          "doubly robust": "$127.90",
+          "IPW": "$127.36",
+          "self-normalised IPW": "$127.03"
+        },
+        {
+          "side": "host",
+          "policy": "No intervention",
+          "true": "$447.10",
+          "doubly robust": "$439.66",
+          "IPW": "$442.89",
+          "self-normalised IPW": "$437.92"
+        },
+        {
+          "side": "host",
+          "policy": "Blanket (target all)",
+          "true": "$464.70",
+          "doubly robust": "$468.80",
+          "IPW": "$494.12",
+          "self-normalised IPW": "$468.56"
+        },
+        {
+          "side": "host",
+          "policy": "Churn-propensity targeting",
+          "true": "$468.67",
+          "doubly robust": "$465.40",
+          "IPW": "$471.94",
+          "self-normalised IPW": "$461.03"
+        },
+        {
+          "side": "host",
+          "policy": "Causal margin-aware",
+          "true": "$483.43",
+          "doubly robust": "$478.94",
+          "IPW": "$485.93",
+          "self-normalised IPW": "$476.35"
+        }
+      ]
+    },
+    {
+      "title": "Model quality, averaged over the three arms",
+      "rows": [
+        {
+          "side": "guest",
+          "model": "Causal Forest DML",
+          "mean CATE RMSE": "$7.65",
+          "mean correlation": "0.933",
+          "mean Qini coefficient": "$5.29",
+          "mean AUUC": "14.87",
+          "mean top-decile lift": "3.49x"
+        },
+        {
+          "side": "guest",
+          "model": "X-Learner",
+          "mean CATE RMSE": "$8.30",
+          "mean correlation": "0.919",
+          "mean Qini coefficient": "$5.00",
+          "mean AUUC": "14.61",
+          "mean top-decile lift": "3.48x"
+        },
+        {
+          "side": "guest",
+          "model": "DragonNet",
+          "mean CATE RMSE": "$8.98",
+          "mean correlation": "0.939",
+          "mean Qini coefficient": "$5.49",
+          "mean AUUC": "15.04",
+          "mean top-decile lift": "3.56x"
+        },
+        {
+          "side": "host",
+          "model": "Causal Forest DML",
+          "mean CATE RMSE": "$23.54",
+          "mean correlation": "0.899",
+          "mean Qini coefficient": "$15.16",
+          "mean AUUC": "32.98",
+          "mean top-decile lift": "4.31x"
+        },
+        {
+          "side": "host",
+          "model": "X-Learner",
+          "mean CATE RMSE": "$30.21",
+          "mean correlation": "0.845",
+          "mean Qini coefficient": "$14.94",
+          "mean AUUC": "32.91",
+          "mean top-decile lift": "4.31x"
+        },
+        {
+          "side": "host",
+          "model": "DragonNet",
+          "mean CATE RMSE": "$35.16",
+          "mean correlation": "0.807",
+          "mean Qini coefficient": "$14.59",
+          "mean AUUC": "32.48",
+          "mean top-decile lift": "4.00x"
+        }
+      ]
+    },
+    {
+      "title": "System",
+      "rows": [
+        {
+          "side": "guest",
+          "test users": "7,500",
+          "causal forest fit": "22 s",
+          "DragonNet fit": "22 s on cuda",
+          "latency p50": "159 ms"
+        },
+        {
+          "side": "host",
+          "test users": "4,500",
+          "causal forest fit": "13 s",
+          "DragonNet fit": "15 s on cuda",
+          "latency p50": "157 ms"
+        }
+      ]
+    },
+    {
+      "title": "All worked examples",
+      "rows": [
+        {
+          "side": "guest",
+          "example": "A: Persuadable",
+          "offer": "Trust recovery (non-monetary)",
+          "expected net": "$21.67",
+          "true net": "$17.72",
+          "arm sent / truly best": "T1 / T3",
+          "latent archetype": "Persuadable"
+        },
+        {
+          "side": "guest",
+          "example": "B: Sleeping Dog",
+          "offer": "Nothing",
+          "expected net": "$0.00",
+          "true net": "$0.00",
+          "arm sent / truly best": "Control / Control",
+          "latent archetype": "Sleeping Dog"
+        },
+        {
+          "side": "guest",
+          "example": "C: Always-Taker",
+          "offer": "Nothing",
+          "expected net": "$0.00",
+          "true net": "$0.00",
+          "arm sent / truly best": "Control / Control",
+          "latent archetype": "Always-Taker"
+        },
+        {
+          "side": "guest",
+          "example": "D: Lost Cause",
+          "offer": "Nothing",
+          "expected net": "$0.00",
+          "true net": "$0.00",
+          "arm sent / truly best": "Control / Control",
+          "latent archetype": "Lost Cause"
+        },
+        {
+          "side": "host",
+          "example": "A: Persuadable",
+          "offer": "Superhost coaching call",
+          "expected net": "$42.61",
+          "true net": "$76.91",
+          "arm sent / truly best": "T2 / T3",
+          "latent archetype": "Persuadable"
+        },
+        {
+          "side": "host",
+          "example": "B: Sleeping Dog",
+          "offer": "Nothing",
+          "expected net": "$0.00",
+          "true net": "$0.00",
+          "arm sent / truly best": "Control / Control",
+          "latent archetype": "Always-Taker"
+        },
+        {
+          "side": "host",
+          "example": "C: Always-Taker",
+          "offer": "Nothing",
+          "expected net": "$0.00",
+          "true net": "$0.00",
+          "arm sent / truly best": "Control / T2",
+          "latent archetype": "Persuadable"
+        },
+        {
+          "side": "host",
+          "example": "D: Lost Cause",
+          "offer": "Nothing",
+          "expected net": "$0.00",
+          "true net": "$0.00",
+          "arm sent / truly best": "Control / T2",
+          "latent archetype": "Persuadable"
+        }
+      ]
+    }
+  ]
+}
