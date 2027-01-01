@@ -7,6 +7,7 @@ import pandas as pd
 import pytest
 
 from src.bidding import capi_dispatcher as capi
+from src.bidding import flow
 from src.bidding.auction_simulator import run_auction, simulate
 from src.bidding.vbb_engine import get_engine
 from src.models import guest_pltv, host_pltv
@@ -135,3 +136,17 @@ def test_simulation_respects_budget():
         assert result["spend"] <= 50_000 + 1e-6 and result["acquisitions"] > 0
     with pytest.raises(ValueError):
         simulate(-1)
+
+
+def test_end_to_end_flow_traces_every_stage():
+    report = flow.overall_report()
+    for side in ("guest", "host"):
+        traced, metrics = flow.trace(side, report), flow.stage_metrics(side)
+        assert len(traced) >= 2
+        for stage, _ in flow.STAGES[side]:
+            values = [flow.stage_values(side, stage, item) for item in traced.values()]
+            assert values[0] and all(v.keys() == values[0].keys() for v in values)
+            assert stage not in flow.STAGE_METRICS or metrics[flow.STAGE_METRICS[stage]]
+        for item in traced.values():
+            assert item["accepted"]
+            assert all(0 <= item["auction"][f"{s}_win"] <= 1 for s in ("gbv", "pltv"))

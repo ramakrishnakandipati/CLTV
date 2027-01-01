@@ -46,6 +46,7 @@ echo "== data";        "$PY" -m src.data.generate_synthetic_data
 echo "== training";    "$PY" -m src.models.train_pipeline
 echo "== auction";     "$PY" -m src.bidding.auction_simulator
 echo "== plots";       "$PY" -m src.evaluation.generate_plots
+echo "== flow report"; "$PY" -m src.evaluation.flow_report
 echo "== tests";       "$PY" -m pytest -q
 echo "== screenshots"; "$PY" tests/capture_screenshots.py
 
@@ -63,6 +64,11 @@ for f in \
   logs/{pipeline_execution.log,flask_api.log,training_history.json}
 do
   if [ ! -s "outputs/$f" ]; then echo "MISSING or empty: outputs/$f"; missing=1; fi
+done
+# One screenshot per flow stage, named after the stages defined in src/bidding/flow.py.
+for f in $("$PY" -c "from src.bidding.flow import STAGES as S
+print(' '.join(f'flow_{side}_{n:02d}_{k}.png' for side in S for n, (k, _) in enumerate(S[side], 1)), 'flow_overall.png')" | tr -d '\r'); do
+  if [ ! -s "outputs/screenshots/$f" ]; then echo "MISSING or empty: outputs/screenshots/$f"; missing=1; fi
 done
 [ "$missing" -eq 0 ] || exit 1
 echo "== done: all artifacts present"

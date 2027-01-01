@@ -26,6 +26,14 @@ from src.utils.device import get_device
 STRATEGIES = ("gbv", "pltv")
 
 
+def host_gbv_signal(joined: pd.DataFrame) -> np.ndarray:
+    """Baseline bidder's host signal: first-month GBV learned from signup features."""
+    baseline = xgb.XGBRegressor()
+    baseline.load_model(output_dir("models") / "host_gbv_baseline_xgb.json")
+    baseline.set_params(device=INFERENCE_DEVICE)
+    return B.predict_tree(baseline, "value", host_pltv.features(joined))
+
+
 @lru_cache(maxsize=1)
 def _population() -> dict[str, pd.DataFrame]:
     """Test-split prospects with their model scores (cached)."""
@@ -36,10 +44,7 @@ def _population() -> dict[str, pd.DataFrame]:
     guests["pltv_signal"] = engine.score_guests(guests)["bid_value"]
     hosts["base_ltv"] = engine.score_hosts(hosts)["base_ltv"]
     hosts = host_pltv.join_market(hosts, engine.markets)
-    baseline = xgb.XGBRegressor()
-    baseline.load_model(output_dir("models") / "host_gbv_baseline_xgb.json")
-    baseline.set_params(device=INFERENCE_DEVICE)
-    hosts["gbv_signal"] = B.predict_tree(baseline, "value", host_pltv.features(hosts))
+    hosts["gbv_signal"] = host_gbv_signal(hosts)
     return {"guest": guests, "host": hosts}
 
 

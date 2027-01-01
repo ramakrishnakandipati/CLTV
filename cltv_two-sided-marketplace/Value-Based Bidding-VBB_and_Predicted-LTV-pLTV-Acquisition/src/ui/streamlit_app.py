@@ -1,4 +1,4 @@
-"""Six-tab dashboard over the same engine the API serves.
+"""Seven-tab dashboard over the same engine the API serves.
 
 Run: ``streamlit run src/ui/streamlit_app.py``
 """
@@ -25,9 +25,10 @@ from src.utils import formulas
 from src.utils.config import load_config, output_dir
 from src.utils.device import device_info
 from src.utils.math_utils import scarcity_multiplier
+from src.ui import flow_tab
 
 BLUE, ORANGE = "#2a78d6", "#eb6834"
-TABS = ["1. Executive Overview", "2. Guest pLTV & CAPI", "3. Host & Scarcity",
+TABS = ["0. End-to-End Flow", "1. Executive Overview", "2. Guest pLTV & CAPI", "3. Host & Scarcity",
         "4. Auction Simulator", "5. Diagnostics & SHAP", "6. Adjustments & Math"]
 
 st.set_page_config(page_title="Two-Sided VBB & pLTV", layout="wide")
@@ -323,7 +324,9 @@ def main() -> None:
     except FileNotFoundError as error:
         st.error(str(error))
         st.stop()
-    tabs = st.tabs(TABS)
+    flow_panel, *tabs = st.tabs(TABS)
+    with flow_panel:
+        flow_tab.render()
     with tabs[0]:
         overview_tab(eng, card, report)
     with tabs[1]:

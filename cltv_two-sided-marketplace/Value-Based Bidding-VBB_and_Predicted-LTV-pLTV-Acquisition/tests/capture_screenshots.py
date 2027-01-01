@@ -1,4 +1,4 @@
-"""Headless Playwright captures of Swagger UI and all six dashboard tabs.
+"""Headless Playwright captures of Swagger UI, every end-to-end flow stage and the other six tabs.
 
 Starts the API and dashboard itself, drives inputs to trigger live predictions,
 and fails on any Streamlit exception. Run: ``python tests/capture_screenshots.py``
@@ -17,9 +17,11 @@ sys.path.insert(0, str(ROOT))
 
 from playwright.sync_api import Page, sync_playwright  # noqa: E402
 
+from src.bidding.flow import STAGES  # noqa: E402
 from src.utils.config import load_config, output_dir  # noqa: E402
 
 WIDTH = 1500
+FLOW_TAB = "0. End-to-End Flow"
 TABS = [("1. Executive Overview", "ui_tab1_overview.png"), ("2. Guest pLTV & CAPI", "ui_tab2_guest.png"),
         ("3. Host & Scarcity", "ui_tab3_host.png"), ("4. Auction Simulator", "ui_tab4_auction.png"),
         ("5. Diagnostics & SHAP", "ui_tab5_diagnostics.png"), ("6. Adjustments & Math", "ui_tab6_adjustments.png")]
@@ -73,10 +75,32 @@ def capture_swagger(page: Page, base: str, out: Path) -> None:
     print("saved flask_swagger.png, flask_swagger_predict.png")
 
 
+def capture_flow(page: Page, out: Path) -> None:
+    """One image per stage and side (a whole flow is too tall to read as one picture)."""
+    page.get_by_role("tab", name=FLOW_TAB).click()
+    for side, subtab in (("guest", "Guest flow"), ("host", "Host flow"), (None, "Overall metrics")):
+        page.set_viewport_size({"width": WIDTH, "height": 1000})
+        page.get_by_role("tab", name=subtab).click()
+        page.set_viewport_size({"width": WIDTH, "height": 12000})
+        settle(page, 3500)
+        errors = page.locator('[data-testid="stException"]')
+        if errors.count():
+            raise RuntimeError(f"Streamlit exception on {subtab}: {errors.first.inner_text()[:800]}")
+        if side is None:
+            page.locator(".st-key-flow_overall").screenshot(path=str(out / "flow_overall.png"))
+            print("saved flow_overall.png")
+            continue
+        for number, (stage, _) in enumerate(STAGES[side], start=1):
+            filename = f"flow_{side}_{number:02d}_{stage}.png"
+            page.locator(f".st-key-flow_{side}_{number}").screenshot(path=str(out / filename))
+            print(f"saved {filename}")
+
+
 def capture_dashboard(page: Page, base: str, out: Path) -> None:
     page.goto(base)
-    page.get_by_role("tab", name=TABS[0][0]).wait_for(timeout=180_000)
+    page.get_by_role("tab", name=FLOW_TAB).wait_for(timeout=180_000)
     settle(page, 4000)
+    capture_flow(page, out)
     for name, filename in TABS:
         page.set_viewport_size({"width": WIDTH, "height": 1000})
         page.get_by_role("tab", name=name).click()

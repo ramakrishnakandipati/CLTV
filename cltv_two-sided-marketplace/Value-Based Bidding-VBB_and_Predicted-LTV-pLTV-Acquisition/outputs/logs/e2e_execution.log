@@ -1,41 +1,41 @@
 == data
-2027-01-01 12:09:06,070 INFO synthetic data written
+2027-01-01 12:17:35,475 INFO synthetic data written
 == training
-2027-01-01 12:09:13,045 INFO device
-2027-01-01 12:09:13,049 INFO probing LightGBM GPU support (a [LightGBM] [Fatal] line here only means this build is CPU-only)
+2027-01-01 12:17:47,265 INFO device
+2027-01-01 12:17:47,267 INFO probing LightGBM GPU support (a [LightGBM] [Fatal] line here only means this build is CPU-only)
 [LightGBM] [Fatal] GPU Tree Learner was not enabled in this build.
 Please recompile with CMake option -DUSE_GPU=1
-2027-01-01 12:09:13,079 WARNING LightGBM GPU unavailable, using CPU: GPU Tree Learner was not enabled in this build.
-2027-01-01 12:09:13,079 INFO device: cuda (NVIDIA GeForce RTX 3090), LightGBM: cpu
-2027-01-01 12:09:14,124 INFO guest xgboost event: 181 trees, 0.9s
-2027-01-01 12:09:15,060 INFO guest xgboost cont: 267 trees, 0.9s
-2027-01-01 12:09:15,757 INFO guest xgboost value: 196 trees, 0.7s
-2027-01-01 12:09:17,156 INFO guest lightgbm event: 152 trees, 1.4s
-2027-01-01 12:09:18,150 INFO guest lightgbm cont: 157 trees, 1.0s
-2027-01-01 12:09:18,733 INFO guest lightgbm value: 128 trees, 0.6s
-2027-01-01 12:09:28,789 INFO guest pytorch multi-task: best epoch 3, 10.1s
-2027-01-01 12:09:29,063 INFO guest serving backends: {'event': 'xgboost', 'cont': 'xgboost', 'value': 'xgboost'}
-2027-01-01 12:09:31,140 INFO guest out-of-fold 1/5 done
-2027-01-01 12:09:32,812 INFO guest out-of-fold 2/5 done
-2027-01-01 12:09:34,365 INFO guest out-of-fold 3/5 done
-2027-01-01 12:09:35,934 INFO guest out-of-fold 4/5 done
-2027-01-01 12:09:37,549 INFO guest out-of-fold 5/5 done
-2027-01-01 12:09:39,195 INFO host xgboost event: 172 trees, 0.7s
-2027-01-01 12:09:39,877 INFO host xgboost cont: 118 trees, 0.7s
-2027-01-01 12:09:41,858 INFO host xgboost value: 638 trees, 2.0s
-2027-01-01 12:09:42,856 INFO host xgboost scalar: 297 trees, 1.0s
-2027-01-01 12:09:43,122 INFO host lightgbm event: 105 trees, 0.3s
-2027-01-01 12:09:43,677 INFO host lightgbm cont: 104 trees, 0.6s
-2027-01-01 12:09:45,671 INFO host lightgbm value: 457 trees, 2.0s
-2027-01-01 12:09:46,227 INFO host lightgbm scalar: 255 trees, 0.6s
-2027-01-01 12:09:52,146 INFO host pytorch multi-task: best epoch 24, 5.9s
-2027-01-01 12:09:52,661 INFO host serving backends: {'event': 'xgboost', 'cont': 'xgboost', 'value': 'xgboost', 'scalar': 'xgboost'}
-2027-01-01 12:09:56,477 INFO host out-of-fold 1/5 done
-2027-01-01 12:09:59,634 INFO host out-of-fold 2/5 done
-2027-01-01 12:10:02,663 INFO host out-of-fold 3/5 done
-2027-01-01 12:10:05,509 INFO host out-of-fold 4/5 done
-2027-01-01 12:10:08,968 INFO host out-of-fold 5/5 done
-2027-01-01 12:10:10,506 INFO training complete
+2027-01-01 12:17:48,111 WARNING LightGBM GPU unavailable, using CPU: GPU Tree Learner was not enabled in this build.
+2027-01-01 12:17:48,111 INFO device: cuda (NVIDIA GeForce RTX 3090), LightGBM: cpu
+2027-01-01 12:17:55,519 INFO guest xgboost event: 181 trees, 1.7s
+2027-01-01 12:17:57,002 INFO guest xgboost cont: 267 trees, 1.5s
+2027-01-01 12:17:58,031 INFO guest xgboost value: 196 trees, 1.0s
+2027-01-01 12:17:58,929 INFO guest lightgbm event: 152 trees, 0.9s
+2027-01-01 12:17:59,862 INFO guest lightgbm cont: 157 trees, 0.9s
+2027-01-01 12:18:00,360 INFO guest lightgbm value: 128 trees, 0.5s
+2027-01-01 12:18:09,981 INFO guest pytorch multi-task: best epoch 3, 9.6s
+2027-01-01 12:18:10,250 INFO guest serving backends: {'event': 'xgboost', 'cont': 'xgboost', 'value': 'xgboost'}
+2027-01-01 12:18:12,244 INFO guest out-of-fold 1/5 done
+2027-01-01 12:18:13,920 INFO guest out-of-fold 2/5 done
+2027-01-01 12:18:15,492 INFO guest out-of-fold 3/5 done
+2027-01-01 12:18:17,313 INFO guest out-of-fold 4/5 done
+2027-01-01 12:18:19,056 INFO guest out-of-fold 5/5 done
+2027-01-01 12:18:20,633 INFO host xgboost event: 172 trees, 0.7s
+2027-01-01 12:18:21,301 INFO host xgboost cont: 118 trees, 0.7s
+2027-01-01 12:18:23,814 INFO host xgboost value: 638 trees, 2.5s
+2027-01-01 12:18:25,094 INFO host xgboost scalar: 297 trees, 1.3s
+2027-01-01 12:18:25,453 INFO host lightgbm event: 105 trees, 0.4s
+2027-01-01 12:18:26,171 INFO host lightgbm cont: 104 trees, 0.7s
+2027-01-01 12:18:28,107 INFO host lightgbm value: 457 trees, 1.9s
+2027-01-01 12:18:28,665 INFO host lightgbm scalar: 255 trees, 0.6s
+2027-01-01 12:18:34,250 INFO host pytorch multi-task: best epoch 24, 5.6s
+2027-01-01 12:18:34,709 INFO host serving backends: {'event': 'xgboost', 'cont': 'xgboost', 'value': 'xgboost', 'scalar': 'xgboost'}
+2027-01-01 12:18:38,833 INFO host out-of-fold 1/5 done
+2027-01-01 12:18:42,312 INFO host out-of-fold 2/5 done
+2027-01-01 12:18:45,383 INFO host out-of-fold 3/5 done
+2027-01-01 12:18:48,787 INFO host out-of-fold 4/5 done
+2027-01-01 12:18:51,781 INFO host out-of-fold 5/5 done
+2027-01-01 12:18:53,324 INFO training complete
 == auction
 gbv {'spend': 119380.728, 'acquisitions': 2883, 'true_value': 1377007.992, 'net_contribution_margin': 1257627.264, 'roas': 11.535, 'cac': 41.409}
    guest {'spend': 71992.338, 'acquisitions': 2792, 'cac': 25.785, 'true_value': 376792.196, 'net_contribution_margin': 304799.858, 'roas': 5.234, 'pacing_multiplier': 0.51, 'cancellation_rate': 0.128}
@@ -53,21 +53,44 @@ sensitivity {"draws": 20, "lift": {"guest_net_margin": {"mean": 0.11004128111888
        1057373  GBV baseline, generator expectation (not available to a bidder)
        1075514  True margin (theoretical ceiling)
 == plots
-2027-01-01 12:10:35,077 INFO saved plots/guest_calibration_and_lift.png
-2027-01-01 12:10:36,300 INFO saved plots/host_scarcity_and_survival.png
-2027-01-01 12:10:37,407 INFO saved plots/auction_counterfactual_roi.png
-2027-01-01 12:10:38,942 INFO saved plots/value_quantization_distribution.png
-2027-01-01 12:10:55,425 INFO saved feature_visualizations/guest_shap_summary.png
-2027-01-01 12:10:55,800 INFO saved feature_visualizations/guest_feature_importance.png
-2027-01-01 12:10:56,864 INFO saved feature_visualizations/guest_partial_dependence.png
-2027-01-01 12:11:37,422 INFO saved feature_visualizations/host_shap_summary.png
-2027-01-01 12:11:37,843 INFO saved feature_visualizations/host_feature_importance.png
-2027-01-01 12:11:40,215 INFO saved feature_visualizations/host_partial_dependence.png
+2027-01-01 12:19:17,990 INFO saved plots/guest_calibration_and_lift.png
+2027-01-01 12:19:19,168 INFO saved plots/host_scarcity_and_survival.png
+2027-01-01 12:19:20,169 INFO saved plots/auction_counterfactual_roi.png
+2027-01-01 12:19:21,783 INFO saved plots/value_quantization_distribution.png
+2027-01-01 12:20:23,573 INFO saved feature_visualizations/guest_shap_summary.png
+2027-01-01 12:20:23,952 INFO saved feature_visualizations/guest_feature_importance.png
+2027-01-01 12:20:25,301 INFO saved feature_visualizations/guest_partial_dependence.png
+2027-01-01 12:20:44,919 INFO saved feature_visualizations/host_shap_summary.png
+2027-01-01 12:20:45,356 INFO saved feature_visualizations/host_feature_importance.png
+2027-01-01 12:20:47,671 INFO saved feature_visualizations/host_partial_dependence.png
+== flow report
+README.md flow section updated
 == tests
-................................                                         [100%]
-32 passed in 9.62s
+.................................                                        [100%]
+33 passed in 11.20s
 == screenshots
 saved flask_swagger.png, flask_swagger_predict.png
+saved flow_guest_01_signal.png
+saved flow_guest_02_cancellation.png
+saved flow_guest_03_retention.png
+saved flow_guest_04_margin.png
+saved flow_guest_05_pltv.png
+saved flow_guest_06_shaping.png
+saved flow_guest_07_payload.png
+saved flow_guest_08_adjustment.png
+saved flow_guest_09_auction.png
+saved flow_host_01_signal.png
+saved flow_host_02_activation.png
+saved flow_host_03_survival.png
+saved flow_host_04_nights.png
+saved flow_host_05_adr.png
+saved flow_host_06_pltv.png
+saved flow_host_07_scarcity.png
+saved flow_host_08_shaping.png
+saved flow_host_09_payload.png
+saved flow_host_10_adjustment.png
+saved flow_host_11_auction.png
+saved flow_overall.png
 saved ui_tab1_overview.png
 saved ui_tab2_guest.png
 saved ui_tab3_host.png
