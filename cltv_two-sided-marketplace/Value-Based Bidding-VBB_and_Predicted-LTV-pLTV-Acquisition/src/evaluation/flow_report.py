@@ -1,13 +1,14 @@
-"""Write the worked-example flows and their metrics into README.md.
+"""Write the worked-example flows, their metrics and the model comparison into README.md.
 
 Run: ``python -m src.evaluation.flow_report``
 """
 from __future__ import annotations
 
 from src.bidding import flow
+from src.evaluation import flow_docs, model_report
 from src.utils.config import ROOT
 
-START, END = "<!-- flow:start -->", "<!-- flow:end -->"
+SECTIONS = ("flow", "models")      # each sits between <!-- name:start --> and <!-- name:end -->
 
 
 def _table(header: list[str], rows: list[list[str]]) -> str:
@@ -27,11 +28,14 @@ def build() -> str:
         traced, metrics = flow.trace(side, report), flow.stage_metrics(side)
         stages = flow.STAGES[side]
         parts.append(f"### {side.title()} flow\n")
-        parts.append("```\n" + "\n  -> ".join(f"{n}. {title}" for n, (_, title) in enumerate(stages, 1)) + "\n```\n")
+        parts.append(f"```mermaid\n{flow_docs.OVERVIEW[side]}\n```\n")
+        parts.append(_table(["Stage", "Name"], [[n, title] for n, (_, title) in enumerate(stages, 1)]))
         for number, (stage, title) in enumerate(stages, start=1):
             values = {name: flow.stage_values(side, stage, item) for name, item in traced.items()}
             keys = list(next(iter(values.values())))
             parts.append(f"#### {side.title()} {number}. {title}\n")
+            parts.append(flow_docs.stage_block(side, stage))
+            parts.append("Worked examples:\n")
             parts.append(_table(["Quantity", *values], [[k, *(v[k] for v in values.values())] for k in keys]))
             block = metrics.get(flow.STAGE_METRICS.get(stage, ""))
             if block:
@@ -50,13 +54,20 @@ def build() -> str:
     return "\n".join(parts)
 
 
+def replace_section(text: str, name: str, body: str) -> str:
+    start, end = f"<!-- {name}:start -->", f"<!-- {name}:end -->"
+    before, rest = text.split(start, 1)
+    _, after = rest.split(end, 1)
+    return f"{before}{start}\n{body}\n{end}{after}"
+
+
 def main() -> None:
     path = ROOT / "README.md"
     text = path.read_text(encoding="utf-8")
-    before, rest = text.split(START, 1)
-    _, after = rest.split(END, 1)
-    path.write_text(f"{before}{START}\n{build()}\n{END}{after}", encoding="utf-8")
-    print("README.md flow section updated")
+    for name, body in zip(SECTIONS, (build(), model_report.build())):
+        text = replace_section(text, name, body)
+    path.write_text(text, encoding="utf-8")
+    print("README.md flow and model sections updated")
 
 
 if __name__ == "__main__":
