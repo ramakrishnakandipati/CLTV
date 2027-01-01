@@ -1,0 +1,37 @@
+{
+  "version": "20270101171010",
+  "guest": [
+    "gbv_first_booking",
+    "take_rate",
+    "coupon_cost",
+    "lead_time_days",
+    "length_of_stay",
+    "party_size",
+    "is_cross_border",
+    "app_installed_1hr",
+    "push_opt_in",
+    "cancellation_policy_strictness",
+    "destination_urban",
+    "destination_beach",
+    "destination_mountain",
+    "destination_rural",
+    "destination_business"
+  ],
+  "host": [
+    "num_listings_onboarded",
+    "instant_book_enabled",
+    "pro_photos_uploaded",
+    "smart_pricing_enabled",
+    "calendar_open_days_90d",
+    "distance_to_poi_km",
+    "property_apartment",
+    "property_house",
+    "property_villa",
+    "property_private_room",
+    "property_unique_stay",
+    "demand_supply_ratio",
+    "market_adr",
+    "market_take_rate",
+    "seasonality"
+  ]
+}

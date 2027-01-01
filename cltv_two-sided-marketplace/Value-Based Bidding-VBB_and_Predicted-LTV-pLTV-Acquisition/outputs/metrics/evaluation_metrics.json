@@ -1,0 +1,314 @@
+{
+  "model_version": "20270101171010",
+  "device": {
+    "device": "cuda",
+    "torch_version": "2.11.0+cu128",
+    "gpu_name": "NVIDIA GeForce RTX 3090",
+    "vram": {
+      "total_mb": 24576,
+      "used_mb_all_processes": 1396,
+      "allocated_mb_this_process": 17.2
+    }
+  },
+  "lightgbm_device": "cpu",
+  "train_seconds": 57.6,
+  "calibration_gate": {
+    "threshold": 0.03,
+    "weighted_decile_error_vs_true": {
+      "guest": 0.005693323773971227,
+      "host": 0.026169406832730807
+    },
+    "passed": true
+  },
+  "guest": {
+    "cancellation": {
+      "roc_auc": 0.6947113537110445,
+      "pr_auc": 0.2591984745255411,
+      "log_loss": 0.3390236200457096,
+      "brier": 0.09872285491919378,
+      "base_rate": 0.12034422482183676,
+      "ece": 0.013120749231902129
+    },
+    "pltv_uncalibrated": {
+      "normalized_gini": 0.7876880079995786,
+      "spearman": 0.7493571393047571,
+      "spearman_vs_true": 0.9982642305387482,
+      "decile_lift_top_bottom": 274.38000422619854,
+      "top_decile_vs_mean": 2.82561287663737,
+      "tweedie_deviance": 537.6796833438833,
+      "calibration_ece_usd": 1.7338411603420156,
+      "weighted_decile_error_vs_true": 0.005642779679275907,
+      "max_decile_error_vs_true": 0.6018105025143641,
+      "weighted_decile_error_vs_realized": 0.01728463928779403,
+      "max_decile_error_vs_realized": 0.9438852225720822
+    },
+    "pltv_calibrated": {
+      "normalized_gini": 0.7875237190797225,
+      "spearman": 0.7489142554703323,
+      "spearman_vs_true": 0.9979778766242847,
+      "decile_lift_top_bottom": 282.5275286069355,
+      "top_decile_vs_mean": 2.829980458447075,
+      "tweedie_deviance": 529.574560067887,
+      "calibration_ece_usd": 1.0073995778849774,
+      "weighted_decile_error_vs_true": 0.005693323773971227,
+      "max_decile_error_vs_true": 0.2030055769093413,
+      "weighted_decile_error_vs_realized": 0.01004275288918797,
+      "max_decile_error_vs_realized": 0.5554026198088532
+    },
+    "gbv_baseline_normalized_gini": 0.636901783064743,
+    "backend_comparison": {
+      "xgboost": {
+        "normalized_gini": 0.7876880079995786,
+        "spearman_vs_true": 0.9982642305387482,
+        "tweedie_deviance": 537.6796833438833,
+        "weighted_decile_error_vs_true": 0.005642779679275907
+      },
+      "pytorch": {
+        "normalized_gini": 0.7867755304896523,
+        "spearman_vs_true": 0.9941401454267552,
+        "tweedie_deviance": 709.6778928932886,
+        "weighted_decile_error_vs_true": 0.007948400581484343
+      },
+      "lightgbm": {
+        "normalized_gini": 0.7874508647223861,
+        "spearman_vs_true": 0.9975949381134038,
+        "tweedie_deviance": 571.2627813411536,
+        "weighted_decile_error_vs_true": 0.010661245717970218
+      }
+    },
+    "serving_backends": {
+      "event": "xgboost",
+      "cont": "xgboost",
+      "value": "xgboost"
+    },
+    "validation_losses": {
+      "event": {
+        "xgboost": 0.3421704173088074,
+        "pytorch": 0.3429222106933594,
+        "lightgbm": 0.34251841301477876
+      },
+      "cont": {
+        "xgboost": 0.5397253632545471,
+        "pytorch": 0.5420572757720947,
+        "lightgbm": 0.5402407487228356
+      },
+      "value": {
+        "xgboost": 3.28987455368042,
+        "pytorch": 3.3007187843322754,
+        "lightgbm": 3.300087369491105
+      }
+    },
+    "feature_importance_gain": {
+      "event": {
+        "cancellation_policy_strictness": 0.20087936520576477,
+        "lead_time_days": 0.18489699065685272,
+        "is_cross_border": 0.14550809562206268,
+        "coupon_cost": 0.06820642948150635,
+        "destination_business": 0.05683476850390434,
+        "destination_beach": 0.05447259917855263,
+        "app_installed_1hr": 0.05025724321603775,
+        "destination_urban": 0.03958354890346527,
+        "destination_rural": 0.037905286997556686,
+        "push_opt_in": 0.02943718247115612,
+        "gbv_first_booking": 0.02865476906299591,
+        "take_rate": 0.028122449293732643,
+        "length_of_stay": 0.027407420799136162,
+        "party_size": 0.026103084906935692,
+        "destination_mountain": 0.021730681881308556
+      },
+      "cont": {
+        "app_installed_1hr": 0.5514610409736633,
+        "period": 0.14797331392765045,
+        "push_opt_in": 0.09485428780317307,
+        "destination_business": 0.04645613953471184,
+        "coupon_cost": 0.043383244425058365,
+        "party_size": 0.03042071871459484,
+        "is_cross_border": 0.02489515021443367,
+        "lead_time_days": 0.012311195954680443,
+        "destination_rural": 0.009978360496461391,
+        "destination_mountain": 0.00620629359036684,
+        "destination_urban": 0.0060830190777778625,
+        "destination_beach": 0.005855112336575985,
+        "gbv_first_booking": 0.005304165184497833,
+        "take_rate": 0.005224177148193121,
+        "cancellation_policy_strictness": 0.004939512815326452,
+        "length_of_stay": 0.004654280841350555
+      },
+      "value": {
+        "gbv_first_booking": 0.28362980484962463,
+        "party_size": 0.12985049188137054,
+        "length_of_stay": 0.09385710954666138,
+        "destination_rural": 0.07448387891054153,
+        "coupon_cost": 0.07022838294506073,
+        "destination_business": 0.062232423573732376,
+        "period": 0.05989417806267738,
+        "destination_urban": 0.053079865872859955,
+        "app_installed_1hr": 0.044692303985357285,
+        "destination_mountain": 0.027935760095715523,
+        "is_cross_border": 0.018685292452573776,
+        "push_opt_in": 0.017648765817284584,
+        "take_rate": 0.017322789877653122,
+        "lead_time_days": 0.017131099477410316,
+        "destination_beach": 0.01525064092129469,
+        "cancellation_policy_strictness": 0.014077184721827507
+      }
+    }
+  },
+  "host": {
+    "activation": {
+      "roc_auc": 0.6793343587114415,
+      "pr_auc": 0.7129124215525386,
+      "log_loss": 0.6347657968187661,
+      "brier": 0.22212583220483692,
+      "base_rate": 0.5692041522491349,
+      "ece": 0.02707720280115302
+    },
+    "pltv_uncalibrated": {
+      "normalized_gini": 0.772286990983469,
+      "spearman": 0.4493430445152579,
+      "spearman_vs_true": 0.9946873827842898,
+      "decile_lift_top_bottom": 94.51617276605738,
+      "top_decile_vs_mean": 4.664311273131364,
+      "tweedie_deviance": 95.86860817634195,
+      "calibration_ece_usd": 190.55893539294686,
+      "weighted_decile_error_vs_true": 0.060998156123063245,
+      "max_decile_error_vs_true": 0.11014411602163264,
+      "weighted_decile_error_vs_realized": 0.0707394166272378,
+      "max_decile_error_vs_realized": 0.1679970287399316
+    },
+    "pltv_calibrated": {
+      "normalized_gini": 0.7719500583893731,
+      "spearman": 0.4499574756745754,
+      "spearman_vs_true": 0.9943029113293621,
+      "decile_lift_top_bottom": 90.35839827896807,
+      "top_decile_vs_mean": 4.672146597225983,
+      "tweedie_deviance": 152.59949478408507,
+      "calibration_ece_usd": 57.41344488995281,
+      "weighted_decile_error_vs_true": 0.026169406832730807,
+      "max_decile_error_vs_true": 0.11463481084474068,
+      "weighted_decile_error_vs_realized": 0.021313057767143956,
+      "max_decile_error_vs_realized": 0.10949457502124799
+    },
+    "gbv_baseline_normalized_gini": 0.7628837199488457,
+    "backend_comparison": {
+      "xgboost": {
+        "normalized_gini": 0.772286990983469,
+        "spearman_vs_true": 0.9946873827842898,
+        "tweedie_deviance": 95.86860817634195,
+        "weighted_decile_error_vs_true": 0.060998156123063245
+      },
+      "pytorch": {
+        "normalized_gini": 0.7717476983962294,
+        "spearman_vs_true": 0.9927097738132853,
+        "tweedie_deviance": 95.76488806724473,
+        "weighted_decile_error_vs_true": 0.032016949709361864
+      },
+      "lightgbm": {
+        "normalized_gini": 0.7720759054916059,
+        "spearman_vs_true": 0.9929575916390595,
+        "tweedie_deviance": 96.03985801496378,
+        "weighted_decile_error_vs_true": 0.07702641562546649
+      }
+    },
+    "serving_backends": {
+      "event": "xgboost",
+      "cont": "xgboost",
+      "value": "xgboost",
+      "scalar": "xgboost"
+    },
+    "validation_losses": {
+      "event": {
+        "xgboost": 0.6365013718605042,
+        "pytorch": 0.637984573841095,
+        "lightgbm": 0.6386752197770053
+      },
+      "cont": {
+        "xgboost": 0.1639869213104248,
+        "pytorch": 0.1643635332584381,
+        "lightgbm": 0.1642104519334958
+      },
+      "value": {
+        "xgboost": 0.8227289915084839,
+        "pytorch": 0.8240392208099365,
+        "lightgbm": 0.8236984527136489
+      },
+      "scalar": {
+        "xgboost": 0.4697345197200775,
+        "pytorch": 0.479610800743103,
+        "lightgbm": 0.48983618033629955
+      }
+    },
+    "feature_importance_gain": {
+      "event": {
+        "instant_book_enabled": 0.21457479894161224,
+        "calendar_open_days_90d": 0.1414421796798706,
+        "pro_photos_uploaded": 0.12025905400514603,
+        "demand_supply_ratio": 0.06515663117170334,
+        "market_take_rate": 0.06354422867298126,
+        "smart_pricing_enabled": 0.057343076914548874,
+        "distance_to_poi_km": 0.049122653901576996,
+        "num_listings_onboarded": 0.04793769493699074,
+        "market_adr": 0.04342639818787575,
+        "property_private_room": 0.03782551363110542,
+        "property_villa": 0.036147862672805786,
+        "property_house": 0.03333207964897156,
+        "seasonality": 0.033193930983543396,
+        "property_unique_stay": 0.030015351250767708,
+        "property_apartment": 0.02667844109237194
+      },
+      "cont": {
+        "period": 0.16227678954601288,
+        "num_listings_onboarded": 0.12928283214569092,
+        "instant_book_enabled": 0.0899069681763649,
+        "pro_photos_uploaded": 0.08643712848424911,
+        "demand_supply_ratio": 0.06007739156484604,
+        "smart_pricing_enabled": 0.05862390249967575,
+        "market_take_rate": 0.05785675346851349,
+        "property_apartment": 0.049854591488838196,
+        "property_private_room": 0.0447215661406517,
+        "calendar_open_days_90d": 0.044689882546663284,
+        "property_villa": 0.043329644948244095,
+        "market_adr": 0.043300826102495193,
+        "distance_to_poi_km": 0.04063328355550766,
+        "property_house": 0.033821627497673035,
+        "seasonality": 0.03330305218696594,
+        "property_unique_stay": 0.02188376523554325
+      },
+      "value": {
+        "num_listings_onboarded": 0.5686107873916626,
+        "calendar_open_days_90d": 0.07472158223390579,
+        "property_private_room": 0.05409548059105873,
+        "instant_book_enabled": 0.05276366323232651,
+        "property_villa": 0.05092987045645714,
+        "demand_supply_ratio": 0.05016371235251427,
+        "market_take_rate": 0.0487067885696888,
+        "period": 0.024608314037322998,
+        "pro_photos_uploaded": 0.02089551091194153,
+        "property_unique_stay": 0.015737494453787804,
+        "distance_to_poi_km": 0.01097517553716898,
+        "seasonality": 0.010706714354455471,
+        "market_adr": 0.010313505306839943,
+        "smart_pricing_enabled": 0.0024325097911059856,
+        "property_apartment": 0.0022306169848889112,
+        "property_house": 0.002108276356011629
+      },
+      "scalar": {
+        "property_private_room": 0.2925921082496643,
+        "property_villa": 0.18620753288269043,
+        "market_adr": 0.13397978246212006,
+        "property_apartment": 0.12802952527999878,
+        "demand_supply_ratio": 0.1257946491241455,
+        "market_take_rate": 0.05568500980734825,
+        "property_house": 0.052435342222452164,
+        "seasonality": 0.006760838907212019,
+        "smart_pricing_enabled": 0.004183512181043625,
+        "pro_photos_uploaded": 0.004093045834451914,
+        "distance_to_poi_km": 0.003249868517741561,
+        "property_unique_stay": 0.001987611409276724,
+        "calendar_open_days_90d": 0.0017541935667395592,
+        "num_listings_onboarded": 0.0016879229806363583,
+        "instant_book_enabled": 0.0015590734547004104
+      }
+    }
+  }
+}

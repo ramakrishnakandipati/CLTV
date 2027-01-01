@@ -1,0 +1,66 @@
+seed: 42
+
+device:
+  prefer: auto          # auto | cuda | cpu   (env VBB_DEVICE overrides)
+  mixed_precision: true
+
+data:
+  n_guests: 50000
+  n_hosts: 15000
+  train_frac: 0.70
+  val_frac: 0.15        # remainder is the test split
+
+guest:
+  horizon_months: 18
+  max_bookings: 5       # K
+  gamma: 0.90
+
+host:
+  horizon_months: 24    # T
+  gamma: 0.90
+  publish_deadline_days: 14
+
+scarcity:
+  alpha: 0.50
+  w_min: 0.60
+  w_max: 2.20
+  constrained_ratio: 1.20   # markets above this count as supply constrained
+
+bidding:
+  n_buckets: 20         # B
+  winsor_percentile: 99
+  currency: USD
+
+training:
+  oof_folds: 5
+  xgb: {n_estimators: 1500, learning_rate: 0.03, max_depth: 4, min_child_weight: 20,
+        subsample: 0.8, colsample_bytree: 0.8, reg_lambda: 2.0, early_stopping_rounds: 60}
+  lgb: {n_estimators: 1500, learning_rate: 0.03, num_leaves: 31, min_child_samples: 80,
+        subsample: 0.8, colsample_bytree: 0.8, reg_lambda: 2.0, early_stopping_rounds: 60}
+  torch: {hidden: 128, dropout: 0.05, lr: 0.003, weight_decay: 0.001, batch_size: 1024,
+          epochs: 80, patience: 12}
+  tweedie_variance_power: 1.5
+
+auction:
+  budget_usd: 120000
+  target_roas: 1.5
+  guest_budget_share: 0.60
+  price_to_value_ratio: 0.35   # median competing price / mean true value, per side
+  price_log_sigma: 0.80
+  price_gbv_correlation: 0.30  # competitors also chase high first-booking value
+
+capi:
+  mode: mock            # no network calls are ever made
+  google_endpoint: "https://googleads.googleapis.com/v18/customers/{customer_id}:uploadClickConversions"
+  google_adjust_endpoint: "https://googleads.googleapis.com/v18/customers/{customer_id}:uploadConversionAdjustments"
+  meta_endpoint: "https://graph.facebook.com/v21.0/{pixel_id}/events"
+  google_customer_id: "0000000000"
+  meta_pixel_id: "0000000000"
+  guest_conversion_action: "customers/0000000000/conversionActions/guest_pltv"
+  host_conversion_action: "customers/0000000000/conversionActions/host_pltv"
+
+serving:
+  api_host: 127.0.0.1
+  api_port: 5000
+  ui_port: 8501
+  max_batch: 5000

@@ -1,0 +1,16 @@
+feature,mean_abs_shap
+num_listings_onboarded,1953.0125613371524
+demand_supply_ratio,1781.2117133205827
+calendar_open_days_90d,1386.0006455456064
+market_adr,1126.7133530777485
+instant_book_enabled,917.8627452540547
+property_private_room,758.7160325393988
+pro_photos_uploaded,624.7676452256628
+market_take_rate,607.2612633045075
+distance_to_poi_km,446.0885234839934
+smart_pricing_enabled,289.562048113703
+property_apartment,269.5501706918167
+property_house,171.84518162649866
+property_villa,100.20966639284117
+property_unique_stay,83.24411504650418
+seasonality,55.19862363458074

@@ -1,0 +1,304 @@
+{
+  "inputs": {
+    "budget_usd": 120000.0,
+    "target_roas": 1.5,
+    "alpha": 0.5
+  },
+  "strategies": {
+    "gbv": {
+      "by_side": {
+        "guest": {
+          "spend": 71992.33814296118,
+          "acquisitions": 2792,
+          "cac": 25.78522139790873,
+          "true_value": 376792.1964976489,
+          "net_contribution_margin": 304799.8583546877,
+          "roas": 5.233781902588318,
+          "pacing_multiplier": 0.5101812238369453,
+          "cancellation_rate": 0.12782278304163455
+        },
+        "host": {
+          "spend": 47388.38972076326,
+          "acquisitions": 91,
+          "cac": 520.7515353930029,
+          "true_value": 1000215.7951217844,
+          "net_contribution_margin": 952827.4054010211,
+          "roas": 21.10676900007723,
+          "pacing_multiplier": 0.10791182855550058,
+          "constrained_market_nights": 14859.416568451426,
+          "constrained_share": 0.6813186813186813,
+          "hosts_by_market": [
+            8,
+            3,
+            24,
+            8,
+            5,
+            5,
+            0,
+            2,
+            0,
+            2,
+            5,
+            2,
+            2,
+            8,
+            1,
+            2,
+            0,
+            0,
+            3,
+            7,
+            0,
+            2,
+            1,
+            0,
+            1
+          ]
+        }
+      },
+      "spend": 119380.72786372443,
+      "acquisitions": 2883,
+      "true_value": 1377007.9916194333,
+      "net_contribution_margin": 1257627.263755709,
+      "roas": 11.53459202553461,
+      "cac": 41.40850775710178
+    },
+    "pltv": {
+      "by_side": {
+        "guest": {
+          "spend": 71994.72050087029,
+          "acquisitions": 2734,
+          "cac": 26.33310918100596,
+          "true_value": 408127.3406205849,
+          "net_contribution_margin": 336132.62011971464,
+          "roas": 5.668850962698735,
+          "pacing_multiplier": 0.48787186404752053,
+          "cancellation_rate": 0.10659028345752018
+        },
+        "host": {
+          "spend": 47904.694469666945,
+          "acquisitions": 78,
+          "cac": 614.1627496111147,
+          "true_value": 953593.885382501,
+          "net_contribution_margin": 905689.190912834,
+          "roas": 19.906063402331323,
+          "pacing_multiplier": 0.08477918934677622,
+          "constrained_market_nights": 16086.363495127694,
+          "constrained_share": 0.9102564102564102,
+          "hosts_by_market": [
+            7,
+            6,
+            30,
+            9,
+            6,
+            5,
+            0,
+            2,
+            0,
+            2,
+            4,
+            2,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "spend": 119899.41497053724,
+      "acquisitions": 2812,
+      "true_value": 1361721.2260030857,
+      "net_contribution_margin": 1241821.8110325485,
+      "roas": 11.357196582966647,
+      "cac": 42.63848327543999
+    }
+  },
+  "lift": {
+    "net_contribution_margin": -0.01256767659120227,
+    "cac": 0.029703449483210614,
+    "cancellation_rate": -0.16610888199170645,
+    "supply_liquidity": 0.08257032979889965
+  },
+  "host_value_ladder": [
+    {
+      "signal": "pLTV, unrounded, no scarcity weighting",
+      "hosts": 82,
+      "true_margin": 1059404.3044524703,
+      "constrained_market_nights": 17134.033237040516
+    },
+    {
+      "signal": "pLTV, unrounded, scarcity weighted",
+      "hosts": 71,
+      "true_margin": 1047753.938828146,
+      "constrained_market_nights": 16384.301549411244
+    },
+    {
+      "signal": "pLTV, tiered, no scarcity weighting",
+      "hosts": 76,
+      "true_margin": 958850.4423063608,
+      "constrained_market_nights": 15083.19954477481
+    },
+    {
+      "signal": "pLTV as sent (scarcity weighted and tiered)",
+      "hosts": 78,
+      "true_margin": 953593.885382501,
+      "constrained_market_nights": 16086.363495127694
+    },
+    {
+      "signal": "GBV baseline, learned from features",
+      "hosts": 91,
+      "true_margin": 1000215.7951217844,
+      "constrained_market_nights": 14859.416568451426
+    },
+    {
+      "signal": "GBV baseline, generator expectation (not available to a bidder)",
+      "hosts": 89,
+      "true_margin": 1057372.7728780098,
+      "constrained_market_nights": 15968.854022008847
+    },
+    {
+      "signal": "True margin (theoretical ceiling)",
+      "hosts": 80,
+      "true_margin": 1075514.086690283,
+      "constrained_market_nights": 16690.304883332723
+    }
+  ],
+  "budget_sweep": [
+    {
+      "budget": 30000.0,
+      "strategy": "gbv",
+      "spend": 29181.27386599733,
+      "net_contribution_margin": 553961.0645666902,
+      "roas": 19.983443529933695
+    },
+    {
+      "budget": 30000.0,
+      "strategy": "pltv",
+      "spend": 29778.926908548696,
+      "net_contribution_margin": 501163.6567027926,
+      "roas": 17.82947334676867
+    },
+    {
+      "budget": 60000.0,
+      "strategy": "gbv",
+      "spend": 59606.362247718615,
+      "net_contribution_margin": 861625.8541410611,
+      "roas": 15.455266546215695
+    },
+    {
+      "budget": 60000.0,
+      "strategy": "pltv",
+      "spend": 59761.212064185565,
+      "net_contribution_margin": 855001.0012195742,
+      "roas": 15.30695549315958
+    },
+    {
+      "budget": 90000.0,
+      "strategy": "gbv",
+      "spend": 89432.53362869166,
+      "net_contribution_margin": 1076255.7354845235,
+      "roas": 13.0342753561355
+    },
+    {
+      "budget": 90000.0,
+      "strategy": "pltv",
+      "spend": 89903.05831969497,
+      "net_contribution_margin": 1065911.6409159559,
+      "roas": 12.856233378908843
+    },
+    {
+      "budget": 120000.0,
+      "strategy": "gbv",
+      "spend": 119380.72786372443,
+      "net_contribution_margin": 1257627.263755709,
+      "roas": 11.53459202553461
+    },
+    {
+      "budget": 120000.0,
+      "strategy": "pltv",
+      "spend": 119899.41497053724,
+      "net_contribution_margin": 1241821.8110325485,
+      "roas": 11.357196582966647
+    },
+    {
+      "budget": 180000.0,
+      "strategy": "gbv",
+      "spend": 179433.9836727737,
+      "net_contribution_margin": 1608224.6190382277,
+      "roas": 9.962764946305155
+    },
+    {
+      "budget": 180000.0,
+      "strategy": "pltv",
+      "spend": 179159.3435403735,
+      "net_contribution_margin": 1520287.5291928335,
+      "roas": 9.485672581459516
+    },
+    {
+      "budget": 240000.0,
+      "strategy": "gbv",
+      "spend": 239390.44818461305,
+      "net_contribution_margin": 1862012.276184237,
+      "roas": 8.778139396557256
+    },
+    {
+      "budget": 240000.0,
+      "strategy": "pltv",
+      "spend": 238869.82651690743,
+      "net_contribution_margin": 1773232.0047146187,
+      "roas": 8.423424007004533
+    },
+    {
+      "budget": 360000.0,
+      "strategy": "gbv",
+      "spend": 313162.9056520889,
+      "net_contribution_margin": 2236082.480807279,
+      "roas": 8.140317197374182
+    },
+    {
+      "budget": 360000.0,
+      "strategy": "pltv",
+      "spend": 307575.1844624211,
+      "net_contribution_margin": 2237701.834436542,
+      "roas": 8.275300308598009
+    }
+  ],
+  "sensitivity": {
+    "draws": 20,
+    "lift": {
+      "guest_net_margin": {
+        "mean": 0.11004128111888753,
+        "min": 0.10193718199080448,
+        "max": 0.11656055593780025,
+        "draws_above_zero": 20
+      },
+      "host_net_margin": {
+        "mean": -0.08237951756918614,
+        "min": -0.14989053353775622,
+        "max": -0.0004552905899837727,
+        "draws_above_zero": 0
+      },
+      "total_net_margin": {
+        "mean": -0.03699186447558776,
+        "min": -0.08839628766959166,
+        "max": 0.028693446275014987,
+        "draws_above_zero": 2
+      },
+      "supply_liquidity": {
+        "mean": 0.021875772119874116,
+        "min": -0.08169715736516234,
+        "max": 0.1517686252106592,
+        "draws_above_zero": 12
+      }
+    }
+  }
+}

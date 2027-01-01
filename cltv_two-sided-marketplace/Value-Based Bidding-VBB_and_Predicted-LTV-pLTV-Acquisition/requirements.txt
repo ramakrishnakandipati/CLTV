@@ -1,0 +1,22 @@
+# Install torch first from the CUDA index:
+#   pip install torch --index-url https://download.pytorch.org/whl/cu128
+# cuDF has no native Windows build; vectorised GPU ops use PyTorch tensors instead.
+torch>=2.4
+xgboost>=2.1
+lightgbm>=4.5
+scikit-learn>=1.5
+numpy
+pandas
+pyarrow
+scipy
+pyyaml
+flask>=3.0
+flasgger>=0.9.7
+waitress
+streamlit>=1.40
+plotly>=5.20
+matplotlib
+shap>=0.46
+requests
+pytest
+playwright

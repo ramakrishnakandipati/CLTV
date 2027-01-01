@@ -1,0 +1,45 @@
+{"ts": "2027-01-01T12:09:06", "level": "INFO", "logger": "data:pipeline_execution.log", "message": "synthetic data written", "guests": 50000, "hosts": 15000, "markets": 25, "cancel_rate": 0.1209, "guest_zero_future_share": 0.7282, "mean_guest_pltv": 99.62, "activation_rate": 0.5521, "mean_host_margin": 2634.84}
+{"ts": "2027-01-01T12:09:13", "level": "INFO", "logger": "train:pipeline_execution.log", "message": "device", "device": "cuda", "torch_version": "2.11.0+cu128", "gpu_name": "NVIDIA GeForce RTX 3090", "vram": {"total_mb": 24576, "used_mb_all_processes": 1240, "allocated_mb_this_process": 0.0}}
+{"ts": "2027-01-01T12:09:13", "level": "INFO", "logger": "lightgbm:pipeline_execution.log", "message": "probing LightGBM GPU support (a [LightGBM] [Fatal] line here only means this build is CPU-only)"}
+{"ts": "2027-01-01T12:09:13", "level": "WARNING", "logger": "lightgbm:pipeline_execution.log", "message": "LightGBM GPU unavailable, using CPU: GPU Tree Learner was not enabled in this build."}
+{"ts": "2027-01-01T12:09:13", "level": "INFO", "logger": "train:pipeline_execution.log", "message": "device: cuda (NVIDIA GeForce RTX 3090), LightGBM: cpu"}
+{"ts": "2027-01-01T12:09:14", "level": "INFO", "logger": "train:pipeline_execution.log", "message": "guest xgboost event: 181 trees, 0.9s"}
+{"ts": "2027-01-01T12:09:15", "level": "INFO", "logger": "train:pipeline_execution.log", "message": "guest xgboost cont: 267 trees, 0.9s"}
+{"ts": "2027-01-01T12:09:15", "level": "INFO", "logger": "train:pipeline_execution.log", "message": "guest xgboost value: 196 trees, 0.7s"}
+{"ts": "2027-01-01T12:09:17", "level": "INFO", "logger": "train:pipeline_execution.log", "message": "guest lightgbm event: 152 trees, 1.4s"}
+{"ts": "2027-01-01T12:09:18", "level": "INFO", "logger": "train:pipeline_execution.log", "message": "guest lightgbm cont: 157 trees, 1.0s"}
+{"ts": "2027-01-01T12:09:18", "level": "INFO", "logger": "train:pipeline_execution.log", "message": "guest lightgbm value: 128 trees, 0.6s"}
+{"ts": "2027-01-01T12:09:28", "level": "INFO", "logger": "train:pipeline_execution.log", "message": "guest pytorch multi-task: best epoch 3, 10.1s"}
+{"ts": "2027-01-01T12:09:29", "level": "INFO", "logger": "train:pipeline_execution.log", "message": "guest serving backends: {'event': 'xgboost', 'cont': 'xgboost', 'value': 'xgboost'}"}
+{"ts": "2027-01-01T12:09:31", "level": "INFO", "logger": "train:pipeline_execution.log", "message": "guest out-of-fold 1/5 done"}
+{"ts": "2027-01-01T12:09:32", "level": "INFO", "logger": "train:pipeline_execution.log", "message": "guest out-of-fold 2/5 done"}
+{"ts": "2027-01-01T12:09:34", "level": "INFO", "logger": "train:pipeline_execution.log", "message": "guest out-of-fold 3/5 done"}
+{"ts": "2027-01-01T12:09:35", "level": "INFO", "logger": "train:pipeline_execution.log", "message": "guest out-of-fold 4/5 done"}
+{"ts": "2027-01-01T12:09:37", "level": "INFO", "logger": "train:pipeline_execution.log", "message": "guest out-of-fold 5/5 done"}
+{"ts": "2027-01-01T12:09:39", "level": "INFO", "logger": "train:pipeline_execution.log", "message": "host xgboost event: 172 trees, 0.7s"}
+{"ts": "2027-01-01T12:09:39", "level": "INFO", "logger": "train:pipeline_execution.log", "message": "host xgboost cont: 118 trees, 0.7s"}
+{"ts": "2027-01-01T12:09:41", "level": "INFO", "logger": "train:pipeline_execution.log", "message": "host xgboost value: 638 trees, 2.0s"}
+{"ts": "2027-01-01T12:09:42", "level": "INFO", "logger": "train:pipeline_execution.log", "message": "host xgboost scalar: 297 trees, 1.0s"}
+{"ts": "2027-01-01T12:09:43", "level": "INFO", "logger": "train:pipeline_execution.log", "message": "host lightgbm event: 105 trees, 0.3s"}
+{"ts": "2027-01-01T12:09:43", "level": "INFO", "logger": "train:pipeline_execution.log", "message": "host lightgbm cont: 104 trees, 0.6s"}
+{"ts": "2027-01-01T12:09:45", "level": "INFO", "logger": "train:pipeline_execution.log", "message": "host lightgbm value: 457 trees, 2.0s"}
+{"ts": "2027-01-01T12:09:46", "level": "INFO", "logger": "train:pipeline_execution.log", "message": "host lightgbm scalar: 255 trees, 0.6s"}
+{"ts": "2027-01-01T12:09:52", "level": "INFO", "logger": "train:pipeline_execution.log", "message": "host pytorch multi-task: best epoch 24, 5.9s"}
+{"ts": "2027-01-01T12:09:52", "level": "INFO", "logger": "train:pipeline_execution.log", "message": "host serving backends: {'event': 'xgboost', 'cont': 'xgboost', 'value': 'xgboost', 'scalar': 'xgboost'}"}
+{"ts": "2027-01-01T12:09:56", "level": "INFO", "logger": "train:pipeline_execution.log", "message": "host out-of-fold 1/5 done"}
+{"ts": "2027-01-01T12:09:59", "level": "INFO", "logger": "train:pipeline_execution.log", "message": "host out-of-fold 2/5 done"}
+{"ts": "2027-01-01T12:10:02", "level": "INFO", "logger": "train:pipeline_execution.log", "message": "host out-of-fold 3/5 done"}
+{"ts": "2027-01-01T12:10:05", "level": "INFO", "logger": "train:pipeline_execution.log", "message": "host out-of-fold 4/5 done"}
+{"ts": "2027-01-01T12:10:08", "level": "INFO", "logger": "train:pipeline_execution.log", "message": "host out-of-fold 5/5 done"}
+{"ts": "2027-01-01T12:10:10", "level": "INFO", "logger": "train:pipeline_execution.log", "message": "training complete", "threshold": 0.03, "weighted_decile_error_vs_true": {"guest": 0.005693323773971227, "host": 0.026169406832730807}, "passed": true}
+{"ts": "2027-01-01T12:10:35", "level": "INFO", "logger": "plots:pipeline_execution.log", "message": "saved plots/guest_calibration_and_lift.png"}
+{"ts": "2027-01-01T12:10:36", "level": "INFO", "logger": "plots:pipeline_execution.log", "message": "saved plots/host_scarcity_and_survival.png"}
+{"ts": "2027-01-01T12:10:37", "level": "INFO", "logger": "plots:pipeline_execution.log", "message": "saved plots/auction_counterfactual_roi.png"}
+{"ts": "2027-01-01T12:10:38", "level": "INFO", "logger": "plots:pipeline_execution.log", "message": "saved plots/value_quantization_distribution.png"}
+{"ts": "2027-01-01T12:10:55", "level": "INFO", "logger": "plots:pipeline_execution.log", "message": "saved feature_visualizations/guest_shap_summary.png"}
+{"ts": "2027-01-01T12:10:55", "level": "INFO", "logger": "plots:pipeline_execution.log", "message": "saved feature_visualizations/guest_feature_importance.png"}
+{"ts": "2027-01-01T12:10:56", "level": "INFO", "logger": "plots:pipeline_execution.log", "message": "saved feature_visualizations/guest_partial_dependence.png"}
+{"ts": "2027-01-01T12:11:37", "level": "INFO", "logger": "plots:pipeline_execution.log", "message": "saved feature_visualizations/host_shap_summary.png"}
+{"ts": "2027-01-01T12:11:37", "level": "INFO", "logger": "plots:pipeline_execution.log", "message": "saved feature_visualizations/host_feature_importance.png"}
+{"ts": "2027-01-01T12:11:40", "level": "INFO", "logger": "plots:pipeline_execution.log", "message": "saved feature_visualizations/host_partial_dependence.png"}
+{"ts": "2027-01-01T12:13:25", "level": "INFO", "logger": "capi:pipeline_execution.log", "message": "mock dispatch", "platform": "google", "accepted": 1, "batches": 1}

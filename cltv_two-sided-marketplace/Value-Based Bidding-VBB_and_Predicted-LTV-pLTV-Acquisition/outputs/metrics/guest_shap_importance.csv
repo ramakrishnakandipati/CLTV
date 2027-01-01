@@ -1,0 +1,16 @@
+feature,mean_abs_shap
+gbv_first_booking,51.141776756101535
+coupon_cost,25.32596553050141
+app_installed_1hr,19.365664019129472
+party_size,12.56593179227932
+take_rate,9.79966370383057
+lead_time_days,8.123730253496282
+destination_business,7.766059691382285
+push_opt_in,6.049446925571275
+is_cross_border,3.8583654567587624
+cancellation_policy_strictness,3.4266996971607924
+length_of_stay,2.461742139790983
+destination_rural,1.4778222648022377
+destination_beach,0.5663404443058597
+destination_urban,0.47356073147502675
+destination_mountain,0.2208993833782006
