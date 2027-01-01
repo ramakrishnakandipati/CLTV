@@ -20,3 +20,4 @@ streamlit>=1.40
 requests
 pytest
 playwright
+python-pptx
